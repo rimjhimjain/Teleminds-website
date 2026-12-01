@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import shutil
 from datetime import date
 from pathlib import Path
@@ -533,6 +534,115 @@ def brand() -> str:
     return layout("/brand/", "Brand guide", "Teleminds brand guide.", body, noindex=True)
 
 
+# ---------------------------------------------------------------- prototype (local only)
+def need(what: str, send: str) -> str:
+    return f'<div class="need"><b>Need from Teleminds:</b> {e(what)}<span>{e(send)}</span></div>'
+
+
+def prototype() -> str:
+    events = [("heart", "peach", "Durga Puja"), ("bulb", "butter", "Diwali"), ("seedling", "mint", "Holi"),
+              ("trophy", "butter", "Awards night"), ("rocket", "blue", "Team outing"), ("calendar", "mint", "Independence Day"),
+              ("chat", "blue", "Birthdays"), ("heart", "peach", "Christmas")]
+    gallery = "".join(f'<figure class="ph-tile">{icon(n, t)}<figcaption>{x}</figcaption></figure>' for n, t, x in events)
+    voices = "".join(f'''<article class="voice"><div class="avatar">{img3d("team")}</div>
+      <blockquote>Two or three lines in their own words about working at Teleminds.</blockquote>
+      <cite><b>Employee name</b>{r}</cite></article>''' for r in ["Team leader, Salt Lake, 6 years", "Customer support, Tilak Nagar, 2 years", "Sales caller, Shaila Tower, 1 year"])
+    stats = "".join(f'<div class="pstat"><b>?</b><strong>{h}</strong><span>{x}</span></div>' for h, x in
+                    [("Year founded", "When Teleminds started"), ("People", "Headcount or seats"), ("Languages", "Spoken on the floor"), ("Google rating", "From the Business profile")])
+    offices = "".join(f'''<article class="office">
+      <div class="ph-img">{img3d("office")}<span>Photo of {e(o["name"])}: entrance, signage or reception</span></div>
+      <div><div class="city">{e(o["city"])}</div><h3>{e(o["name"])}</h3></div>
+      <address>{"<br>".join(e(l) for l in o["lines"])}</address>
+      <div class="row"><span class="chip-need">{e(o.get("phone") or "Phone number needed")}</span></div>
+    </article>''' for o in SITE["offices"])
+    body = f"""
+<div class="proto-bar"><div class="wrap"><b>Prototype</b> Each dashed box is something we need from Teleminds. Example footage below is from acquire.ai and is for reference only.</div></div>
+
+<section class="page-hero"><div class="wrap">
+  <h1>What we need from Teleminds</h1>
+  <p class="lede">This page shows the website with a slot for every real photo, video and story that would make it feel like Teleminds, not a template. Send what you can; we fill each slot as it arrives.</p>
+</div></section>
+
+<section class="bleed film-band"><div class="wrap">
+  <div class="film">
+    <video autoplay muted loop playsinline preload="metadata" poster="/prototype-media/office-film-poster.jpg" aria-label="Example office film">
+      <source src="/prototype-media/office-film-720.mp4" type="video/mp4">
+    </video>
+    <button class="film-toggle" type="button" aria-label="Pause video">Pause</button>
+    <span class="film-tag">Example footage: acquire.ai</span>
+  </div>
+  {need("A 20 to 30 second office film", "Reception, the calling floor, a headset close-up, training, team leaders helping callers, and a celebration. Landscape, daylight, a recent phone is fine. No customer screens in shot.")}
+</div></section>
+
+<section><div class="wrap two">
+  <div class="slot hero-slot"><div class="ph-circle">{img3d("headset")}<span>Agent at their desk</span></div></div>
+  <div>
+    <div class="section-head"><h2>Real people in the hero.</h2><p>The home page circle and the careers band use stock photos today. Real agents make the site instantly believable to both clients and job seekers.</p></div>
+    {need("3 to 5 photos of agents at work", "Headsets on, natural light, from Kolkata and Delhi. One close-up that crops well to a circle.")}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Life at Teleminds.</h2><p>A gallery on the Careers page, with one or two photos on the home page.</p></div>
+  <div class="gallery slot">{gallery}</div>
+  {need("Festival and event photos", "Durga Puja, Diwali, Holi, Christmas, Independence Day, birthdays, outings and award nights. Five to ten from each, landscape.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Voices from the floor.</h2><p>Replaces general claims with real people.</p></div>
+  <div class="voices slot">{voices}</div>
+  {need("3 to 6 employee quotes", "Name, role, office, years at Teleminds, a photo, and written consent to publish.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+  <div class="slot ph-portrait">{img3d("briefcase")}<span>Founder or MD portrait</span></div>
+  <div>
+    <div class="section-head"><h2>A word from the founder.</h2><p>Who started Teleminds, why, and what they promise clients and staff.</p></div>
+    {need("Founder or MD message and photo", "A short paragraph in their words and a portrait.")}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="abroad slot" style="margin-top:0">
+    <div class="text"><h3>From Kolkata to Australia.</h3><p>One person who moved from our Indian teams to an Australian branch, in two lines.</p></div>
+    <div class="ph-img tall">{img3d("rocket")}<span>Photo of them at work in Australia</span></div>
+  </div>
+  {need("An Australia story", "Name, role, when they moved, a photo, and consent.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Teleminds at a glance.</h2><p>Only numbers Teleminds confirms will be published.</p></div>
+  <div class="pstats slot">{stats}</div>
+  {need("Facts you are happy to publish", "Year founded, headcount or seats, languages, years running, and the Google Business profile link.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Offices with real photos.</h2></div>
+  <div class="offices slot">{offices}</div>
+  {need("Office photos and contact details", "Entrance or signage and reception for each office, a phone number for Shaila Tower, confirmation of the Delhi number, and an enquiry email for the contact form.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Social profiles.</h2><p>Linked from the footer and Contact page, with the Google rating and AmbitionBox score shown where Teleminds is happy to.</p></div>
+  <div class="socials slot"><div class="soc"><b>LinkedIn</b><span>Company page</span><em>For clients and experienced hires</em></div><div class="soc"><b>Facebook</b><span>Page</span><em>Events, festivals and hiring posts</em></div><div class="soc"><b>Instagram</b><span>Profile</span><em>Life at Teleminds, reels from the floor</em></div><div class="soc"><b>YouTube</b><span>Channel</span><em>Office film and training clips, if any</em></div><div class="soc"><b>Google Business</b><span>Profile for each office</span><em>Map pin, reviews and star rating</em></div><div class="soc"><b>Naukri</b><span>Company page</span><em>Already linked from Careers</em></div><div class="soc"><b>AmbitionBox</b><span>Company page</span><em>Employee ratings job seekers check first</em></div><div class="soc"><b>Glassdoor</b><span>Company page</span><em>Employee reviews</em></div><div class="soc"><b>Indeed</b><span>Company page</span><em>More job listings</em></div><div class="soc"><b>WhatsApp Business</b><span>Number</span><em>A chat button for applicants and clients</em></div><div class="soc"><b>X (Twitter)</b><span>Handle</span><em>Only if it is active</em></div></div>
+  {need("Links to every active profile", "Send the URL for each one Teleminds runs, and say which are active. We only link profiles that are kept up to date.")}
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="section-head"><h2>Also needed.</h2></div>
+  <ul class="needs-list">
+    <li><b>Open roles</b> with their Naukri links, for the Careers page.</li>
+    <li><b>Hiring details:</b> interview steps, documents, training length, shifts, and benefits like transport, meals or night allowance.</li>
+    <li><b>Logo as a vector file</b> (SVG, AI or PDF). We only have the 2017 PNG.</li>
+    <li><b>Certifications,</b> if any: ISO, data security, call recording compliance.</li>
+    <li><b>A privacy policy,</b> or approval for us to draft one, because the form collects names and numbers.</li>
+    <li><b>Blog topics,</b> or permission to retire the 2017 to 2019 posts.</li>
+  </ul>
+</div></section>
+"""
+    return layout("/prototype/", "Prototype: what we need from Teleminds", "Content checklist prototype.", body, noindex=True)
+
+
 # ---------------------------------------------------------------- build
 def write(path: str, content: str) -> None:
     out = DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html"
@@ -548,12 +658,18 @@ def main() -> None:
     pages = {"/": home(), "/services/": services(), "/careers/": careers(), "/contact-us/": contact(), "/blog/": blog_index(), "/brand/": brand()}
     for p in POSTS:
         pages[f"/blog/{p['slug']}/"] = blog_post(p)
+    # Local-only prototype: PROTOTYPE=1 python3 build.py. Its media folder is gitignored
+    # (example footage belongs to acquire.ai), so Vercel never builds or serves it.
+    proto = ROOT / "prototype"
+    if os.environ.get("PROTOTYPE") and proto.exists():
+        shutil.copytree(proto, DIST / "prototype-media")
+        pages["/prototype/"] = prototype()
     # The old WordPress category archive pointed at the blog list; keep the URL alive.
     pages["/blog/category/blog-posts-category/"] = blog_index("/blog/").replace('<meta name="robots"', '<meta name="robots"')
     for path, html_ in pages.items():
         write(path, html_)
 
-    urls = [p for p in pages if p not in ("/brand/", "/blog/category/blog-posts-category/")]
+    urls = [p for p in pages if p not in ("/brand/", "/prototype/", "/blog/category/blog-posts-category/")]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE['domain']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     (DIST / "sitemap.xml").write_text(sitemap)

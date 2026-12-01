@@ -6,8 +6,8 @@
   "description": "Teleminds runs customer support, telemarketing and lead generation teams from Kolkata and New Delhi for businesses in India and Australia.",
   "naukriCompanyUrl": "https://www.naukri.com/teleminds-overview-3295110?tab=jobs",
   "formEndpoint": "",
-  "enquiryEmail": "",
-  "_todo": "Set formEndpoint (e.g. a Formspree/Basin URL or your own handler) or enquiryEmail before launch. Add a phone number for Shaila Tower and confirm the Delhi number.",
+  "enquiryEmail": "it@mindlabz.com.au",
+  "_todo": "Add a phone number for Shaila Tower and confirm the Delhi number.",
   "offices": [
     {
       "id": "salt-lake",
