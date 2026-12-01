@@ -3,8 +3,10 @@
   "legalName": "Teleminds Infotech",
   "domain": "https://www.telemindsinfotech.com",
   "tagline": "Customer conversations, handled with care.",
-  "description": "Teleminds runs customer support, telemarketing and lead generation teams from Kolkata and New Delhi for businesses in India and Australia.",
+  "description": "Teleminds Infotech is an ISO 9001:2015 certified business process outsourcing partner, delivering customer acquisition, customer experience and back-office operations from secure centres in Kolkata and New Delhi for more than 20 years.",
+  "footerBlurb": "Teleminds Infotech is an ISO 9001:2015 certified business process outsourcing partner, delivering customer acquisition, customer experience and back-office operations from secure centres in Kolkata and New Delhi for more than 20 years.",
   "naukriCompanyUrl": "https://www.naukri.com/teleminds-overview-3295110?tab=jobs",
+  "jobsUrl": "",
   "formEndpoint": "",
   "enquiryEmail": "it@mindlabz.com.au",
   "_todo": "Add a phone number for Shaila Tower and confirm the Delhi number.",
@@ -12,11 +14,11 @@
     {
       "id": "salt-lake",
       "city": "Kolkata",
-      "name": "Megatherm (Head office)",
+      "name": "Kolkata — Head Office",
       "lines": [
-        "Megatherm Building, 8th Floor, Plot L1",
+        "8th Floor, Plot L1, Megatherm Building",
         "Block GP, Sector V, Salt Lake",
-        "Kolkata 700091"
+        "Kolkata, West Bengal 700091"
       ],
       "phone": "+91 33 4002 2418",
       "maps": "Megatherm Building, Block GP, Sector V, Salt Lake, Kolkata 700091"
@@ -24,7 +26,7 @@
     {
       "id": "shaila-tower",
       "city": "Kolkata",
-      "name": "Shaila Tower",
+      "name": "Kolkata — Shaila Tower",
       "lines": [
         "Shaila Tower, J1/16, EP Block",
         "Sector V, Salt Lake",
@@ -35,7 +37,7 @@
     {
       "id": "delhi",
       "city": "New Delhi",
-      "name": "Tilak Nagar",
+      "name": "New Delhi",
       "lines": [
         "A-18, 2nd Floor, Ganesh Nagar",
         "Opp. Metro Pillar No. 534",

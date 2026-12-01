@@ -169,15 +169,15 @@
         const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        show("ok", "Thanks, we have your message. Someone from our team will call you back within one working day.");
+        show("ok", "Thank you. A member of our team will be in touch shortly.");
       } catch {
         show("warn", "That did not go through. Please try again, or call the office nearest to you.");
       } finally {
-        btn.disabled = false; btn.textContent = "Send message";
+        btn.disabled = false; btn.textContent = "Send Enquiry";
       }
     } else if (email) {
       const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${email}?subject=${encodeURIComponent("Website enquiry: " + data.get("userSelect"))}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent("Website enquiry: " + data.get("Interested in"))}&body=${encodeURIComponent(body)}`;
     } else {
       show("warn", "Online enquiries are not switched on yet. Please call one of our offices listed on this page.");
     }

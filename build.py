@@ -51,7 +51,7 @@ def tel(phone: str) -> str:
     return "tel:" + phone.replace(" ", "")
 
 
-NAV = [("Home", "/"), ("What we do", "/services/"), ("Careers", "/careers/"), ("Locations", "/#locations"), ("Blog", "/blog/")]
+NAV = [("Services", "/services/"), ("Security", "/technology-security/"), ("Quality", "/quality/"), ("About", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact-us/")]
 
 
 def layout(path: str, title: str, description: str, body: str, *, noindex: bool = False, jsonld: str = "", preload: str = "") -> str:
@@ -60,10 +60,11 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         f'<li><a href="{href}"{" aria-current=\"page\"" if (path == href or (href != "/" and path.startswith(href))) else ""}>{label}</a></li>'
         for label, href in NAV
     )
-    full_title = title if title.startswith(SITE["legalName"]) else f"{title} | {SITE['legalName']}"
+    full_title = title if "Teleminds" in title or " | " in title else f"{title} | {SITE['legalName']}"
     offices_foot = "".join(
-        f'<li><a href="{tel(o["phone"]) if o.get("phone") else maps_url(o["maps"])}">{e(o["name"].split(" (")[0])}, {e(o["city"])}</a></li>' for o in SITE["offices"]
+        f'<li>{e(o["name"])}' + (f'<br><a href="{tel(o["phone"])}">{e(o["phone"])}</a>' if o.get("phone") else "") + "</li>" for o in SITE["offices"]
     )
+    services_foot = "".join(f'<li><a href="/services/#{s_["id"]}">{e(s_["card"])}</a></li>' for s_ in SERVICES)
     return f"""<!doctype html>
 <html lang="en-IN">
 <head>
@@ -89,11 +90,12 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <body>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
+<div class="utility"><div class="wrap"><a href="/quality/">ISO 9001:2015 Certified</a></div></div>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="{e(SITE['legalName'])} home">{LOGO}</a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact-us/">Contact us</a></li></ul>
+    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact-us/">Partner With Us</a></li></ul>
   </nav>
 </header>
 <main id="main">
@@ -104,21 +106,18 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
     <div class="foot">
       <div>
         <a class="brand" href="/">{LOGO}</a>
-        <p>{e(SITE['description'])}</p>
+        <p>{e(SITE['footerBlurb'])}</p>
       </div>
+      <div><h4>Services</h4><ul>{services_foot}</ul></div>
       <div><h4>Company</h4><ul>
-        <li><a href="/services/">What we do</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/quality/">Quality</a></li>
         <li><a href="/careers/">Careers</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li><a href="/contact-us/">Contact</a></li>
       </ul></div>
-      <div><h4>Our offices</h4><ul>{offices_foot}</ul></div>
-      <div><h4>Jobs</h4><ul>
-        <li><a href="/careers/">Open roles</a></li>
-        <li><a href="{SITE['naukriCompanyUrl']}" target="_blank" rel="noopener">Teleminds on Naukri</a></li>
-      </ul></div>
+      <div><h4>Contact</h4><ul>{offices_foot}</ul></div>
     </div>
-    <div class="legal"><span>&copy; {YEAR} {e(SITE['legalName'])}. All rights reserved.</span><span>Kolkata and New Delhi, India</span></div>
+    <div class="legal"><span>&copy; {YEAR} {e(SITE['legalName'])} Private Limited. All rights reserved.</span></div>
   </div>
 </footer>
 <script src="/assets/js/main.js" defer></script>
@@ -131,100 +130,210 @@ def office_cards() -> str:
     out = []
     for i, o in enumerate(SITE["offices"]):
         tint = ["blue", "mint", "peach"][i % 3]
-        note = '<span class="note">Street address to be confirmed</span>' if o.get("unconfirmed") else ""
         out.append(f"""<article class="office reveal" style="--i:{i}">
   {icon("office" if i == 0 else "pin", tint)}
-  <div><div class="city">{e(o['city'])}</div><h3>{e(o['name'])}</h3></div>
-  <address>{'<br>'.join(e(l) for l in o['lines'])}</address>{note}
+  <h3>{e(o['name'])}</h3>
+  <address>{'<br>'.join(e(l) for l in o['lines'])}</address>
   <div class="row">
     {f'<a class="btn btn-ghost" href="{tel(o["phone"])}">{e(o["phone"])}</a>' if o.get("phone") else ""}
-    <a class="btn btn-ghost" href="{maps_url(o['maps'])}" target="_blank" rel="noopener">Directions</a>
+    <a class="btn btn-ghost" href="{maps_url(o['maps'])}" target="_blank" rel="noopener">Get Directions</a>
   </div>
 </article>""")
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- copy helpers
+# Copy below comes from "Teleminds Infotech - Corporate Website Content" (30 Nov 2026).
+# Lay it out, do not rewrite it. Items marked [CONFIRM] there are left out until confirmed (see README).
+CONTACT = "/contact-us/"
+
+
+def em(text: str) -> str:
+    """Escape text, turning *word* into the headline's one emphasised word."""
+    parts = e(text, quote=False).split("*")
+    return "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
+
+
+def btn(label: str, href: str, cls: str = "btn-primary") -> str:
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return f'<a class="btn {cls}" href="{e(href)}"{ext}>{e(label)}</a>'
+
+
+def dots_list(items: list[str], cls: str = "ticks") -> str:
+    return f'<ul class="{cls}">' + "".join(f"<li>{e(x, quote=False)}</li>" for x in items) + "</ul>"
+
+
+def page_hero(headline: str, sub: str, buttons: str = "", photo: str = "services-photo") -> str:
+    row = f'<div class="cr-btn-row">{buttons}</div>' if buttons else ""
+    return f"""<section class="reference-page-hero {photo}"><div class="wrap"><div>
+  <h1>{em(headline)}</h1><p class="lede">{e(sub, quote=False)}</p>{row}
+</div></div></section>"""
+
+
+def intro(headline: str, text: str) -> str:
+    return f'<section class="statement"><div class="wrap"><h2>{em(headline)}</h2><p>{e(text, quote=False)}</p></div></section>'
+
+
+def steps(headline: str, items: list[tuple[str, str, str, str]], anchor: str = "") -> str:
+    track = '<span class="line" aria-hidden="true"></span>' + "".join(
+        f'<div class="step" style="--i:{i}">{icon(n, t)}<h3><b>{i + 1}</b>{e(h)}</h3><p>{e(p, quote=False)}</p></div>'
+        for i, (n, t, h, p) in enumerate(items)
+    )
+    return f"""<section class="process"{f' id="{anchor}"' if anchor else ''}><div class="wrap">
+  <div class="section-head reveal"><h2>{em(headline)}</h2></div><div class="track">{track}</div>
+</div></section>"""
+
+
+def stat_bar(items: list[tuple[str, str]], caption: str = "") -> str:
+    cells = "".join(f'<div><dt>{e(l)}</dt><dd>{e(f)}</dd></div>' for f, l in items)
+    cap = f'<p class="trust-cap">{e(caption)}</p>' if caption else ""
+    return f'<div class="trust"><div class="wrap"><dl class="n{len(items)}">{cells}</dl>{cap}</div></div>'
+
+
+def trust_bar() -> str:
+    return stat_bar([
+        ("20+", "Years of outsourcing excellence"),
+        ("5 yrs", "Average client partnership"),
+        ("97%", "Quality score across programmes"),
+        ("2 wks", "From signed brief to live team"),
+    ], "ISO 9001:2015 certified Quality Management System.")
+
+
+def discretion() -> str:
+    return """<section class="discretion"><div class="wrap"><div class="discretion-box">
+  <h2>Discretion is part of the service.</h2>
+  <p>Many of the brands we represent prefer to keep their partnership private. We honour that — and let five-year average partnerships speak for us instead. References are available to qualified prospects under NDA.</p>
+</div></div></section>"""
+
+
+def cta(headline: str, buttons: str, text: str = "", small: str = "") -> str:
+    return f"""<section class="closing bleed"><div class="wrap"><div class="closing-inner">
+  <div><h2>{em(headline)}</h2>{f'<p>{e(text, quote=False)}</p>' if text else ''}</div>
+  <div class="cta-side"><div class="cta-btns">{buttons}</div>{f'<small>{e(small)}</small>' if small else ''}</div>
+</div></div></section>"""
+
+
 SERVICES = [
     {
-        "id": "customer-support", "icon": "headset", "tint": "blue",
-        "title": "Customer support",
-        "short": "Inbound voice, chat and email teams who answer as your brand, resolve on first contact where they can, and escalate cleanly when they can't.",
-        "points": ["Inbound calls, live chat and email", "Order, billing and account queries", "Complaint handling and escalation", "Cover across Indian and Australian business hours"],
+        "id": "customer-acquisition", "icon": "target", "tint": "peach",
+        "card": "Customer Acquisition", "short": "Outbound sales, lead generation and appointment setting built to convert.",
+        "title": "Customer Acquisition and Revenue Growth",
+        "promise": "Tell us who your buyer is. We'll find them, qualify them and book the meeting.",
+        "body": "Our sales and business development teams run multichannel acquisition programmes that fill your pipeline and close revenue. Every campaign is scripted to your offer, compliance-checked before launch and tracked against conversion and cost-per-acquisition targets.",
+        "caps": ["Outbound telesales", "B2B and B2C lead generation", "Lead qualification", "Appointment setting", "Upsell and cross-sell", "Win-back and retention", "Surveys and market research", "Event and webinar registration"],
+        "measure": ["Conversion rate", "Cost per acquisition", "Appointments held", "Revenue per hour"],
     },
     {
-        "id": "telemarketing", "icon": "phone", "tint": "mint",
-        "title": "Telemarketing and sales",
-        "short": "Outbound campaigns run by trained callers who follow your script and compliance rules.",
-        "points": ["Outbound sales and upsell campaigns", "Renewals and win-back calls", "Script and compliance adherence", "Daily call outcome reporting"],
+        "id": "customer-experience", "icon": "headset", "tint": "blue",
+        "card": "Customer Experience", "short": "Omnichannel support that protects your brand and builds loyalty.",
+        "title": "Customer Experience and Support",
+        "promise": "Every conversation your customers have with you — handled as if it were your own team.",
+        "body": "We deliver inbound voice, email, live chat and social support as a seamless extension of your brand. Agents are trained on your products and tone of voice, supported by knowledge bases and calibrated QA, and empowered to resolve at first contact.",
+        "caps": ["Inbound voice", "Email and ticketing", "Live chat and messaging", "Technical helpdesk", "Complaints and escalations", "Onboarding and welcome calls", "After-hours cover"],
+        "measure": ["First-contact resolution", "CSAT and NPS", "Average handle time", "Service level"],
     },
     {
-        "id": "lead-generation", "icon": "target", "tint": "peach",
-        "title": "Lead generation",
-        "short": "Prospecting and qualification that hands your sales team warm, booked conversations.",
-        "points": ["Prospect research and list building", "Lead qualification calls", "Appointment setting into your calendar", "CRM updates after every call"],
+        "id": "back-office", "icon": "clipboard", "tint": "mint",
+        "card": "Back Office Operations", "short": "Accurate, high-volume processing measured against SLA.",
+        "title": "Back Office and Back-of-House Operations",
+        "promise": "Accurate, scalable processing that frees your people to focus on growth.",
+        "body": "We take on the high-volume work that keeps a business running. Documented SOPs, maker-checker controls and daily SLA reporting keep accuracy high as volumes scale.",
+        "caps": ["Data entry and enrichment", "Order and application processing", "Sales verification and welcome checks", "Claims and account administration", "Reconciliation", "Document management", "Quality assurance auditing"],
+        "measure": ["Accuracy", "Turnaround time", "Backlog", "Cost per transaction"],
     },
     {
-        "id": "business-development", "icon": "growth", "tint": "butter",
-        "title": "Business development support",
-        "short": "A dedicated team that follows up, nurtures and keeps your pipeline moving.",
-        "points": ["Follow-up and nurture calling", "Market and customer surveys", "Customer feedback collection", "Pipeline and data hygiene"],
+        "id": "recruitment", "icon": "briefcase", "tint": "butter",
+        "card": "Recruitment and Talent", "short": "Curated teams, hired and trained for your floor.",
+        "title": "Recruitment and Talent Solutions",
+        "promise": "Curated, not just hired.",
+        "body": "Our in-house talent acquisition team sources, screens and onboards people matched to each campaign's skills and culture. Engage us for a dedicated team build, recruitment process outsourcing or staff augmentation — with a bench ready to scale.",
+        "caps": ["Campaign-specific hiring", "Assessment and screening", "Induction and product training", "Recruitment process outsourcing", "Succession planning"],
+        "measure": ["Time to hire", "Speed to proficiency", "Retention"],
+    },
+    {
+        "id": "dedicated-teams", "icon": "team", "tint": "blue",
+        "card": "Dedicated Teams", "short": "Your team, our floor — a fully managed offshore extension.",
+        "title": "Dedicated Outsourced Teams",
+        "promise": "Your team. Our floor. Full transparency.",
+        "body": "For long-term offshore capability, we provide dedicated teams under a managed-services or build-operate model. You set the direction; we handle recruitment, facilities, technology, HR, payroll, compliance and day-to-day management.",
+        "caps": ["Dedicated seats and supervisors", "Client-branded workspaces", "Shared governance and reporting", "Scalable seat plans"],
+        "measure": ["Agreed KPIs, SLAs and quarterly business outcomes"],
+    },
+    {
+        "id": "technology", "icon": "laptop", "tint": "mint",
+        "card": "Technology and Development", "short": "Integrations, automation and applications built by people who know the floor.",
+        "title": "Technology and Application Development",
+        "promise": "Tools built by people who understand the floor.",
+        "body": "Backed by our group technology team, we design and build the systems that make operations faster and smarter — from CRM integrations to custom dashboards and cloud telephony.",
+        "caps": ["CRM and API integrations", "Workflow automation", "Real-time reporting dashboards", "Cloud dialler and telephony solutions", "Custom web applications"],
+        "measure": ["Delivery on scope, time and uptime"],
+    },
+    {
+        "id": "ai-coaching", "icon": "bulb", "tint": "butter",
+        "card": "AI-Assisted Coaching", "short": "Every call analysed. Every agent improving.",
+        "title": "AI-Assisted Coaching and Training",
+        "promise": "Every call analysed. Every agent improving.",
+        "body": "AI-driven speech analytics, automated quality scoring and lifelike roleplay simulations help every agent improve on every call. Supervisors get targeted coaching cues, new hires reach proficiency sooner, and quality stays consistent across the whole team.",
+        "caps": ["Speech and sentiment analytics", "Automated QA scoring", "AI roleplay practice", "Personalised coaching plans", "Compliance keyword monitoring"],
+        "measure": ["Quality score", "Speed to proficiency", "Compliance adherence"],
     },
 ]
 
-VALUES = [
-    ("heart", "peach", "Compassion and understanding", "Life throws hard moments at everyone. We give our people the support and flexibility to get through them."),
-    ("seedling", "mint", "Health, family and balance", "Family-friendly policies and a healthy work-life balance keep our teams steady and productive."),
-    ("bulb", "butter", "Flexibility", "We adopt new tools and ways of working early, and train our teams so change never catches them out."),
-    ("shield", "blue", "Positive values", "Reliability, honesty and accountability, practised by managers first so teams follow."),
+PILLARS = [
+    ("shield", "blue", "Network security and segmentation", "Every programme on its own network. Nothing crosses the line.", [
+        "Dedicated, segmented networks per client programme and department",
+        "High-availability next-generation firewall clusters at every site",
+        "Default-deny policies; only approved applications and destinations reachable",
+        "Encrypted site-to-site tunnels linking our India centres and Australian operations",
+        "Continuous traffic monitoring and intrusion alerting"]),
+    ("envelope", "mint", "Encryption everywhere", "Encrypted in transit. Encrypted at rest.", [
+        "TLS-encrypted access to every client system and platform",
+        "Secure SIP and encrypted media options for voice traffic",
+        "Encrypted VPN for all remote and administrative access",
+        "Encrypted storage for call recordings, backups and data at rest"]),
+    ("pin", "peach", "Cross-border data control", "Your data stays where you say it stays.", [
+        "Client data remains on client-approved platforms and hosting regions, including Australian-hosted environments",
+        "Agents work inside client systems — customer records are not copied to local machines",
+        "Data flows mapped and documented for each programme to support Australian Privacy Principles obligations",
+        "Data processing terms and NDAs aligned to each client's regulatory requirements"]),
+    ("clipboard", "butter", "Secure information handling", "Clean desks. Locked endpoints. Logged access.", [
+        "Role-based, least-privilege access, reviewed regularly and revoked on exit",
+        "Privileged access management for all administrative activity, with session recording",
+        "USB, removable media and unauthorised printing disabled on production endpoints",
+        "Mobile phones and personal devices restricted on production floors",
+        "Clean-desk and clear-screen policies, enforced and audited",
+        "Biometric or card-controlled entry and CCTV coverage across production areas",
+        "Background checks, confidentiality agreements and security awareness training for every employee"]),
+    ("office", "blue", "Resilience and failover", "Built so a bad day stays invisible to your customers.", [
+        "Redundant enterprise-grade internet links from multiple carriers at every centre, with automatic failover",
+        "High-availability routing and firewalls — no single point of failure at the network edge",
+        "Cloud-based contact-centre platform, so agents and campaigns move between sites without re-engineering",
+        "Three centres across two cities for geographic redundancy and business continuity",
+        "Uninterruptible power and generator back-up",
+        "Documented and tested business continuity and disaster recovery plans"]),
+    ("growth", "mint", "Monitoring, logging and audit", "If it happens on our network, we know about it.", [
+        "Centralised logging of system, access and network events",
+        "24/7 infrastructure monitoring with automated alerting",
+        "Full call recording and secure, searchable retrieval for QA and compliance",
+        "Regular internal audits under our ISO 9001:2015 management system"]),
 ]
 
-WORKING = [
-    ("rocket", "blue", "Multiple growth opportunities", "Room to move up to team leader and beyond as you build skill and experience."),
-    ("money", "mint", "Industry-benchmarked pay", "Salaries measured against the industry, so good work is paid fairly."),
-    ("trophy", "butter", "Performance and attendance incentives", "Extra earnings for strong results and for turning up, every month."),
-    ("seedling", "peach", "Family-friendly policies", "A healthy work-life balance and support when home life needs you."),
+STACK = [
+    "Cloud contact-centre and dialler platform with omnichannel routing",
+    "WebRTC softphones — no hardware dependency, rapid seat moves",
+    "CRM integration with client platforms via secure APIs",
+    "Real-time dashboards and scheduled performance reporting",
+    "AI speech analytics, automated QA and roleplay-based coaching",
+    "Virtualised server infrastructure for rapid, resilient deployment",
+    "Workflow automation to remove manual, error-prone steps",
 ]
-
-PERKS = [("rocket", "Multiple growth opportunities"), ("money", "Industry-benchmarked pay"), ("trophy", "Performance and attendance incentives")]
-
-MARQUEE = ["Customer support", "Telemarketing", "Lead generation", "Appointment setting", "Customer surveys", "Sales follow-up"]
-
-
-def svc_index(link: bool) -> str:
-    rows = []
-    for s_ in SERVICES:
-        tag, attrs = ("a", f' href="/services/#{s_["id"]}"') if link else ("article", f' id="{s_["id"]}"')
-        points = "".join(f"<li>{e(x)}</li>" for x in s_["points"])
-        rows.append(f"""<li><{tag} class="svc-row"{attrs}>
-  <div class="svc-head">{icon(s_['icon'], s_['tint'])}<h3>{e(s_['title'])}</h3></div>
-  <p>{e(s_['short'])}</p>
-  {f"<ul>{points}</ul>" if not link else ""}
-</{tag}></li>""")
-    return f'<ul class="svc-index">{"".join(rows)}</ul>'
 
 
 # ---------------------------------------------------------------- pages
 def home() -> str:
-    steps = [
-        ("clipboard", "blue", "Understand", "We learn your product, customers, scripts and the numbers you care about."),
-        ("gradcap", "mint", "Hire and train", "We recruit for your campaign and train the team on your process before day one."),
-        ("headset", "peach", "Go live", "Your team starts taking or making calls, with a team leader on the floor."),
-        ("growth", "butter", "Report and improve", "Regular reporting and call reviews, so quality keeps improving month to month."),
-    ]
-    track = '<span class="line" aria-hidden="true"></span>' + "".join(
-        f'<div class="step" style="--i:{i}">{icon(n, t)}<h3><b>{i + 1}</b>{h}</h3><p>{p}</p></div>' for i, (n, t, h, p) in enumerate(steps)
-    )
-    values = "".join(
-        f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in VALUES
-    )
-    working = "".join(
-        f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in WORKING
-    )
-    perks = "".join(f'<li>{img3d(n)}{t}</li>' for n, t in PERKS)
-    items = "".join(f"<li>{e(w)}{DOTS}</li>" for w in MARQUEE)
-    bars = "<i></i>" * 14
-    hellos = json.dumps(["Hello!", "Namaste!", "Nomoshkar!", "G'day!"])
-
+    cards = "".join(f"""<li><a class="svc-row" href="/services/#{s_['id']}">
+  <div class="svc-head">{icon(s_['icon'], s_['tint'])}<h3>{e(s_['card'])}</h3></div><p>{e(s_['short'], quote=False)}</p>
+</a></li>""" for s_ in SERVICES)
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg" aria-hidden="true" data-ambient-video>
@@ -232,112 +341,38 @@ def home() -> str:
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>Supporting better customer engagement, from Kolkata and Delhi</h1>
-    <p class="lede">Teleminds Infotech brings empathy, solutions and support to your customers, with teams in three offices across India.</p>
-    <div class="ctas">
-      <a class="btn hero-primary" href="/services/">See what we do <span aria-hidden="true">›</span></a>
-      <a class="btn hero-contact" href="/contact-us/">Contact us <span aria-hidden="true">›</span></a>
-    </div>
+    <p class="hero-eyebrow">ISO 9001:2015 Certified BPO · Kolkata · New Delhi</p>
+    <h1>{em("Customer engagement, *engineered* for scale.")}</h1>
+    <p class="lede">For more than 20 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
+    <div class="ctas">{btn("Partner With Us", CONTACT, "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>
   </div>
 </section>
-
-<div class="band-marquee" aria-label="Services: {e(', '.join(MARQUEE))}">
-  <div class="track-m" aria-hidden="true"><ul>{items}</ul><ul>{items}</ul></div>
-</div>
-
-<div class="facts"><div class="wrap"><div class="facts-row reveal">
-  <div class="fact">{icon('office', 'blue')}<div><strong>3 offices</strong><span>Two in Kolkata, one in New Delhi</span></div></div>
-  <div class="fact">{icon('calendar', 'mint')}<div><strong>India and Australia</strong><span>Shifts that match your hours</span></div></div>
-  <div class="fact">{icon('gradcap', 'peach')}<div><strong>Teams built for you</strong><span>Hired and trained per campaign</span></div></div>
-</div></div></div>
-
-<section id="services">
-  <div class="wrap">
-    <div class="section-head reveal"><h2>Every conversation your customers have with you.</h2></div>
-    {svc_index(link=True)}
-  </div>
-</section>
-
-<section class="film-quote">
-  <div class="wrap">
-    <figure class="quote">
-      <blockquote>&ldquo;Good communication between the management and the employees is the key.&rdquo;</blockquote>
-      <cite>What we believe at Teleminds</cite>
-    </figure>
-  </div>
-</section>
-<section class="workplace-film ambient-band" aria-label="Customer support workplace film">
-  <div class="wrap">
-    <figure>
-      <div class="film-frame">
-        <video id="workplace-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080" poster="/assets/video/teleminds-office-culture-poster.jpg" aria-label="Teleminds office culture" data-ambient-video>
-          <source src="/assets/video/teleminds-office-culture.mp4" type="video/mp4">
-        </video>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<section class="process">
-  <div class="wrap">
-    <div class="section-head reveal"><h2>From first call to a team on the floor.</h2><p>A clear setup process, so you know who is speaking for your brand and how they are doing.</p></div>
-    <div class="track">{track}</div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="why">
-      <div class="section-head"><h2>Happy teams give better service.</h2><p>Our clients get consistent, experienced callers because our people stay. Here is why.</p></div>
-      <div class="tabs" role="tablist" aria-label="Why Teleminds">
-        <button class="tab" role="tab" id="tab-values" aria-controls="panel-values" aria-selected="true">Our values</button>
-        <button class="tab" role="tab" id="tab-working" aria-controls="panel-working" aria-selected="false" tabindex="-1">Working here</button>
-      </div>
-      <div class="pcards" role="tabpanel" id="panel-values" aria-labelledby="tab-values">{values}</div>
-      <div class="pcards" role="tabpanel" id="panel-working" aria-labelledby="tab-working" hidden>{working}</div>
-    </div>
-  </div>
-</section>
-
-<section id="careers" class="bleed">
-  <div class="wrap">
-    <div class="cband">
-      <div>
-        <h2>Start your career in customer experience.</h2>
-        <p>We hire freshers and experienced callers in Kolkata and New Delhi, and train you on the job.</p>
-        <ul class="perks">{perks}</ul>
-        <a class="btn btn-primary" href="/careers/">See open roles</a>
-      </div>
-      <div class="pic" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="ph"><img src="/assets/photos/coworkers.jpg" alt="" width="1400" height="933" loading="lazy" style="object-position:60% 50%"></div>
-        <span class="sat s1">{img3d('briefcase')}</span><span class="sat s2">{img3d('rocket')}</span>
-      </div>
-    </div>
-    <div class="abroad">
-      <div class="text">
-        <h3>Our best people go on to work in Australia.</h3>
-        <p>With offices in India and Australia, there is real room to grow. Determined, skilful people from our Indian teams are sent to work in our Australian branches.</p>
-        <a href="/careers/">How careers grow here</a>
-      </div>
-      <figure><img src="/assets/photos/team.jpg" alt="Colleagues working together at their desks" width="1400" height="933" loading="lazy"><div class="chip2"><b>2 countries</b>India and Australia</div></figure>
-    </div>
-  </div>
-</section>
-
-<section id="locations">
-  <div class="wrap">
-    <div class="section-head reveal"><h2>Visit us in Kolkata or New Delhi.</h2></div>
-    <div class="offices">{office_cards()}</div>
-  </div>
-</section>
-
-<section class="closing bleed">
-  <div class="wrap"><div class="closing-inner">
-    <div><h2>Need a team to talk to your customers?</h2><p>Tell us what your customers need and we will talk through how our teams in Kolkata and New Delhi can help.</p></div>
-    <a class="btn btn-primary" href="/contact-us/">Talk to us</a>
-  </div></div>
-</section>
+{trust_bar()}
+{intro("We don't just fill seats. We run *outcomes*.", "Outsourcing works when your partner shares your targets, not just your timesheets. Every Teleminds programme is built around the numbers you care about — conversion, resolution, accuracy and cost-to-serve — and reported against them, every week.")}
+<section id="services"><div class="wrap">
+  <div class="section-head reveal"><h2>{em("Seven capabilities. *One* accountable partner.")}</h2></div>
+  <ul class="svc-index seven">{cards}</ul>
+  <p class="after-link"><a href="/services/">Explore Our Services <span class="arrow" aria-hidden="true">→</span></a></p>
+</div></section>
+<section class="split"><div class="wrap split-grid">
+  <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
+    <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
+    {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
+  <figure><img src="/assets/photos/team.jpg" alt="Colleagues working together at their desks" width="1400" height="933" loading="lazy"></figure>
+</div></section>
+{steps("From first call to a team on the floor in *two weeks*.", [
+    ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
+    ("gradcap", "mint", "Build", "We recruit, curate and train a dedicated team on your products, systems and voice."),
+    ("rocket", "peach", "Launch", "Go live in as little as two weeks, with hypercare, QA calibration and daily reporting."),
+    ("growth", "butter", "Optimise", "AI-assisted coaching, analytics and quarterly business reviews lift performance every month.")])}
+<section class="split"><div class="wrap split-grid flip">
+  <div><h2>{em("Your data, *locked down*.")}</h2>
+    <p>Segmented networks, encrypted connections, controlled floors and multi-site failover. Our infrastructure is designed by a group ICT team that also builds enterprise telephony and AI platforms.</p>
+    <p class="after-link"><a href="/technology-security/">See Our Security <span class="arrow" aria-hidden="true">→</span></a></p></div>
+  <figure><img src="/assets/careers/office-open.jpg" alt="Open-plan office floor with rows of desks" loading="lazy"></figure>
+</div></section>
+{discretion()}
+{cta("Ready to scale with a partner who has done it for *two decades*?", btn("Partner With Us", CONTACT), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
 """
     org = {
         "@context": "https://schema.org",
@@ -347,111 +382,174 @@ def home() -> str:
         "logo": SITE["domain"] + "/assets/img/logo.png",
         "description": SITE["description"],
         "location": [
-            {"@type": "Place", "name": f"{SITE['legalName']} {o['name']}", **({"telephone": o["phone"]} if o.get("phone") else {}),
+            {"@type": "Place", "name": f"{SITE['legalName']}, {o['name']}", **({"telephone": o["phone"]} if o.get("phone") else {}),
              "address": {"@type": "PostalAddress", "streetAddress": ", ".join(o["lines"][:-1]), "addressLocality": o["city"], "addressCountry": "IN"}}
             for o in SITE["offices"]
         ],
     }
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>'
-    pre = '<link rel="preload" href="/assets/photos/agent.jpg" as="image">'
-    return layout("/", f"{SITE['legalName']} | Customer support, telemarketing and lead generation", SITE["description"], body, jsonld=ld, preload=pre)
+    return layout("/", "Teleminds Infotech | ISO 9001 BPO Partner, India", "20+ years delivering sales, customer support and back-office outsourcing for Australian and global brands from Kolkata and New Delhi.", body, jsonld=ld)
 
 
 def services() -> str:
-    body = f"""
-<section class="reference-page-hero services-photo">
-  <div class="wrap">
-    <div>
-      <h1>We help clients simplify their business.</h1>
-      <p class="lede">Supporting top companies with better customer engagement, from teams in Kolkata and New Delhi.</p>
-      <div class="cr-btn-row"><a class="btn cr-btn-gold" href="/contact-us/">Talk to us <span aria-hidden="true">›</span></a></div>
-    </div>
+    blocks = "".join(f"""<article class="sblock" id="{s_['id']}">
+  <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p></div>
+  <div class="sblock-side"><h3>Capabilities</h3>{dots_list(s_['caps'])}<h3>We measure</h3>{dots_list(s_['measure'], "pills")}</div>
+</article>""" for s_ in SERVICES)
+    body = f"""{page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.")}
+{trust_bar()}
+<section class="sblocks"><div class="wrap">{blocks}</div></section>
+{cta("Not sure where to start? *Start small.*", btn("Request a Proposal", CONTACT), "Many clients begin with a focused pilot and scale once the numbers are proven. We'll recommend the right model for your goals.")}"""
+    return layout("/services/", "BPO Services | Sales, Support and Back Office", "Lead generation, telesales, appointment setting, omnichannel support, back office, recruitment and AI coaching — live in as little as 2 weeks.", body)
+
+
+def technology_security() -> str:
+    pillars = "".join(f"""<article class="pillar">{icon(n, t)}<h3>{e(h)}</h3><p class="promise">{e(p)}</p>{dots_list(items)}</article>""" for n, t, h, p, items in PILLARS)
+    body = f"""{page_hero("Enterprise-grade infrastructure. *Uncompromising* security.", "Your customers' data and your brand's reputation deserve more than a seat and a headset. Our delivery centres are engineered by a dedicated group ICT team for isolation, resilience and performance — every shift, every site.", btn("Request Our Security Overview", CONTACT, "cr-btn-gold"))}
+{intro("Security isn't a feature. It's the *floor* we work on.", "The same technology team that builds enterprise telephony and AI platforms for Australian businesses designs, operates and audits our India infrastructure. Security, network and compliance are run as one discipline — not bolted on after the fact.")}
+<section class="pillars"><div class="wrap"><div class="section-head"><h2>Six layers of protection</h2></div><div class="pillar-grid">{pillars}</div></div></section>
+<section class="split"><div class="wrap split-grid">
+  <div><h2>{em("The tools of a modern contact centre. *Built in.*")}</h2><p>Our operations run on cloud-native platforms that give clients real-time visibility and give agents the tools to perform.</p></div>
+  <div>{dots_list(STACK)}</div>
+</div></section>
+{cta("Need the detail for your risk team?", btn("Request Our Security Overview", CONTACT), "We'll share our security overview and walk your IT and compliance team through our controls, under NDA.")}"""
+    return layout("/technology-security/", "Secure BPO Infrastructure | Teleminds Infotech", "Segmented networks, encryption, cross-border data control and multi-site failover protect your customers' data.", body)
+
+
+def quality() -> str:
+    link = lambda u: f'<a href="https://www.{u}" target="_blank" rel="noopener">{u}</a>'
+    rows = [
+        ("Standard", "ISO 9001:2015 — Quality Management System"),
+        ("Certified entity", "Teleminds Infotech Private Limited"),
+        ("Scope", "Providers of business process outsourcing (BPO) and IT enabled services (ITES) to industries"),
+        ("Certification body", "TNV Global Limited, accredited by United Accreditation Foundation (UAF), an IAF member"),
+        ("Certificate number", "P8YCPTCU20250730INDQM1L0"),
+        ("Initial registration", "30 July 2025"),
+        ("Valid until", "29 July 2028"),
+        ("Verify", f"{link('tnv.com')} · {link('iafcertsearch.org')}"),
+    ]
+    cert = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    body = f"""{page_hero("Quality you can *audit*.", "Teleminds Infotech operates an ISO 9001:2015 certified Quality Management System covering every BPO and IT-enabled service we deliver — independently assessed and under ongoing surveillance.")}
+<section class="cert-sec"><div class="wrap"><div class="cert"><dl>{cert}</dl></div></div></section>
+{intro("97% isn't luck. It's a *system*.", "Our 97% quality score is the product of a framework, not a heroic effort. Every programme runs on documented processes, calibrated scoring and continuous improvement — and is independently audited against an international standard.")}
+{steps("Our quality framework", [
+    ("clipboard", "blue", "Define", "Agree KPIs, quality criteria and compliance rules with you before launch."),
+    ("target", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
+    ("gradcap", "peach", "Coach", "Turn findings into targeted, individual coaching within days, not months."),
+    ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
+{stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("20+", "years of delivery")])}
+{cta("See the standard for yourself.", btn("Partner With Us", CONTACT))}"""
+    return layout("/quality/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programmes.", body)
+
+
+def about() -> str:
+    values = [
+        ("heart", "peach", "Support", "We stand behind our clients and our people — especially when it matters most."),
+        ("team", "blue", "Cooperation", "One team with our clients: transparent, collaborative and accountable."),
+        ("seedling", "mint", "Empowerment", "We give our people the skills, tools and trust to make the right call."),
+        ("shield", "blue", "Integrity", "Open, honest communication from the floor to the boardroom."),
+        ("trophy", "butter", "Excellence", "Every interaction measured, coached and improved."),
+    ]
+    vals = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in values)
+    centres = [
+        ("Kolkata — Megatherm Building, Salt Lake Sector V", "Head office and primary delivery centre"),
+        ("Kolkata — Shaila Tower, Salt Lake", "Delivery centre and business continuity site"),
+        ("New Delhi — Tilak Nagar", "North India delivery centre"),
+    ]
+    foot = "".join(f'<article class="office">{icon("office" if i == 0 else "pin", ["blue", "peach", "mint"][i])}<h3>{c}</h3><p>{r}</p></article>' for i, (c, r) in enumerate(centres))
+    body = f"""{page_hero("Two decades. *One* standard.", "Since our first campaign more than 20 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.")}
+{trust_bar()}
+<section class="split"><div class="wrap split-grid">
+  <div>
+    <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Twenty years on, that idea still shapes everything we do.</p>
+    <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
   </div>
-</section>
-<section style="padding-top:24px"><div class="wrap">{svc_index(link=False)}</div></section>
-<section class="closing" style="padding-top:24px">
-  <div class="wrap"><div class="closing-inner reveal">
-    <h2>Tell us about your campaign.</h2>
-    <a class="btn btn-primary" href="/contact-us/">Talk to us</a>
-  </div></div>
-</section>"""
-    return layout("/services/", "What we do", "Customer support, telemarketing, lead generation and business development teams in Kolkata and New Delhi.", body)
+  <figure><img src="/assets/photos/coworkers.jpg" alt="Colleagues talking in an office" width="1400" height="933" loading="lazy"></figure>
+</div></section>
+<section class="mv"><div class="wrap mv-grid">
+  <article><h2>Mission</h2><p>To help our clients win, serve and keep customers by uniting exceptional people, secure infrastructure and intelligent technology.</p></article>
+  <article><h2>Vision</h2><p>To be the most trusted technology-enabled outsourcing partner for Australian and global businesses — recognised as much for the careers we build as for the results we deliver.</p></article>
+</div></section>
+<section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
+<section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{foot}</div></div></section>
+{discretion()}
+{cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
+    return layout("/about/", "About Teleminds Infotech | 20+ Years of BPO", "Two decades of outsourcing excellence across three secure delivery centres in Kolkata and New Delhi.", body)
 
 
 def careers() -> str:
+    naukri = SITE["naukriCompanyUrl"]
+    roles_url = SITE.get("jobsUrl") or naukri
+    listing = ""
     if JOBS:
         chips = '<button class="chip-btn" data-filter="all" aria-pressed="true">All offices</button>' + "".join(
-            f'<button class="chip-btn" data-filter="{o["id"]}" aria-pressed="false">{e(o["name"].split(" (")[0])}</button>'
-            for o in SITE["offices"]
-        )
+            f'<button class="chip-btn" data-filter="{o["id"]}" aria-pressed="false">{e(o["name"])}</button>' for o in SITE["offices"])
         rows = []
         for i, j in enumerate(JOBS):
             o = OFFICES.get(j.get("office", ""), {})
-            meta = [x for x in [(o.get("name", "").split(" (")[0] + ", " + o["city"]) if o else "", j.get("type"), j.get("experience"), j.get("shift")] if x]
+            meta = [x for x in [o.get("name"), j.get("type"), j.get("experience"), j.get("shift")] if x]
             rows.append(f"""<a class="job reveal" style="--i:{i % 6}" data-office="{e(j.get('office', ''))}" href="{e(j['naukriUrl'])}" target="_blank" rel="noopener">
   {icon('briefcase', ['blue', 'mint', 'peach'][i % 3])}
   <div><h3>{e(j['title'])}</h3><div class="meta">{''.join(f'<span>{e(m)}</span>' for m in meta)}</div></div>
   <span class="go">Apply on Naukri</span>
 </a>""")
-        listing = f"""<div class="filters" role="group" aria-label="Filter by office">{chips}</div>
-<div class="jobs">{''.join(rows)}</div>
-<div class="empty" id="no-match" hidden>{icon('clipboard', 'blue', 'lg')}<div><h3>No openings at this office right now.</h3><p>Try another office, or check our Naukri page for the latest roles.</p><a class="btn btn-ghost" href="{SITE['naukriCompanyUrl']}" target="_blank" rel="noopener">Teleminds on Naukri</a></div></div>"""
-    else:
-        listing = f"""<div class="empty reveal">{icon('clipboard', 'blue', 'lg')}<div>
-  <h3>Our current openings are listed on Naukri.</h3>
-  <p>We post every new role there first. Open our company page to see positions in Kolkata and New Delhi and apply in a couple of minutes.</p>
-  <a class="btn btn-primary" href="{SITE['naukriCompanyUrl']}" target="_blank" rel="noopener">View openings on Naukri</a>
-</div></div>"""
-
-    perks = "".join(
-        f'<div class="fact">{icon(n, t)}<div><strong>{p}</strong></div></div>'
-        for (n, p), t in zip(PERKS, ["blue", "mint", "peach"])
-    )
-    hire = [
-        ("laptop", "blue", "Apply", "Find a role on Naukri and send your application."),
-        ("phone", "mint", "Phone screen", "A short call with our recruitment team about the role and shift."),
-        ("office", "peach", "Interview", "Meet the team leader at the office you applied to."),
-        ("rocket", "butter", "Training", "Paid training on the campaign before you go live."),
+        listing = f"""<section id="openings"><div class="wrap"><div class="filters" role="group" aria-label="Filter by office">{chips}</div>
+<div class="jobs">{''.join(rows)}</div><p id="no-match" hidden>No openings at this office right now.</p></div></section>"""
+        roles_url = SITE.get("jobsUrl") or "#openings"
+    benefits = [
+        ("money", "mint", "Rewarding pay", "Industry-benchmarked salaries plus performance and attendance incentives."),
+        ("calendar", "blue", "Flexible shifts", "Shift options that fit your life."),
+        ("growth", "peach", "Clear growth paths", "From associate to team leader, QA, trainer, operations and management."),
+        ("bulb", "butter", "Learn with AI", "AI-assisted coaching and structured training help you master new skills faster."),
+        ("office", "blue", "Modern workplace", "Comfortable, well-equipped offices in Kolkata's Sector V IT hub and New Delhi."),
+        ("heart", "peach", "A culture that cares", "Friendly teams, open-door leadership and policies that respect health, family and wellbeing."),
+        ("rocket", "mint", "Global exposure", "Work with international clients."),
     ]
-    hire_html = "".join(f'<li class="reveal" style="--i:{i}">{icon(n, t)}<h3>{h}</h3><p>{p}</p></li>' for i, (n, t, h, p) in enumerate(hire))
-    culture = "".join(f'<div class="reveal" style="--i:{i}"><h3>{img3d(n)}{h}</h3><p>{p}</p></div>' for i, (n, _, h, p) in enumerate(VALUES))
-    body = (SRC / "pages/careers.html").read_text()
-    body = body.replace("{{OFFICES}}", office_cards()).replace("{{HIRING}}", hire_html)
-    body = body.replace("{{NAUKRI}}", e(SITE["naukriCompanyUrl"]))
-    body = body.replace("{{JOBS}}", f'<section id="openings"><div class="wrap"><h2>Open roles</h2>{listing}</div></section>' if JOBS else "")
-    return layout("/careers/", "Careers", "Customer support and telemarketing jobs at Teleminds in Kolkata (two offices in Salt Lake Sector V) and New Delhi.", body)
+    cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
+    roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
+    closing = btn("View Open Roles", roles_url)
+    if roles_url != naukri:
+        closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
+    hero_btns = btn("View Open Roles", roles_url, "cr-btn-gold") + btn("How Careers Grow Here", "#grow", "hero-contact")
+    body = f"""{page_hero("Build a global career. Right *here*.", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo")}
+{intro("Happy teams give *better* service.", "We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.")}
+<section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
+{steps("How careers grow here", [
+    ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
+    ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
+    ("growth", "peach", "Grow", "Step into QA, training, team leadership or specialist roles."),
+    ("team", "butter", "Lead", "Manage teams, programmes and client relationships.")], "grow")}
+<section class="roles"><div class="wrap">{dots_list(roles, "pills")}</div></section>
+{listing}
+{cta("Your next chapter starts here.", closing)}"""
+    return layout("/careers/", "Careers at Teleminds | BPO Jobs Kolkata and Delhi", "Competitive pay, incentives, flexible shifts and clear career paths with international clients.", body)
 
 
 def contact() -> str:
-    body = f"""
-<section class="page-hero">
-  <div class="wrap page-hero-grid">
-    <div class="reveal"><h1>Talk to us</h1><p>Tell us what you need and we will call you back within one working day. Or call the office nearest to you.</p></div>
-    <div class="art" aria-hidden="true">{icon('chat', 'blue', 'lg')}{icon('envelope', 'peach', 'lg')}</div>
-  </div>
-</section>
-<section style="padding-top:16px">
-  <div class="wrap contact-grid">
-    <form class="form reveal" id="enquiry" novalidate data-endpoint="{e(SITE['formEndpoint'])}" data-email="{e(SITE['enquiryEmail'])}">
-      <h2>Send an enquiry</h2>
+    interests = ["Customer Acquisition", "Customer Experience and Support", "Back Office Operations", "Recruitment and Talent", "Dedicated Team", "Technology and Development", "AI-Assisted Coaching", "Careers", "Something else"]
+    opts = '<option value="">Please choose</option>' + "".join(f"<option>{e(x)}</option>" for x in interests)
+    body = f"""{page_hero("Let's build your next programme *together*.", "Tell us what you need to achieve.")}
+<section><div class="wrap contact-grid">
+  <div>
+    <form class="form" id="enquiry" novalidate data-endpoint="{e(SITE['formEndpoint'])}" data-email="{e(SITE['enquiryEmail'])}">
       <div class="two">
-        <div class="field"><label for="userName">Full name</label><input id="userName" name="userName" autocomplete="name" required><span class="err">Please enter your name.</span></div>
-        <div class="field"><label for="userNumber">Phone</label><input id="userNumber" name="userNumber" type="tel" autocomplete="tel" required pattern="[\\d\\s+\\-\\(\\)]{{8,}}"><span class="err">Please enter a phone number we can call.</span></div>
+        <div class="field"><label for="userName">Full name</label><input id="userName" name="Full name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+        <div class="field"><label for="userCompany">Company</label><input id="userCompany" name="Company" autocomplete="organization"></div>
+        <div class="field"><label for="userEmail">Work email</label><input id="userEmail" name="Work email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
+        <div class="field"><label for="userNumber">Phone</label><input id="userNumber" name="Phone" type="tel" autocomplete="tel" pattern="[\\d\\s+\\-\\(\\)]{{8,}}"><span class="err">Please enter a valid phone number.</span></div>
       </div>
-      <div class="field"><label for="userEmail">Email</label><input id="userEmail" name="userEmail" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
-      <div class="field"><label for="userSelect">I'm interested in</label>
-        <select id="userSelect" name="userSelect" required>
-          <option value="Services">Services for my business</option>
-          <option value="Careers">A job at Teleminds</option>
-        </select><span class="err">Please choose one.</span></div>
-      <div class="field"><label for="userMessage">Message</label><textarea id="userMessage" name="userMessage" required></textarea><span class="err">Please add a short message.</span></div>
+      <div class="field"><label for="userCountry">Country</label><input id="userCountry" name="Country" autocomplete="country-name"></div>
+      <div class="field"><label for="userSelect">I'm interested in</label><select id="userSelect" name="Interested in" required>{opts}</select><span class="err">Please choose one.</span></div>
+      <div class="field"><label for="userMessage">Tell us about your goals</label><textarea id="userMessage" name="Goals" required></textarea><span class="err">Please add a short message.</span></div>
+      <div class="field consent"><label><input type="checkbox" name="Consent" value="Yes" required><span>I agree to Teleminds Infotech contacting me about my enquiry. We never share your details.</span></label><span class="err">Please tick to continue.</span></div>
       <div class="form-status" role="status" aria-live="polite"></div>
-      <button class="btn btn-primary" type="submit">Send message</button>
+      <button class="btn btn-primary" type="submit">Send Enquiry</button>
     </form>
-    <div class="contact-offices">{office_cards()}</div>
+    <p class="form-note">Looking for a job? Visit our <a href="/careers/">careers page</a> to see open roles.</p>
   </div>
-</section>"""
-    return layout("/contact-us/", "Contact us", "Call or message Teleminds in Kolkata (two offices in Salt Lake Sector V) or New Delhi (Tilak Nagar).", body)
+  <div class="contact-offices">{office_cards()}</div>
+</div></section>"""
+    return layout(CONTACT, "Contact Teleminds Infotech | Kolkata and New Delhi", "Talk to our solutions team about outsourcing sales, support or back-office operations.", body)
 
 
 def excerpt(p: dict, n: int = 170) -> str:
@@ -603,14 +701,6 @@ def prototype() -> str:
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <div class="abroad slot" style="margin-top:0">
-    <div class="text"><h3>From Kolkata to Australia.</h3><p>One person who moved from our Indian teams to an Australian branch, in two lines.</p></div>
-    <div class="ph-img tall">{img3d("rocket")}<span>Photo of them at work in Australia</span></div>
-  </div>
-  {need("An Australia story", "Name, role, when they moved, a photo, and consent.")}
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
   <div class="section-head"><h2>Teleminds at a glance.</h2><p>Only numbers Teleminds confirms will be published.</p></div>
   <div class="pstats slot">{stats}</div>
   {need("Facts you are happy to publish", "Year founded, headcount or seats, languages, years running, and the Google Business profile link.")}
@@ -655,7 +745,7 @@ def main() -> None:
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "assets", DIST / "assets")
 
-    pages = {"/": home(), "/services/": services(), "/careers/": careers(), "/contact-us/": contact(), "/blog/": blog_index(), "/brand/": brand()}
+    pages = {"/": home(), "/services/": services(), "/technology-security/": technology_security(), "/quality/": quality(), "/about/": about(), "/careers/": careers(), "/contact-us/": contact(), "/blog/": blog_index(), "/brand/": brand()}
     for p in POSTS:
         pages[f"/blog/{p['slug']}/"] = blog_post(p)
     # Local-only prototype: PROTOTYPE=1 python3 build.py. Its media folder is gitignored

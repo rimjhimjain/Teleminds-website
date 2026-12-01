@@ -4,5 +4,6 @@
   "installCommand": "",
   "buildCommand": "python3 build.py",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [{ "source": "/contact/", "destination": "/contact-us/", "permanent": true }]
 }

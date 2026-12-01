@@ -21,11 +21,18 @@ Rebuild after every edit.
 
 ## Before launch
 
-- Set `formEndpoint` (e.g. Formspree) or `enquiryEmail` in `site.json`. Until then the form tells visitors to call.
-- Add a phone number for Shaila Tower and confirm the Delhi number.
-- Add openings to `jobs.json`. With none listed, Careers links to the Naukri company page.
+Copy comes from the corporate content pack (30 Nov 2026) and must not be reworded. These items are left out until confirmed:
 
-URLs match the old WordPress site (`/services/`, `/contact-us/`, `/blog/<slug>/`) so existing search rankings carry over. `/careers/` and `/brand/` (brand guide, noindex) are new.
+- Proposal turnaround (five business days) and enquiry response time (one business day)
+- Melbourne group paragraph on About
+- Night-shift transport on Careers
+- Shaila Tower phone and full address, and whether the Delhi number moves to Ganesh Nagar
+- Privacy Policy and Terms of Use pages, then their footer links and the consent sentence
+- ISO certificate image, alt text, and the list of open items
+- `jobsUrl` in `site.json` (jobs.telemindsinfotech.com does not resolve yet; buttons use Naukri)
+- Proof that every control on `/technology-security/` is live at all three centres
+
+URLs match the old WordPress site (`/services/`, `/contact-us/`, `/blog/<slug>/`) so existing search rankings carry over. `/technology-security/`, `/quality/`, `/about/`, `/careers/` and `/brand/` (brand guide, noindex) are new. `/contact/` redirects to `/contact-us/`.
 
 Logo: the original Teleminds Infotech logo, unchanged (`assets/img/logo.png`).
 3D icons: Microsoft Fluent 3D emoji, MIT licence.
