@@ -358,7 +358,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure class="illus"><img src="/assets/photos/illus-floor.jpg" alt="Illustrative image of agents on a calling floor" width="1258" height="943" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
+  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg" alt="Illustrative image of a team at work in an open-plan office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -507,8 +507,8 @@ def careers() -> str:
     ]
     cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
     roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
-    moments = [("work", "a team leader coaching agents"), ("diwali", "colleagues lighting Diwali lamps"), ("durga-puja", "colleagues at a Durga Puja celebration"), ("holi", "colleagues celebrating Holi"), ("award", "a colleague receiving an award"), ("cake", "colleagues sharing a celebration cake")]
-    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="750" height="326" loading="lazy">' for n, a in moments)
+    moments = [("team-session", "a team in a presentation"), ("diwali-team", "colleagues at a Diwali celebration"), ("durga-team", "colleagues at a Durga Puja celebration"), ("holi", "colleagues celebrating Holi"), ("recognition", "a colleague receiving an award"), ("cake", "colleagues sharing a celebration cake")]
+    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="1000" height="563" loading="lazy">' for n, a in moments)
     closing = btn("View Open Roles", roles_url)
     if roles_url != naukri:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
