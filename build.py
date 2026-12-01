@@ -358,7 +358,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure><img src="/assets/photos/team.jpg" alt="Colleagues working together at their desks" width="1400" height="933" loading="lazy"></figure>
+  <figure><img src="/assets/photos/office-floor.jpg" alt="Teleminds agents at work on the calling floor" width="1364" height="1023" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -464,7 +464,7 @@ def about() -> str:
     <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Twenty years on, that idea still shapes everything we do.</p>
     <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
   </div>
-  <figure><img src="/assets/photos/coworkers.jpg" alt="Colleagues talking in an office" width="1400" height="933" loading="lazy"></figure>
+  <figure class="natural"><img src="/assets/photos/team-flag.jpg" alt="Teleminds team gathered on a rooftop with the Indian flag" width="723" height="424" loading="lazy"></figure>
 </div></section>
 <section class="mv"><div class="wrap mv-grid">
   <article><h2>Mission</h2><p>To help our clients win, serve and keep customers by uniting exceptional people, secure infrastructure and intelligent technology.</p></article>
@@ -512,7 +512,10 @@ def careers() -> str:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
     hero_btns = btn("View Open Roles", roles_url, "cr-btn-gold") + btn("How Careers Grow Here", "#grow", "hero-contact")
     body = f"""{page_hero("Build a global career. Right *here*.", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo")}
-{intro("Happy teams give *better* service.", "We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.")}
+<section class="split"><div class="wrap split-grid">
+  <div><h2>{em("Happy teams give *better* service.")}</h2><p>We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.</p></div>
+  <figure><img src="/assets/photos/team-office.jpg" alt="Teleminds team members together in the office" width="800" height="600" loading="lazy"></figure>
+</div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),

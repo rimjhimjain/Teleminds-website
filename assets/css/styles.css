@@ -877,3 +877,4 @@ h1 em, h2 em { font-style: normal; color: var(--brand); }
 .reference-page-hero > .wrap { padding-block: 112px 72px; }
 .statement p, .split p, .mv p, .discretion p, .sblock p, .foot p, .closing p, .lede, .step p { hyphens: none; -webkit-hyphens: none; text-align: left; }
 @media screen and (min-width: 1181px) { .pcards.five { grid-template-columns: repeat(5, 1fr); } .pcards.five .pcard { padding: 22px; } }
+.split figure.natural { aspect-ratio: auto; }
