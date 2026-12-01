@@ -507,8 +507,8 @@ def careers() -> str:
     ]
     cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
     roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
-    moments = [("team-session", "a team in a presentation"), ("diwali-team", "colleagues at a Diwali celebration"), ("durga-team", "colleagues at a Durga Puja celebration"), ("holi", "colleagues celebrating Holi"), ("recognition", "a colleague receiving an award"), ("cake", "colleagues sharing a celebration cake")]
-    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="1000" height="563" loading="lazy">' for n, a in moments)
+    moments = [("diwali-team", "colleagues at a Diwali celebration", 1672, 941), ("recognition", "a colleague receiving an award", 1000, 563), ("cake", "colleagues sharing a celebration cake", 749, 330), ("durga-team", "colleagues at a Durga Puja celebration", 1000, 563), ("team-session", "a team in a presentation", 1000, 563), ("holi", "colleagues celebrating Holi", 749, 316)]
+    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="{w}" height="{h}" loading="lazy">' for n, a, w, h in moments)
     closing = btn("View Open Roles", roles_url)
     if roles_url != naukri:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
@@ -519,7 +519,7 @@ def careers() -> str:
   <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
-<section class="life"><div class="wrap"><div class="section-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div><p class="life-note">Images are illustrative.</p></div></section>
+<section class="life"><div class="wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2><p class="life-note">Images are illustrative.</p></div><div class="life-grid">{life}</div></div></section>
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),

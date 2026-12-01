@@ -882,8 +882,15 @@ h1 em, h2 em { font-style: normal; color: var(--brand); }
 /* Illustrative images */
 .split figure.illus { position: relative; }
 figure.illus figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(6, 28, 48, .78); color: #fff; font-size: 12px; text-align: left; }
-.life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.life-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }
-.life-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
-@media screen and (max-width: 860px) { .life-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
-@media screen and (max-width: 480px) { .life-grid { grid-template-columns: 1fr; } }
+.life { background: #fff6ea; }
+.section-head.life-head { max-width: none; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 32px; }
+.life-head h2, .life-note { margin: 0; }
+.life-note { font-size: 14px; color: var(--muted); }
+.life-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.life-grid img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }
+.life-grid img:first-child { grid-column: span 2; grid-row: span 2; border-radius: 22px; aspect-ratio: auto; }
+@media screen and (max-width: 767px) {
+  .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .life-grid img:first-child { grid-row: auto; aspect-ratio: 16 / 9; }
+  .life-grid img:last-child { grid-column: span 2; aspect-ratio: 749 / 316; }
+}
