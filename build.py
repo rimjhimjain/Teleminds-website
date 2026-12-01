@@ -358,7 +358,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure><img src="/assets/photos/office-floor.jpg" alt="Teleminds agents at work on the calling floor" width="1364" height="1023" loading="lazy"></figure>
+  <figure class="illus"><img src="/assets/photos/illus-floor.jpg" alt="Illustrative image of agents on a calling floor" width="1258" height="943" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -464,7 +464,7 @@ def about() -> str:
     <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Twenty years on, that idea still shapes everything we do.</p>
     <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
   </div>
-  <figure class="natural"><img src="/assets/photos/team-flag.jpg" alt="Teleminds team gathered on a rooftop with the Indian flag" width="723" height="424" loading="lazy"></figure>
+  <figure class="natural illus"><img src="/assets/photos/illus-rooftop.jpg" alt="Illustrative image of a team on a rooftop with the Indian flag" width="1637" height="961" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 <section class="mv"><div class="wrap mv-grid">
   <article><h2>Mission</h2><p>To help our clients win, serve and keep customers by uniting exceptional people, secure infrastructure and intelligent technology.</p></article>
@@ -507,6 +507,8 @@ def careers() -> str:
     ]
     cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
     roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
+    moments = [("work", "a team leader coaching agents"), ("diwali", "colleagues lighting Diwali lamps"), ("durga-puja", "colleagues at a Durga Puja celebration"), ("holi", "colleagues celebrating Holi"), ("award", "a colleague receiving an award"), ("cake", "colleagues sharing a celebration cake")]
+    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="750" height="326" loading="lazy">' for n, a in moments)
     closing = btn("View Open Roles", roles_url)
     if roles_url != naukri:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
@@ -514,9 +516,10 @@ def careers() -> str:
     body = f"""{page_hero("Build a global career. Right *here*.", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo")}
 <section class="split"><div class="wrap split-grid">
   <div><h2>{em("Happy teams give *better* service.")}</h2><p>We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.</p></div>
-  <figure><img src="/assets/photos/team-office.jpg" alt="Teleminds team members together in the office" width="800" height="600" loading="lazy"></figure>
+  <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
+<section class="life"><div class="wrap"><div class="section-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div><p class="life-note">Images are illustrative.</p></div></section>
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),

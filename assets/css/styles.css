@@ -878,3 +878,12 @@ h1 em, h2 em { font-style: normal; color: var(--brand); }
 .statement p, .split p, .mv p, .discretion p, .sblock p, .foot p, .closing p, .lede, .step p { hyphens: none; -webkit-hyphens: none; text-align: left; }
 @media screen and (min-width: 1181px) { .pcards.five { grid-template-columns: repeat(5, 1fr); } .pcards.five .pcard { padding: 22px; } }
 .split figure.natural { aspect-ratio: auto; }
+
+/* Illustrative images */
+.split figure.illus { position: relative; }
+figure.illus figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(6, 28, 48, .78); color: #fff; font-size: 12px; text-align: left; }
+.life-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.life-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }
+.life-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+@media screen and (max-width: 860px) { .life-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+@media screen and (max-width: 480px) { .life-grid { grid-template-columns: 1fr; } }

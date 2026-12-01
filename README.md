@@ -36,5 +36,5 @@ URLs match the old WordPress site (`/services/`, `/contact-us/`, `/blog/<slug>/`
 
 Logo: the original Teleminds Infotech logo, unchanged (`assets/img/logo.png`).
 3D icons: Microsoft Fluent 3D emoji, MIT licence.
-Photos: Pexels (free licence) in `assets/photos/`. Swap in real Teleminds office photos when you have them, keeping the same file names.
+Photos: Pexels (free licence) in `assets/photos/`. Swap in real Teleminds office photos when you have them, keeping the same file names. `illus-*.jpg` are AI-generated and labelled illustrative on the page; remove the labels only when real photos replace them.
 Reference-site analysis (REA captures) is in `../tools/rea-out/`.
