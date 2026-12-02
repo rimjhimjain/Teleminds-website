@@ -28,8 +28,9 @@ YEAR = date.today().year
 
 e = html.escape
 
-# The original Teleminds logo, unchanged.
-LOGO = f'<img src="/assets/img/logo.png" alt="{e(SITE["legalName"])}" width="190" height="84">'
+# Heritage Blue identity (TeleMinds - Heritage Blue.pdf): vector wordmark and six-dot symbol.
+LOGO = f'<img src="/assets/brand/logo.svg" alt="{e(SITE["legalName"])}" width="232" height="34">'
+LOGO_REVERSED = f'<img src="/assets/brand/logo-reversed.svg" alt="{e(SITE["legalName"])}" width="232" height="34">'
 DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
 LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></span>'
 
@@ -79,10 +80,11 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#0072b8">
-<link rel="icon" href="/assets/img/favicon.ico">
-<link rel="preload" href="/assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#053b60">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
 <link rel="stylesheet" href="/assets/css/styles.css">
 {jsonld}
@@ -358,7 +360,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg" alt="Illustrative image of a team at work in an open-plan office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
+  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg?v=367bff59" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -379,7 +381,7 @@ def home() -> str:
         "@type": "Organization",
         "name": SITE["legalName"],
         "url": SITE["domain"],
-        "logo": SITE["domain"] + "/assets/img/logo.png",
+        "logo": SITE["domain"] + "/assets/brand/logo.svg",
         "description": SITE["description"],
         "location": [
             {"@type": "Place", "name": f"{SITE['legalName']}, {o['name']}", **({"telephone": o["phone"]} if o.get("phone") else {}),
@@ -507,8 +509,9 @@ def careers() -> str:
     ]
     cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
     roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
-    moments = [("diwali-team", "colleagues at a Diwali celebration", 1672, 941), ("recognition", "a colleague receiving an award", 1000, 563), ("cake", "colleagues sharing a celebration cake", 749, 330), ("durga-team", "colleagues at a Durga Puja celebration", 1000, 563), ("team-session", "a team in a presentation", 1000, 563), ("holi", "colleagues celebrating Holi", 749, 316)]
-    life = "".join(f'<img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="{w}" height="{h}" loading="lazy">' for n, a, w, h in moments)
+    moments = [("diwali-team", "colleagues at a Diwali celebration", 1672, 941), ("durga-team", "colleagues at a Durga Puja celebration", 1000, 563), ("team-session", "a team in a presentation", 1000, 563), ("recognition", "a colleague receiving an award", 1000, 563), ("cake", "colleagues sharing a celebration cake", 749, 330), ("holi", "colleagues celebrating Holi", 749, 316)]
+    tiles = [f'<span class="life-tile" style="--r:{w / h:.3f}"><img src="/assets/photos/illus-{n}.jpg" alt="Illustrative image of {a}" width="{w}" height="{h}" loading="lazy"></span>' for n, a, w, h in moments]
+    life = "".join(f'<div class="life-row">{"".join(tiles[i:i + 3])}</div>' for i in (0, 3))
     closing = btn("View Open Roles", roles_url)
     if roles_url != naukri:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
@@ -519,7 +522,7 @@ def careers() -> str:
   <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
-<section class="life"><div class="wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2><p class="life-note">Images are illustrative.</p></div><div class="life-grid">{life}</div></div></section>
+<section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2><p class="life-note">Images are illustrative.</p></div><div class="life-grid">{life}</div></div></section>
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
@@ -592,14 +595,14 @@ def blog_post(p: dict) -> str:
 
 def brand() -> str:
     sw = [
-        ("#0072b8", "Deep blue", "From the logo. Links, headings accents, careers band."),
-        ("#00b8f0", "Cyan", "From the logo. Decorative shapes, dots, progress."),
-        ("#98d8f8", "Sky", "From the logo wordmark. Orbs, highlights."),
-        ("#ff9a3c", "Saffron", "Primary buttons only, with dark text."),
-        ("#0b2239", "Ink navy", "Text and the marquee band."),
-        ("#f3f8fc", "Mist", "Page background."),
-        ("#e1f2fc", "Sky tint", "Icon wells, soft panels."),
-        ("#ffeedd", "Peach tint", "Icon wells, soft panels."),
+        ("#053b60", "Heritage navy", "Page bands, primary buttons, dark fields."),
+        ("#0b2638", "Ink", "Text and the Tele half of the wordmark."),
+        ("#006da7", "Wordmark blue", "Minds in the logo, links, accents on white."),
+        ("#008dda", "Heritage blue", "From the original logo. Highlights and icons."),
+        ("#00b8f0", "Cyan", "Decorative only."),
+        ("#50c6f3", "Bright sky", "Sound field dots and accents on navy."),
+        ("#9cdbf8", "Wordmark sky", "Minds on dark fields, soft fills."),
+        ("#f1fafe", "Ice white", "Soft panels and section backgrounds."),
     ]
     swatches = "".join(
         f'<div class="swatch reveal" style="--i:{i % 4}"><div style="background:{h}"></div><p><strong>{n}</strong>{h}<br><span class="muted">{d}</span></p></div>'
@@ -610,29 +613,29 @@ def brand() -> str:
     grid = "".join(f'<span class="well t-{tints[i % 4]}" title="{n}"><img src="/assets/3d/{n}.png" alt="{n}" width="256" height="256" loading="lazy"></span>' for i, n in enumerate(icons))
     body = f"""
 <section class="page-hero"><div class="wrap">
-  <div class="reveal"><h1>Brand guide</h1><p>How the Teleminds logo, colours, type, photos and motion fit together. Internal reference, not linked from the site.</p></div>
+  <div class="reveal"><h1>Brand guide</h1><p>The Heritage Blue identity on the website. Internal reference, not linked from the site.</p></div>
 </div></section>
 <section style="padding-top:16px"><div class="wrap">
-  <div class="section-head"><h2>Logo</h2><p>The original Teleminds Infotech logo is kept unchanged. Its three rising dots are the site's signature shape: they appear as loaders, separators, and the circle and arch masks on photos.</p></div>
+  <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark blue. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
   <div class="logo-tiles">
-    <div style="background:#fff"><img src="/assets/img/logo.png" alt="Teleminds logo on white" width="190" height="84"></div>
-    <div style="background:#0b2239"><img src="/assets/img/logo.png" alt="Teleminds logo on navy" width="190" height="84"></div>
-    <div style="background:var(--tint-blue)"><span class="dots live" style="transform:scale(3)"><i></i><i></i><i></i></span></div>
+    <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="232" height="34"></div>
+    <div style="background:#053b60"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on navy" width="232" height="34"></div>
+    <div style="background:#f1fafe"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
   </div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Colour</h2><p>Three blues taken from the logo, plus saffron for the main action on each page. Dark mode uses a deep navy base and a lighter blue.</p></div>
+  <div class="section-head"><h2>Colour</h2><p>Five blues sampled from the original logo, with navy and ice white for text-heavy and reversed layouts.</p></div>
   <div class="swatches">{swatches}</div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Type</h2><p>Bricolage Grotesque for headlines, Outfit for body text. Both self-hosted.</p></div>
-  <div class="card"><p style="font-family:Bricolage,sans-serif;font-size:60px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ink)">Every call answered like it matters.</p><p style="font-size:19px">Body copy at 17px with 1.6 line height. Keep sentences short and plain, and never use em dashes.</p></div>
+  <div class="section-head"><h2>Type and voice</h2><p>Instrument Sans for everything, self-hosted. Less script, more listening: acknowledge, clarify, close.</p></div>
+  <div class="card"><p style="font-size:60px;font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink);text-align:left">People first. Even on the busiest line.</p></div>
+</div></section>
+<section class="bleed"><div class="wrap">
+  <div class="section-head"><h2>Sound field</h2><p>A voice, made visible. A band of dots that swells like a waveform, used on navy bands and hero corners.</p></div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Motion</h2><p>Rotating headline word, a typing greeting bubble, a voice-wave meter, photos that unmask on scroll, a process line that draws itself, a single services marquee, and soft page-to-page transitions. All of it switches off for visitors who ask their device for reduced motion.</p></div>
-</div></section>
-<section><div class="wrap">
-  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a rounded tint well. Add more from github.com/microsoft/fluentui-emoji. Photos are from Pexels (free licence); replace them with real Teleminds office photos when available.</p></div>
+  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a soft blue well.</p></div>
   <div class="icons-grid">{grid}</div>
 </div></section>"""
     return layout("/brand/", "Brand guide", "Teleminds brand guide.", body, noindex=True)
