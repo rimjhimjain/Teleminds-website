@@ -64,6 +64,21 @@
     sync();
   });
 
+  // These caption intervals are burned into the 15.5-second office film.
+  const heroFilm = document.querySelector("#hero-film");
+  if (heroFilm) {
+    const hero = heroFilm.closest(".reference-hero");
+    const syncFilmCaption = () => {
+      const time = heroFilm.currentTime;
+      const hasCaption = (time >= 5.2 && time <= 8.3) || time >= 13;
+      hero?.classList.toggle("has-film-caption", hasCaption);
+    };
+    ["timeupdate", "seeking", "seeked", "loadedmetadata", "emptied"].forEach((event) => {
+      heroFilm.addEventListener(event, syncFilmCaption);
+    });
+    syncFilmCaption();
+  }
+
   // Hero: rotating word in the headline
   const rot = document.querySelector(".rot");
   if (rot && !calm) {

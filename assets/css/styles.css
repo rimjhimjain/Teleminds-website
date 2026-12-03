@@ -921,14 +921,14 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 
 /* Sound field replaces every decorative circle and gold corner */
 .bleed::before { right: -40px; top: 0; width: min(62vw, 900px); height: 100%; aspect-ratio: auto; border-radius: 0; opacity: .9;
-  background: url("/assets/brand/wave-band-seafoam.svg?v=480b74bd") right center / contain no-repeat; }
+  background: url("/assets/brand/wave-band-seafoam.svg?v=bf051c9e") right center / contain no-repeat; }
 .bleed::after { display: none; }
-.reference-hero::before, .reference-page-hero::before { left: auto; right: 0; top: auto; bottom: 0; width: min(70vw, 980px); height: 70%; border-radius: 0; background: url("/assets/brand/wave-band-seafoam.svg?v=480b74bd") right bottom / contain no-repeat; opacity: .85; }
+.reference-hero::before, .reference-page-hero::before { left: auto; right: 0; top: auto; bottom: 0; width: min(70vw, 980px); height: 70%; border-radius: 0; background: url("/assets/brand/wave-band-seafoam.svg?v=bf051c9e") right bottom / contain no-repeat; opacity: .85; }
 .reference-hero::after, .reference-page-hero::after { display: none; }
 .hero::after { display: none; }
-.hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(56vw, 820px); height: 70%; top: auto; bottom: 0; border-radius: 0; opacity: .5; background: url("/assets/brand/wave-band-green.svg?v=ba17479d") right bottom / contain no-repeat; }
+.hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(56vw, 820px); height: 70%; top: auto; bottom: 0; border-radius: 0; opacity: .5; background: url("/assets/brand/wave-band-green.svg?v=cd9cb71d") right bottom / contain no-repeat; }
 .film-quote::before { display: none; }
-.workplace-film::before { border: 0; border-radius: 0; width: min(60vw, 820px); height: 260px; right: -40px; top: -60px; opacity: .6; background: url("/assets/brand/wave-band-seafoam.svg?v=480b74bd") right top / contain no-repeat; }
+.workplace-film::before { border: 0; border-radius: 0; width: min(60vw, 820px); height: 260px; right: -40px; top: -60px; opacity: .6; background: url("/assets/brand/wave-band-seafoam.svg?v=bf051c9e") right top / contain no-repeat; }
 .quote { background: var(--ice); }
 .quote::before { width: 120px; left: 28px; top: 50%; aspect-ratio: 73.3 / 52.7; border-radius: 0; background: url("/assets/brand/mark.svg") center / contain no-repeat; transform: translateY(-50%); }
 .quote::after { display: none; }
@@ -940,12 +940,12 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .bleed h1 em, .bleed h2 em, .bleed h3 em, .reference-hero h1 em, .reference-page-hero h1 em { color: #68e5b6; font-style: normal; }
 /* Green and Seafoam: keep the kit's sound-field waves clear of copy */
 .reference-hero::before, .reference-page-hero::before { width: min(46vw, 700px); height: 46%; right: clamp(16px, 3vw, 48px); bottom: 4%; opacity: .75;
-  background: url("/assets/brand/wave-band-seafoam.svg?v=480b74bd") right bottom / contain no-repeat; }
+  background: url("/assets/brand/wave-band-seafoam.svg?v=bf051c9e") right bottom / contain no-repeat; }
 .bleed::before { right: clamp(16px, 3vw, 48px); top: 16px; width: min(38vw, 560px); height: calc(100% - 32px); opacity: .7;
-  background: url("/assets/brand/wave-rise-seafoam.svg?v=b127be7c") right center / contain no-repeat; }
+  background: url("/assets/brand/wave-rise-seafoam.svg?v=9ab30549") right center / contain no-repeat; }
 .hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(40vw, 600px); height: 60%; right: clamp(16px, 3vw, 48px); bottom: 16px; opacity: .35;
-  background: url("/assets/brand/wave-band-green.svg?v=ba17479d") right bottom / contain no-repeat; }
-.workplace-film::before { right: 16px; top: 16px; max-height: calc(100% - 32px); background-image: url("/assets/brand/wave-band-seafoam.svg?v=480b74bd"); }
+  background: url("/assets/brand/wave-band-green.svg?v=cd9cb71d") right bottom / contain no-repeat; }
+.workplace-film::before { right: 16px; top: 16px; max-height: calc(100% - 32px); background-image: url("/assets/brand/wave-band-seafoam.svg?v=bf051c9e"); }
 @media screen and (max-width: 860px) {
   .reference-hero::before, .reference-page-hero::before { width: 90vw; height: 22%; opacity: .5; }
   .bleed::before { width: 60vw; opacity: .35; }
@@ -972,3 +972,40 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
     opacity: .55;
   }
 }
+
+/* Keep decorative motion behind page content. */
+.hero, .page-hero, .bleed, .workplace-film { isolation: isolate; }
+.hero::before, .page-hero::before, .bleed::before, .workplace-film::before {
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: right center;
+}
+.hero > .wrap, .page-hero > .wrap, .reference-page-hero > .wrap,
+.bleed > .wrap, .workplace-film > .wrap { position: relative; z-index: 2; }
+.reference-hero .hero-video { z-index: -2; }
+.reference-hero .hero-shade { z-index: -1; }
+.reference-hero::before { transition: opacity .2s ease; }
+.reference-hero.has-film-caption::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .reference-hero::before { transition: none; }
+}
+
+.reference-hero > .wrap { isolation: isolate; }
+.reference-hero > .wrap::before {
+  content: "";
+  position: absolute;
+  inset: 14% 30% 12% -5%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgb(0 30 27 / .68), transparent 72%);
+}
+.reference-hero h1, .reference-hero .lede, .reference-hero .hero-eyebrow {
+  text-shadow: 0 2px 12px rgb(0 20 18 / .65);
+}
+
+/* Let the film's own captions retain their original foreground contrast. */
+.reference-hero.has-film-caption .hero-shade {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 78%);
+}
+.reference-hero.has-film-caption > .wrap::before { bottom: 28%; }

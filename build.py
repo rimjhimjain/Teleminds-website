@@ -9,6 +9,7 @@ Page markup is in this file so every page shares one header, footer and head.
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import os
 import shutil
@@ -86,7 +87,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/styles.css?v={hashlib.sha256((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]}">
 {jsonld}
 </head>
 <body>
@@ -122,7 +123,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
     <div class="legal"><span>&copy; {YEAR} {e(SITE['legalName'])} Private Limited. All rights reserved.</span></div>
   </div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v={hashlib.sha256((ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]}" defer></script>
 </body>
 </html>
 """
@@ -338,8 +339,8 @@ def home() -> str:
 </a></li>""" for s_ in SERVICES)
     body = f"""
 <section class="hero reference-hero">
-  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg?v=9524de00" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-culture.mp4?v=ec6b419c" type="video/mp4">
+  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg?v=fa9ad0a4" aria-hidden="true" data-ambient-video>
+    <source src="/assets/video/teleminds-office-culture.mp4?v=d4a6a1fc" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
