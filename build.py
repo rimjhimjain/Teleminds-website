@@ -28,9 +28,9 @@ YEAR = date.today().year
 
 e = html.escape
 
-# Heritage Blue identity (TeleMinds - Heritage Blue.pdf): vector wordmark and six-dot symbol.
-LOGO = f'<img src="/assets/brand/logo.svg" alt="{e(SITE["legalName"])}" width="232" height="34">'
-LOGO_REVERSED = f'<img src="/assets/brand/logo-reversed.svg" alt="{e(SITE["legalName"])}" width="232" height="34">'
+# Green and Seafoam identity (TeleMinds - Green and Seafoam.pdf): vector wordmark with the registered ™, and the six-dot symbol.
+LOGO = f'<img src="/assets/brand/logo.svg" alt="{e(SITE["legalName"])}" width="243" height="34">'
+LOGO_REVERSED = f'<img src="/assets/brand/logo-reversed.svg" alt="{e(SITE["legalName"])}" width="243" height="34">'
 DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
 LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></span>'
 
@@ -80,7 +80,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#053b60">
+<meta name="theme-color" content="#00433f">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -338,8 +338,8 @@ def home() -> str:
 </a></li>""" for s_ in SERVICES)
     body = f"""
 <section class="hero reference-hero">
-  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-culture.mp4" type="video/mp4">
+  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg?v=9524de00" aria-hidden="true" data-ambient-video>
+    <source src="/assets/video/teleminds-office-culture.mp4?v=ec6b419c" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
@@ -360,7 +360,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg?v=367bff59" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
+  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg?v=40b1034b" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -595,14 +595,11 @@ def blog_post(p: dict) -> str:
 
 def brand() -> str:
     sw = [
-        ("#053b60", "Heritage navy", "Page bands, primary buttons, dark fields."),
-        ("#0b2638", "Ink", "Text and the Tele half of the wordmark."),
-        ("#006da7", "Wordmark blue", "Minds in the logo, links, accents on white."),
-        ("#008dda", "Heritage blue", "From the original logo. Highlights and icons."),
-        ("#00b8f0", "Cyan", "Decorative only."),
-        ("#50c6f3", "Bright sky", "Sound field dots and accents on navy."),
-        ("#9cdbf8", "Wordmark sky", "Minds on dark fields, soft fills."),
-        ("#f1fafe", "Ice white", "Soft panels and section backgrounds."),
+        ("#00433f", "Deep green", "Carries the identity: page bands, primary buttons, dark fields."),
+        ("#68e5b6", "Seafoam", "The accent: Minds and the sound field on dark, buttons on dark."),
+        ("#f1f8ef", "Mint white", "Soft panels and section backgrounds."),
+        ("#102c28", "Ink", "Text, the Tele half of the wordmark and the symbol."),
+        ("#00795d", "Wordmark green", "Minds on light fields, links and accents on white."),
     ]
     swatches = "".join(
         f'<div class="swatch reveal" style="--i:{i % 4}"><div style="background:{h}"></div><p><strong>{n}</strong>{h}<br><span class="muted">{d}</span></p></div>'
@@ -613,18 +610,18 @@ def brand() -> str:
     grid = "".join(f'<span class="well t-{tints[i % 4]}" title="{n}"><img src="/assets/3d/{n}.png" alt="{n}" width="256" height="256" loading="lazy"></span>' for i, n in enumerate(icons))
     body = f"""
 <section class="page-hero"><div class="wrap">
-  <div class="reveal"><h1>Brand guide</h1><p>The Heritage Blue identity on the website. Internal reference, not linked from the site.</p></div>
+  <div class="reveal"><h1>Brand guide</h1><p>The Green and Seafoam identity on the website. Internal reference, not linked from the site.</p></div>
 </div></section>
 <section style="padding-top:16px"><div class="wrap">
-  <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark blue. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
+  <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark green. The ™ is part of the registered mark and always stays at the top right of the word. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
   <div class="logo-tiles">
-    <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="232" height="34"></div>
-    <div style="background:#053b60"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on navy" width="232" height="34"></div>
-    <div style="background:#f1fafe"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
+    <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="243" height="34"></div>
+    <div style="background:#00433f"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on deep green" width="243" height="34"></div>
+    <div style="background:#f1f8ef"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
   </div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Colour</h2><p>Five blues sampled from the original logo, with navy and ice white for text-heavy and reversed layouts.</p></div>
+  <div class="section-head"><h2>Colour</h2><p>Seafoam is the accent. Deep green carries the identity.</p></div>
   <div class="swatches">{swatches}</div>
 </div></section>
 <section><div class="wrap">
@@ -632,10 +629,10 @@ def brand() -> str:
   <div class="card"><p style="font-size:60px;font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink);text-align:left">People first. Even on the busiest line.</p></div>
 </div></section>
 <section class="bleed"><div class="wrap">
-  <div class="section-head"><h2>Sound field</h2><p>A voice, made visible. A band of dots that swells like a waveform, used on navy bands and hero corners.</p></div>
+  <div class="section-head"><h2>Sound field</h2><p>A voice, made visible. A band of dots that swells like a waveform, taken from the brand kit and used on deep green bands and hero corners.</p></div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a soft blue well.</p></div>
+  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a soft mint well.</p></div>
   <div class="icons-grid">{grid}</div>
 </div></section>"""
     return layout("/brand/", "Brand guide", "Teleminds brand guide.", body, noindex=True)
