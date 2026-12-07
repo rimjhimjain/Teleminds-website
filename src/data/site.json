@@ -9,7 +9,7 @@
   "jobsUrl": "",
   "formEndpoint": "",
   "enquiryEmail": "it@mindlabz.com.au",
-  "_todo": "Add a phone number for Shaila Tower and confirm the Delhi number.",
+  "_todo": "Confirm the Delhi number.",
   "offices": [
     {
       "id": "salt-lake",
@@ -32,7 +32,8 @@
         "Sector V, Salt Lake",
         "Kolkata"
       ],
-      "maps": "Shaila Tower, J1/16, EP Block, Sector V, Salt Lake, Kolkata"
+      "maps": "Shaila Tower, J1/16, EP Block, Sector V, Salt Lake, Kolkata",
+      "phone": "+91 33 4002 2418 Ext 2002"
     },
     {
       "id": "delhi",

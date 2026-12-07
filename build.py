@@ -54,7 +54,8 @@ def maps_url(q: str) -> str:
 
 
 def tel(phone: str) -> str:
-    return "tel:" + phone.replace(" ", "")
+    # "Ext 2002" dials as a pause then the extension: tel:+913340022418,2002
+    return "tel:" + re.sub(r"\s*ext\.?\s*", ",", phone, flags=re.I).replace(" ", "")
 
 
 NAV = [("Services", "/services/"), ("Industries", "/industries/"), ("Why Teleminds", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact/")]
@@ -70,7 +71,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         if label == "Why Teleminds":
             children = [("About", "/about/"), ("Trust Centre", "/trust/"), ("Responsibility", "/about/#responsibility"), ("Locations", "/about/#locations")]
             submenu = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in children)
-            nav_items.append('<li><details class="why-menu"><summary>Why Teleminds</summary><ul>' + submenu + '</ul></details></li>')
+            nav_items.append('<li><details class="why-menu"><summary>Why Teleminds<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul>' + submenu + '</ul></details></li>')
         else:
             current = ' aria-current="page"' if path == href else ''
             nav_items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
@@ -125,7 +126,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <a class="brand" href="/">{LOGO}</a>
         <p>{e(SITE['footerBlurb'])}</p>
       </div>
-      <div><h4>{icon("headset", size="inline-icon")}Services</h4><ul>{services_foot}</ul></div>
+      <div><h4>{icon("layers", size="inline-icon")}Services</h4><ul>{services_foot}</ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/trust/">Trust Centre</a></li>
@@ -134,7 +135,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
       </ul></div>
       <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul>{offices_foot}</ul></div>
     </div>
-    <div class="legal"><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a><span>&copy; {YEAR} {e(SITE['legalName'])} Private Limited. All rights reserved.</span></div>
+    <div class="legal"><p class="legal-line">&copy; {YEAR} {e(SITE['legalName'])} Private Limited. TELEMINDS&reg; is a registered trademark. ISO 9001:2015 certified.</p><nav class="legal-links" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a></nav></div>
   </div>
 </footer>
 <script src="/assets/js/main.js?v={hashlib.sha256((ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]}" defer></script>
@@ -583,7 +584,7 @@ def careers() -> str:
 
 def contact() -> str:
     from enterprise_content import contact_body
-    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", "")))
+    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel))
 
 
 def trust() -> str:
@@ -603,10 +604,11 @@ def trust() -> str:
     art = '<div class="trust-art" aria-hidden="true"><svg class="ta-orbit" viewBox="0 0 400 400"><ellipse cx="200" cy="215" rx="185" ry="62"/><ellipse cx="200" cy="200" rx="170" ry="70" transform="rotate(-38 200 200)"/></svg>' \
         + '<svg class="ta-shield" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="s1" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path class="s2" d="M12 20.2s6.4-3.4 6.4-9.2V6.1L12 3.7 5.6 6.1V11c0 5.8 6.4 9.2 6.4 9.2"/><path class="s3" d="m8.6 11.6 2.4 2.4 4.6-4.8"/></svg>' \
         + "".join(f'<span class="ta-tile {pos}">{svg(d)}{lbl}</span>' for lbl, d, pos in marks) + "</div>"
-    badges = f'''<div class="trust-badges"><div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>')}<p><b>ISO 9001:2015</b>Certified Quality Management System.<button type="button" class="badge-link" data-open-certificate>Verify certificate →</button></p></div>
-  <div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>')}<p><b>Independently audited</b>Across our BPO and IT-enabled services.</p></div></div>'''
-    body = page_hero("Trust, *built in*.", "Certified quality and enterprise-grade security underpin every Teleminds programme.", btn("Request Our Security Overview", CONTACT), "trust-photo")
+    badges = f'''<div class="trust-badges"><div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>')}<p><b>ISO 9001:2015</b>Certified Quality Management System. Independently audited across all our BPO and IT-enabled services.<button type="button" class="badge-link" data-open-certificate>Verify certificate →</button></p></div>
+  <div>{svg('<circle cx="12" cy="12" r="10"/><path d="M9 16.5V7.5h3.8a2.6 2.6 0 0 1 0 5.2H9M12.6 12.7l2.6 3.8"/>')}<p><b>Teleminds&reg;</b>A registered trademark protected under Indian law.<a class="badge-link" href="#trademark">Learn more →</a></p></div></div>'''
+    body = page_hero("Trust, *built in*.", "Certified quality, a protected brand and enterprise-grade security — the foundations every Teleminds programme runs on.", btn("Request Our Security Overview", CONTACT), "trust-photo")
     body = body.replace("</div></div></section>", badges + "</div>" + art + "</div></section>", 1)
+    body += '<section class="tm-statement" id="trademark"><div class="wrap"><p>TELEMINDS&reg; is a registered trademark of Teleminds Infotech Private Limited, registered with the Office of the Controller General of Patents, Designs and Trade Marks (CGPDTM), Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India. Unauthorised use of the TELEMINDS name or marks is prohibited.</p></div></section>'
     body += '<dialog id="certificate" aria-labelledby="certificate-title"><h2 id="certificate-title">ISO 9001:2015 certificate details</h2>' + certificate + '<form method="dialog"><button class="btn btn-primary">Close</button></form></dialog>'
     return layout("/trust/", "Trust Centre | Teleminds", "Certified quality and security for your programme.", body + security + framework)
 
