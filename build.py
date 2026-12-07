@@ -393,7 +393,6 @@ def home() -> str:
 </div></section>
 {discretion()}
 <section class="industry-intro"><div class="wrap"><h2>Your industry. Your requirements.</h2><p>Talk to us about your customer expectations and programme goals.</p>{btn("Explore Industries", "/industries/", "btn-ghost")}{btn("Download Capability Statement", "/assets/teleminds-capability-statement.pdf", "btn-ghost")}</div></section>
-<section class="film-transcript"><div class="wrap"><details><summary>Office film description and on-screen text</summary><p>An illustrative office film showing colleagues at work and in conversation. On-screen text includes “Happy teams give better service” and “People make the connection”. The film is presented without audio.</p></details></div></section>
 {cta("Ready to scale with a partner who has done it for *15+ years*?", btn("Partner With Us", CONTACT), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
 """
     org = {
@@ -418,7 +417,23 @@ def services() -> str:
   <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p>{btn('Discuss This Service', CONTACT + '&service=' + s_['id'])}</div>
   <div class="sblock-side"><h3>Capabilities</h3>{dots_list(s_['caps'])}<h3>We measure</h3>{dots_list(s_['measure'], "pills")}</div>
 </article>""" for s_ in SERVICES)
-    body = f"""{page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.")}
+    stages = [
+        ("Acquire", '<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>'),
+        ("Engage", '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.6 3.6 0 0 1 4.6-.4l.5.3a3 3 0 0 0 2.1.4L21 6M21 3v10M3 3v10M3 6l1.9.4a3 3 0 0 0 2-.3L8 5.5M3 13l6 6a1.4 1.4 0 0 0 2-2"/>'),
+        ("Convert", '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/>'),
+        ("Retain", '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>'),
+        ("Grow", '<path d="M4 20v-5M9 20v-8M14 20v-6M19 20V9M3 11l6-5 4 3 8-6M16 3h5v5"/>'),
+    ]
+    import math
+    nodes = "".join(
+        f'<li style="--x:{50 + 38 * math.sin(math.radians(i * 72)):.2f}%;--y:{50 - 38 * math.cos(math.radians(i * 72)):.2f}%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>{n}</li>'
+        for i, (n, d) in enumerate(stages))
+    ring = f'''<div class="lifecycle"><svg class="lc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>
+  <span class="lc-core" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM0.5 19v-.5A4 4 0 0 1 4.5 14.6a8 8 0 0 0-1.3 4.4zM23.5 19v-.5a4 4 0 0 0-4-3.9 8 8 0 0 1 1.3 4.4z"/></svg></span>
+  <ol class="lc-nodes" aria-label="Customer lifecycle stages">{nodes}</ol></div>'''
+    hero = page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
+    hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
+    body = f"""{hero}
 {trust_bar()}
 <section class="sblocks"><div class="wrap">{blocks}</div></section>
 {cta("Not sure where to start? *Start small.*", btn("Request a Proposal", CONTACT), "Many clients begin with a focused pilot and scale once the numbers are proven. We'll recommend the right model for your goals.")}"""
