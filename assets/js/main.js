@@ -158,45 +158,4 @@
     if (none) none.hidden = shown !== 0;
   }));
 
-  // Enquiry form
-  const form = document.getElementById("enquiry");
-  if (!form) return;
-  const status = form.querySelector(".form-status");
-  const show = (cls, msg) => { status.className = "form-status show " + cls; status.textContent = msg; };
-  form.addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    let valid = true;
-    form.querySelectorAll(".field").forEach((f) => {
-      const input = f.querySelector("input, select, textarea");
-      const ok = input.checkValidity();
-      f.classList.toggle("invalid", !ok);
-      if (!ok && valid) { input.focus(); valid = false; }
-    });
-    if (!valid) return;
-
-    const endpoint = form.dataset.endpoint;
-    const email = form.dataset.email;
-    const data = new FormData(form);
-    if (endpoint) {
-      const btn = form.querySelector("button[type=submit]");
-      btn.disabled = true; btn.textContent = "Sending...";
-      try {
-        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error(String(res.status));
-        form.reset();
-        show("ok", "Thank you. A member of our team will be in touch shortly.");
-      } catch {
-        show("warn", "That did not go through. Please try again, or call the office nearest to you.");
-      } finally {
-        btn.disabled = false; btn.textContent = "Send Enquiry";
-      }
-    } else if (email) {
-      const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${email}?subject=${encodeURIComponent("Website enquiry: " + data.get("Interested in"))}&body=${encodeURIComponent(body)}`;
-    } else {
-      show("warn", "Online enquiries are not switched on yet. Please call one of our offices listed on this page.");
-    }
-  });
-  form.querySelectorAll("input, select, textarea").forEach((el) =>
-    el.addEventListener("input", () => el.closest(".field").classList.remove("invalid")));
 })();

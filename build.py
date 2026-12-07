@@ -8,6 +8,7 @@ Page markup is in this file so every page shares one header, footer and head.
 """
 from __future__ import annotations
 
+import re
 import html
 import hashlib
 import json
@@ -26,6 +27,8 @@ JOBS = json.loads((SRC / "data/jobs.json").read_text())["jobs"]
 POSTS = [json.loads(p.read_text()) for p in sorted((SRC / "blog").glob("*.json"))]
 OFFICES = {o["id"]: o for o in SITE["offices"]}
 YEAR = date.today().year
+SITE["domain"] = os.environ.get("PUBLIC_SITE_URL", "https://www2.telemindsinfotech.com").rstrip("/")
+STAGING = SITE["domain"] != "https://www.telemindsinfotech.com" or os.environ.get("SITE_LAUNCH_READY") != "1"
 
 e = html.escape
 
@@ -37,12 +40,13 @@ LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></s
 
 
 def icon(name: str, tint: str = "blue", size: str = "", alt: str = "") -> str:
-    cls = f"well t-{tint} {size}".strip()
-    return f'<span class="{cls}"><img src="/assets/3d/{name}.png" alt="{e(alt)}" width="256" height="256" loading="lazy"></span>'
+    from enterprise_content import line_icon
+    return line_icon(name, size)
 
 
 def img3d(name: str) -> str:
-    return f'<img src="/assets/3d/{name}.png" alt="" width="256" height="256" loading="lazy">'
+    from enterprise_content import line_icon
+    return line_icon(name)
 
 
 def maps_url(q: str) -> str:
@@ -53,29 +57,38 @@ def tel(phone: str) -> str:
     return "tel:" + phone.replace(" ", "")
 
 
-NAV = [("Services", "/services/"), ("Security", "/technology-security/"), ("Quality", "/quality/"), ("About", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact-us/")]
+NAV = [("Services", "/services/"), ("Industries", "/industries/"), ("Why Teleminds", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact/")]
 
 
 def layout(path: str, title: str, description: str, body: str, *, noindex: bool = False, jsonld: str = "", preload: str = "") -> str:
+    visual = {"/services/": "services", "/about/": "about", "/trust/": "trust", "/industries/": "industries", "/contact/": "contact"}.get(path)
+    if visual:
+        body = body.replace('reference-page-hero ', 'reference-page-hero enterprise-hero ' + visual + '-hero ', 1)
     url = SITE["domain"] + path
-    nav = "".join(
-        f'<li><a href="{href}"{" aria-current=\"page\"" if (path == href or (href != "/" and path.startswith(href))) else ""}>{label}</a></li>'
-        for label, href in NAV
-    )
+    nav_items = []
+    for label, href in NAV:
+        if label == "Why Teleminds":
+            children = [("About", "/about/"), ("Trust Centre", "/trust/"), ("Responsibility", "/about/#responsibility"), ("Locations", "/about/#locations")]
+            submenu = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in children)
+            nav_items.append('<li><details class="why-menu"><summary>Why Teleminds</summary><ul>' + submenu + '</ul></details></li>')
+        else:
+            current = ' aria-current="page"' if path == href else ''
+            nav_items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
+    nav = "".join(nav_items)
     full_title = title if "Teleminds" in title or " | " in title else f"{title} | {SITE['legalName']}"
     offices_foot = "".join(
-        f'<li>{e(o["name"])}' + (f'<br><a href="{tel(o["phone"])}">{e(o["phone"])}</a>' if o.get("phone") else "") + "</li>" for o in SITE["offices"]
+        f'<li>{e(o["name"])}' + (f'<br><a href="{tel(o["phone"])}">{icon("phone", size="inline-icon")}{e(o["phone"])}</a>' if o.get("phone") else "") + "</li>" for o in SITE["offices"]
     )
     services_foot = "".join(f'<li><a href="/services/#{s_["id"]}">{e(s_["card"])}</a></li>' for s_ in SERVICES)
     return f"""<!doctype html>
-<html lang="en-IN">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{url}">
-{'<meta name="robots" content="noindex">' if noindex else ''}
+{'<meta name="robots" content="noindex">' if noindex or STAGING else ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(SITE['legalName'])}">
 <meta property="og:title" content="{e(full_title)}">
@@ -89,16 +102,17 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 {preload}
 <link rel="stylesheet" href="/assets/css/styles.css?v={hashlib.sha256((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]}">
 {jsonld}
+<link rel="stylesheet" href="/assets/css/enterprise.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="utility"><div class="wrap"><a href="/quality/">ISO 9001:2015 Certified</a></div></div>
+<div class="utility"><div class="wrap"><a href="/trust/">ISO 9001:2015 Certified</a></div></div>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="{e(SITE['legalName'])} home">{LOGO}</a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact-us/">Partner With Us</a></li></ul>
+    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact/?enquiry=partner">Partner With Us</a></li></ul>
   </nav>
 </header>
 <main id="main">
@@ -111,19 +125,20 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <a class="brand" href="/">{LOGO}</a>
         <p>{e(SITE['footerBlurb'])}</p>
       </div>
-      <div><h4>Services</h4><ul>{services_foot}</ul></div>
+      <div><h4>{icon("headset", size="inline-icon")}Services</h4><ul>{services_foot}</ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about/">About</a></li>
-        <li><a href="/quality/">Quality</a></li>
+        <li><a href="/trust/">Trust Centre</a></li>
         <li><a href="/careers/">Careers</a></li>
-        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/?enquiry=alliance">Partner programme</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
       </ul></div>
-      <div><h4>Contact</h4><ul>{offices_foot}</ul></div>
+      <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul>{offices_foot}</ul></div>
     </div>
-    <div class="legal"><span>&copy; {YEAR} {e(SITE['legalName'])} Private Limited. All rights reserved.</span></div>
+    <div class="legal"><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a><span>&copy; {YEAR} {e(SITE['legalName'])} Private Limited. All rights reserved.</span></div>
   </div>
 </footer>
 <script src="/assets/js/main.js?v={hashlib.sha256((ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]}" defer></script>
+<script src="/assets/js/enterprise.js" defer></script>
 </body>
 </html>
 """
@@ -134,12 +149,12 @@ def office_cards() -> str:
     for i, o in enumerate(SITE["offices"]):
         tint = ["blue", "mint", "peach"][i % 3]
         out.append(f"""<article class="office reveal" style="--i:{i}">
-  {icon("office" if i == 0 else "pin", tint)}
+  <img class="landmark" src="/assets/illustrations/landmark-{i}.svg" alt="" width="320" height="140"><p class="local-time">Local time: <time data-ist>IST (UTC+5:30)</time></p>
   <h3>{e(o['name'])}</h3>
   <address>{'<br>'.join(e(l) for l in o['lines'])}</address>
   <div class="row">
-    {f'<a class="btn btn-ghost" href="{tel(o["phone"])}">{e(o["phone"])}</a>' if o.get("phone") else ""}
-    <a class="btn btn-ghost" href="{maps_url(o['maps'])}" target="_blank" rel="noopener">Get Directions</a>
+    {f'<a class="btn btn-ghost" href="{tel(o["phone"])}">{icon("phone", size="inline-icon")}{e(o["phone"])}</a>' if o.get("phone") else ""}
+    <a class="btn btn-ghost" href="{maps_url(o['maps'])}" target="_blank" rel="noopener">{icon("pin", size="inline-icon")}Get Directions</a>
   </div>
 </article>""")
     return "\n".join(out)
@@ -148,7 +163,7 @@ def office_cards() -> str:
 # ---------------------------------------------------------------- copy helpers
 # Copy below comes from "Teleminds Infotech - Corporate Website Content" (30 Nov 2026).
 # Lay it out, do not rewrite it. Items marked [CONFIRM] there are left out until confirmed (see README).
-CONTACT = "/contact-us/"
+CONTACT = "/contact/?enquiry=partner"
 
 
 def em(text: str) -> str:
@@ -158,6 +173,8 @@ def em(text: str) -> str:
 
 
 def btn(label: str, href: str, cls: str = "btn-primary") -> str:
+    if "Security Overview" in label:
+        href = "/contact/?enquiry=trust"
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     return f'<a class="btn {cls}" href="{e(href)}"{ext}>{e(label)}</a>'
 
@@ -195,7 +212,7 @@ def stat_bar(items: list[tuple[str, str]], caption: str = "") -> str:
 
 def trust_bar() -> str:
     return stat_bar([
-        ("20+", "Years of outsourcing excellence"),
+        ("15+", "Years of outsourcing excellence"),
         ("5 yrs", "Average client partnership"),
         ("97%", "Quality score across programmes"),
         ("2 wks", "From signed brief to live team"),
@@ -209,8 +226,8 @@ def discretion() -> str:
 </div></div></section>"""
 
 
-def cta(headline: str, buttons: str, text: str = "", small: str = "") -> str:
-    return f"""<section class="closing bleed"><div class="wrap"><div class="closing-inner">
+def cta(headline: str, buttons: str, text: str = "", small: str = "", *, light: bool = False) -> str:
+    return f"""<section class="closing bleed{' closing-light' if light else ''}"><div class="wrap"><div class="closing-inner">
   <div><h2>{em(headline)}</h2>{f'<p>{e(text, quote=False)}</p>' if text else ''}</div>
   <div class="cta-side"><div class="cta-btns">{buttons}</div>{f'<small>{e(small)}</small>' if small else ''}</div>
 </div></div></section>"""
@@ -346,7 +363,7 @@ def home() -> str:
   <div class="wrap">
     <p class="hero-eyebrow">ISO 9001:2015 Certified BPO · Kolkata · New Delhi</p>
     <h1>{em("Customer engagement, *engineered* for scale.")}</h1>
-    <p class="lede">For more than 20 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
+    <p class="lede">For more than 15 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
     <div class="ctas">{btn("Partner With Us", CONTACT, "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>
   </div>
 </section>
@@ -371,11 +388,13 @@ def home() -> str:
 <section class="split"><div class="wrap split-grid flip">
   <div><h2>{em("Your data, *locked down*.")}</h2>
     <p>Segmented networks, encrypted connections, controlled floors and multi-site failover. Our infrastructure is designed by a group ICT team that also builds enterprise telephony and AI platforms.</p>
-    <p class="after-link"><a href="/technology-security/">See Our Security <span class="arrow" aria-hidden="true">→</span></a></p></div>
+    <p class="after-link"><a href="/trust/">See Our Security <span class="arrow" aria-hidden="true">→</span></a></p></div>
   <figure><img src="/assets/careers/office-open.jpg" alt="Open-plan office floor with rows of desks" loading="lazy"></figure>
 </div></section>
 {discretion()}
-{cta("Ready to scale with a partner who has done it for *two decades*?", btn("Partner With Us", CONTACT), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
+<section class="industry-intro"><div class="wrap"><h2>Your industry. Your requirements.</h2><p>Talk to us about your customer expectations and programme goals.</p>{btn("Explore Industries", "/industries/", "btn-ghost")}{btn("Download Capability Statement", "/assets/teleminds-capability-statement.pdf", "btn-ghost")}</div></section>
+<section class="film-transcript"><div class="wrap"><details><summary>Office film description and on-screen text</summary><p>An illustrative office film showing colleagues at work and in conversation. On-screen text includes “Happy teams give better service” and “People make the connection”. The film is presented without audio.</p></details></div></section>
+{cta("Ready to scale with a partner who has done it for *15+ years*?", btn("Partner With Us", CONTACT), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
 """
     org = {
         "@context": "https://schema.org",
@@ -391,12 +410,12 @@ def home() -> str:
         ],
     }
     ld = f'<script type="application/ld+json">{json.dumps(org)}</script>'
-    return layout("/", "Teleminds Infotech | ISO 9001 BPO Partner, India", "20+ years delivering sales, customer support and back-office outsourcing for Australian and global brands from Kolkata and New Delhi.", body, jsonld=ld)
+    return layout("/", "Teleminds Infotech | ISO 9001 BPO Partner, India", "15+ years delivering sales, customer support and back-office outsourcing for Australian and global brands from Kolkata and New Delhi.", body, jsonld=ld)
 
 
 def services() -> str:
     blocks = "".join(f"""<article class="sblock" id="{s_['id']}">
-  <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p></div>
+  <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p>{btn('Discuss This Service', CONTACT + '&service=' + s_['id'])}</div>
   <div class="sblock-side"><h3>Capabilities</h3>{dots_list(s_['caps'])}<h3>We measure</h3>{dots_list(s_['measure'], "pills")}</div>
 </article>""" for s_ in SERVICES)
     body = f"""{page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.")}
@@ -416,7 +435,7 @@ def technology_security() -> str:
   <div>{dots_list(STACK)}</div>
 </div></section>
 {cta("Need the detail for your risk team?", btn("Request Our Security Overview", CONTACT), "We'll share our security overview and walk your IT and compliance team through our controls, under NDA.")}"""
-    return layout("/technology-security/", "Secure BPO Infrastructure | Teleminds Infotech", "Segmented networks, encryption, cross-border data control and multi-site failover protect your customers' data.", body)
+    return layout("/trust/", "Secure BPO Infrastructure | Teleminds Infotech", "Segmented networks, encryption, cross-border data control and multi-site failover protect your customers' data.", body)
 
 
 def quality() -> str:
@@ -440,9 +459,9 @@ def quality() -> str:
     ("target", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
     ("gradcap", "peach", "Coach", "Turn findings into targeted, individual coaching within days, not months."),
     ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
-{stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("20+", "years of delivery")])}
+{stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("15+", "years of delivery")])}
 {cta("See the standard for yourself.", btn("Partner With Us", CONTACT))}"""
-    return layout("/quality/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programmes.", body)
+    return layout("/trust/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programmes.", body)
 
 
 def about() -> str:
@@ -460,24 +479,25 @@ def about() -> str:
         ("New Delhi — Tilak Nagar", "North India delivery centre"),
     ]
     foot = "".join(f'<article class="office">{icon("office" if i == 0 else "pin", ["blue", "peach", "mint"][i])}<h3>{c}</h3><p>{r}</p></article>' for i, (c, r) in enumerate(centres))
-    body = f"""{page_hero("Two decades. *One* standard.", "Since our first campaign more than 20 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.")}
+    body = f"""{page_hero("15+ years. *One* standard.", "Since our first campaign more than 15 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.")}
 {trust_bar()}
 <section class="split"><div class="wrap split-grid">
   <div>
-    <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Twenty years on, that idea still shapes everything we do.</p>
+    <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Fifteen years on, that idea still shapes everything we do.</p>
     <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
   </div>
-  <figure class="natural illus"><img src="/assets/photos/illus-rooftop.jpg" alt="Illustrative image of a team on a rooftop with the Indian flag" width="1637" height="961" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
+  <figure class="natural illus"><img src="/assets/photos/illus-rooftop.jpg" alt="Illustrative image of a team on a rooftop with the Indian flag" width="1637" height="961" loading="lazy"></figure>
 </div></section>
 <section class="mv"><div class="wrap mv-grid">
   <article><h2>Mission</h2><p>To help our clients win, serve and keep customers by uniting exceptional people, secure infrastructure and intelligent technology.</p></article>
   <article><h2>Vision</h2><p>To be the most trusted technology-enabled outsourcing partner for Australian and global businesses — recognised as much for the careers we build as for the results we deliver.</p></article>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
-<section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{foot}</div></div></section>
+<section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{office_cards()}</div></div></section>
+<section id="responsibility"><div class="wrap"><h2>Good business. Done responsibly.</h2><div class="two"><article><h3>Our people</h3><p>Fair pay, safe workplaces and career paths built from within.</p></article><article><h3>Our communities</h3><p>Creating skilled employment in Kolkata and New Delhi for over 15 years.</p></article></div></div></section>
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
-    return layout("/about/", "About Teleminds Infotech | 20+ Years of BPO", "Two decades of outsourcing excellence across three secure delivery centres in Kolkata and New Delhi.", body)
+    return layout("/about/", "About Teleminds Infotech | 15+ Years of BPO", "15+ years of outsourcing excellence across three secure delivery centres in Kolkata and New Delhi.", body)
 
 
 def careers() -> str:
@@ -520,46 +540,67 @@ def careers() -> str:
     body = f"""{page_hero("Build a global career. Right *here*.", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo")}
 <section class="split"><div class="wrap split-grid">
   <div><h2>{em("Happy teams give *better* service.")}</h2><p>We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.</p></div>
-  <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
+  <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"></figure>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
-<section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2><p class="life-note">Images are illustrative.</p></div><div class="life-grid">{life}</div></div></section>
+<section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
     ("growth", "peach", "Grow", "Step into QA, training, team leadership or specialist roles."),
     ("team", "butter", "Lead", "Manage teams, programmes and client relationships.")], "grow")}
 <section class="roles"><div class="wrap">{dots_list(roles, "pills")}</div></section>
+{steps("Hiring that's *fair*, fast and human.", [("clipboard", "mint", "Apply", "Online, through our jobs portal or a referral."), ("chat", "mint", "Assess", "A short communication and aptitude assessment."), ("team", "mint", "Meet", "An interview with the team you'll join."), ("gradcap", "mint", "Welcome", "Offer, onboarding and structured training.")], "how-we-hire")}
 {listing}
-{cta("Your next chapter starts here.", closing)}"""
+{cta("Your next chapter starts here.", closing, light=True)}"""
     return layout("/careers/", "Careers at Teleminds | BPO Jobs Kolkata and Delhi", "Competitive pay, incentives, flexible shifts and clear career paths with international clients.", body)
 
 
 def contact() -> str:
-    interests = ["Customer Acquisition", "Customer Experience and Support", "Back Office Operations", "Recruitment and Talent", "Dedicated Team", "Technology and Development", "AI-Assisted Coaching", "Careers", "Something else"]
-    opts = '<option value="">Please choose</option>' + "".join(f"<option>{e(x)}</option>" for x in interests)
-    body = f"""{page_hero("Let's build your next programme *together*.", "Tell us what you need to achieve.")}
-<section><div class="wrap contact-grid">
-  <div>
-    <form class="form" id="enquiry" novalidate data-endpoint="{e(SITE['formEndpoint'])}" data-email="{e(SITE['enquiryEmail'])}">
-      <div class="two">
-        <div class="field"><label for="userName">Full name</label><input id="userName" name="Full name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
-        <div class="field"><label for="userCompany">Company</label><input id="userCompany" name="Company" autocomplete="organization"></div>
-        <div class="field"><label for="userEmail">Work email</label><input id="userEmail" name="Work email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
-        <div class="field"><label for="userNumber">Phone</label><input id="userNumber" name="Phone" type="tel" autocomplete="tel" pattern="[\\d\\s+\\-\\(\\)]{{8,}}"><span class="err">Please enter a valid phone number.</span></div>
-      </div>
-      <div class="field"><label for="userCountry">Country</label><input id="userCountry" name="Country" autocomplete="country-name"></div>
-      <div class="field"><label for="userSelect">I'm interested in</label><select id="userSelect" name="Interested in" required>{opts}</select><span class="err">Please choose one.</span></div>
-      <div class="field"><label for="userMessage">Tell us about your goals</label><textarea id="userMessage" name="Goals" required></textarea><span class="err">Please add a short message.</span></div>
-      <div class="field consent"><label><input type="checkbox" name="Consent" value="Yes" required><span>I agree to Teleminds Infotech contacting me about my enquiry. We never share your details.</span></label><span class="err">Please tick to continue.</span></div>
-      <div class="form-status" role="status" aria-live="polite"></div>
-      <button class="btn btn-primary" type="submit">Send Enquiry</button>
-    </form>
-    <p class="form-note">Looking for a job? Visit our <a href="/careers/">careers page</a> to see open roles.</p>
-  </div>
-  <div class="contact-offices">{office_cards()}</div>
-</div></section>"""
-    return layout(CONTACT, "Contact Teleminds Infotech | Kolkata and New Delhi", "Talk to our solutions team about outsourcing sales, support or back-office operations.", body)
+    from enterprise_content import contact_body
+    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", "")))
+
+
+def trust() -> str:
+    security = technology_security().split('<main id="main">', 1)[1].split('</main>', 1)[0]
+    security = security[security.index('<section class="statement">'):]
+    quality_body = quality().split('<main id="main">', 1)[1].split('</main>', 1)[0]
+    certificate = quality_body[quality_body.index('<section class="cert-sec">'):quality_body.index('<section class="statement">')]
+    framework = quality_body[quality_body.index('<section class="statement">'):]
+    body = page_hero("Trust, *built in*.", "Certified quality and enterprise-grade security underpin every Teleminds programme.", btn("Request Our Security Overview", CONTACT), "trust-photo")
+    body += '<section class="bleed"><div class="wrap"><h2>ISO 9001:2015</h2><p>Certified Quality Management System. Independently audited across our BPO and IT-enabled services.</p><button class="btn btn-ghost" data-open-certificate>Verify certificate</button></div></section>'
+    body += '<dialog id="certificate" aria-labelledby="certificate-title"><h2 id="certificate-title">ISO 9001:2015 certificate details</h2>' + certificate + '<form method="dialog"><button class="btn btn-primary">Close</button></form></dialog>'
+    return layout("/trust/", "Trust Centre | Teleminds", "Certified quality and security for your programme.", body + security + framework)
+
+
+def industries() -> str:
+    glyph = {
+        "services": '<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-3"/>',
+        "customer-acquisition": '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M2 19v-1a3 3 0 0 1 3-3M22 19v-1a3 3 0 0 0-3-3"/>',
+        "customer-experience": '<path d="M4 20V14M9 20V10M14 20v-7M19 20V7M3 11l5-5 4 3 7-6M15 3h4v4"/>',
+        "back-office": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 12h4v3h-4z"/>',
+        "recruitment": '<circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="8" r="2"/><circle cx="18.5" cy="8" r="2"/><path d="M7 20v-2a5 5 0 0 1 10 0v2M2 19v-1a3.5 3.5 0 0 1 3.5-3.5M22 19v-1a3.5 3.5 0 0 0-3.5-3.5"/>',
+        "dedicated-teams": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/>',
+        "technology": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+        "ai-coaching": '<circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="15" r="2"/><circle cx="18" cy="15" r="2"/><path d="M12 8v3M12 11l-5 2M12 11l5 2M3 21a3 3 0 0 1 6 0M15 21a3 3 0 0 1 6 0"/>',
+    }
+    def tile(key: str, label: str, href: str) -> str:
+        return f'<a class="ind-tile" href="{href}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{glyph[key]}</svg><span>{e(label)}</span></a>'
+    tiles = [tile("services", "Services", "/services/")] + [tile(s_["id"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
+    rows = [tiles[0:3], tiles[3:7], tiles[7:8]]
+    grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
+    hero = page_hero("Your industry. Your *requirements*.", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
+    body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
+    body += intro("Build the right programme.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
+    body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", CONTACT))
+    return layout("/industries/", "Industries | Teleminds", "Discuss your industry requirements with Teleminds.", body)
+
+
+def legal_page(slug: str, title: str) -> str:
+    body = page_hero(title, "Coming soon.", photo="legal-photo")
+    if slug == "disclaimer":
+        body += '<section><div class="wrap"><p class="lede">Some workplace images and video are illustrative and do not depict Teleminds employees or premises.</p></div></section>'
+    return layout("/" + slug + "/", title, title + " for Teleminds Infotech.", body, noindex=True)
 
 
 def excerpt(p: dict, n: int = 170) -> str:
@@ -752,17 +793,15 @@ def main() -> None:
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "assets", DIST / "assets")
 
-    pages = {"/": home(), "/services/": services(), "/technology-security/": technology_security(), "/quality/": quality(), "/about/": about(), "/careers/": careers(), "/contact-us/": contact(), "/blog/": blog_index(), "/brand/": brand()}
-    for p in POSTS:
-        pages[f"/blog/{p['slug']}/"] = blog_post(p)
+    pages = {"/": home(), "/services/": services(), "/trust/": trust(), "/about/": about(), "/careers/": careers(), "/contact/": contact(), "/industries/": industries()}
+    for slug, title in [("privacy", "Privacy Policy"), ("terms", "Terms"), ("disclaimer", "Disclaimer")]:
+        pages["/" + slug + "/"] = legal_page(slug, title)
     # Local-only prototype: PROTOTYPE=1 python3 build.py. Its media folder is gitignored
     # (example footage belongs to acquire.ai), so Vercel never builds or serves it.
     proto = ROOT / "prototype"
     if os.environ.get("PROTOTYPE") and proto.exists():
         shutil.copytree(proto, DIST / "prototype-media")
         pages["/prototype/"] = prototype()
-    # The old WordPress category archive pointed at the blog list; keep the URL alive.
-    pages["/blog/category/blog-posts-category/"] = blog_index("/blog/").replace('<meta name="robots"', '<meta name="robots"')
     for path, html_ in pages.items():
         write(path, html_)
 
@@ -770,7 +809,7 @@ def main() -> None:
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE['domain']}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     (DIST / "sitemap.xml").write_text(sitemap)
-    (DIST / "robots.txt").write_text(f"User-agent: *\nDisallow: /brand/\nSitemap: {SITE['domain']}/sitemap.xml\n")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nDisallow: {"/" if STAGING else "/brand/"}\nSitemap: {SITE['domain']}/sitemap.xml\n")
     print(f"built {len(pages)} pages into {DIST}")
 
 

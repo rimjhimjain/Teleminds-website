@@ -5,5 +5,37 @@
   "buildCommand": "python3 build.py",
   "outputDirectory": "dist",
   "trailingSlash": true,
-  "redirects": [{ "source": "/contact/", "destination": "/contact-us/", "permanent": true }]
+  "redirects": [
+    {
+      "source": "/contact-us",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quality",
+      "destination": "/trust/",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology-security",
+      "destination": "/trust/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ],
+  "functions": {
+    "api/enquiry.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{assets/**,dist/**,src/**,tests/**,plans/**,product_docs/**}"
+    }
+  }
 }

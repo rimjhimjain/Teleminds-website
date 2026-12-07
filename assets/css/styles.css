@@ -568,7 +568,7 @@ p, li, address, blockquote, cite, dd, figcaption, .lede { text-align: justify; h
 .process { background: #f1f8ef; }
 .process .step .well { box-shadow: 0 0 0 10px #f1f8ef; }
 .process .step h3 b { color: #00795d; }
-.process + section { background: #f1f8ef; }
+.process + section:not(.bleed) { background: #f1f8ef; }
 .quote { background: #00795d; }
 .quote blockquote, .quote cite { color: #fff; }
 .quote::before { background: #00795d; }
@@ -1009,3 +1009,23 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 78%);
 }
 .reference-hero.has-film-caption > .wrap::before { bottom: 28%; }
+
+/* Careers uses a light closing banner with dark, readable copy. */
+.closing.bleed.closing-light { background: #f1f8ef; color: #00433f; }
+.closing.bleed.closing-light h2,
+.closing.bleed.closing-light h2 em,
+.closing.bleed.closing-light .closing-inner p { color: #00433f; }
+
+/* Industries hero: service tiles */
+.industries-hero::before, .reference-page-hero.industries-hero::before { background-image: radial-gradient(circle at 78% 45%, rgba(104, 229, 182, .18), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
+.industries-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.industries-hero .wrap > nav.ind-tiles { max-width: none; }
+.ind-tiles { display: grid; gap: 14px; justify-items: center; }
+.ind-row { display: flex; gap: 14px; justify-content: center; }
+.ind-tile { width: 140px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; text-align: center; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.2; border: 1px solid rgba(104, 229, 182, .45); border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: border-color .2s, background .2s, transform .2s; }
+.ind-tile svg { width: 34px; height: 34px; color: #68e5b6; }
+.ind-tile:hover, .ind-tile:focus-visible { border-color: #68e5b6; background: rgba(104, 229, 182, .14); transform: translateY(-2px); }
+.ind-row:last-child .ind-tile { width: 160px; }
+@media screen and (max-width: 1180px) { .ind-tile { width: 112px; font-size: 13px; } .ind-tile svg { width: 28px; height: 28px; } .ind-row:last-child .ind-tile { width: 140px; } }
+@media screen and (max-width: 980px) { .industries-hero .wrap { grid-template-columns: 1fr; } .ind-tiles { justify-items: start; } .ind-row { justify-content: flex-start; flex-wrap: wrap; } }
+@media screen and (max-width: 600px) { .ind-tiles, .ind-row { display: contents; } .industries-hero nav.ind-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ind-tile, .ind-row:last-child .ind-tile { width: 100%; box-sizing: border-box; aspect-ratio: auto; flex-direction: row; justify-content: flex-start; text-align: left; padding: 12px; } .ind-tile svg { width: 24px; height: 24px; flex: none; } }
