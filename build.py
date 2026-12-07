@@ -494,9 +494,19 @@ def about() -> str:
         ("New Delhi — Tilak Nagar", "North India delivery centre"),
     ]
     foot = "".join(f'<article class="office">{icon("office" if i == 0 else "pin", ["blue", "peach", "mint"][i])}<h3>{c}</h3><p>{r}</p></article>' for i, (c, r) in enumerate(centres))
-    body = f"""{page_hero("15+ years. *One* standard.", "Since our first campaign more than 15 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.")}
+    ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    marks = [
+        ("Trusted Partner", '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.6 3.6 0 0 1 4.6-.4l.5.3a3 3 0 0 0 2.1.4L21 6M21 3v10M3 3v10M3 6l1.9.4a3 3 0 0 0 2-.3L8 5.5M3 13l6 6a1.4 1.4 0 0 0 2-2"/>'),
+        ("Global Presence", '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'),
+        ("Quality Driven", '<circle cx="12" cy="9" r="6"/><path d="m12 6 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 8zM8.5 14 7 22l5-3 5 3-1.5-8"/>'),
+    ]
+    art = f'''<div class="years-art"><div class="years-fig" aria-hidden="true"><svg class="yr-orbit" viewBox="0 0 400 200"><ellipse cx="200" cy="100" rx="192" ry="64" transform="rotate(-12 200 100)"/></svg><span class="yr-num">15<sup>+</sup></span></div>
+  <ul class="years-marks">{"".join(f"<li>{ic(d)}<span>{n}</span></li>" for n, d in marks)}</ul></div>'''
+    hero = page_hero("15+ years. *One* standard.", "Since our first campaign more than 15 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.", btn("Our Journey", "#journey"))
+    hero = hero.replace("</div></div></section>", "</div>" + art + "</div></section>", 1)
+    body = f"""{hero}
 {trust_bar()}
-<section class="split"><div class="wrap split-grid">
+<section class="split" id="journey"><div class="wrap split-grid">
   <div>
     <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Fifteen years on, that idea still shapes everything we do.</p>
     <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
@@ -582,8 +592,21 @@ def trust() -> str:
     quality_body = quality().split('<main id="main">', 1)[1].split('</main>', 1)[0]
     certificate = quality_body[quality_body.index('<section class="cert-sec">'):quality_body.index('<section class="statement">')]
     framework = quality_body[quality_body.index('<section class="statement">'):]
+    svg = lambda d, cls="": f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    shield = '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>'
+    marks = [
+        ("Data Security", '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>', "tl"),
+        ("Compliance", shield + '<circle cx="12" cy="11" r="2.5"/><path d="M12 7v1.5M12 13.5V15M8 11h1.5M14.5 11H16"/>', "tr"),
+        ("Trusted Partnership", '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M2 19v-1a3 3 0 0 1 3-3M22 19v-1a3 3 0 0 0-3-3"/>', "bl"),
+        ("Enterprise-Grade Standards", shield + '<path d="m12 7 1.2 2.5 2.8.4-2 2 .5 2.7L12 13.3l-2.5 1.3.5-2.7-2-2 2.8-.4z"/>', "br"),
+    ]
+    art = '<div class="trust-art" aria-hidden="true"><svg class="ta-orbit" viewBox="0 0 400 400"><ellipse cx="200" cy="215" rx="185" ry="62"/><ellipse cx="200" cy="200" rx="170" ry="70" transform="rotate(-38 200 200)"/></svg>' \
+        + '<svg class="ta-shield" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="s1" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path class="s2" d="M12 20.2s6.4-3.4 6.4-9.2V6.1L12 3.7 5.6 6.1V11c0 5.8 6.4 9.2 6.4 9.2"/><path class="s3" d="m8.6 11.6 2.4 2.4 4.6-4.8"/></svg>' \
+        + "".join(f'<span class="ta-tile {pos}">{svg(d)}{lbl}</span>' for lbl, d, pos in marks) + "</div>"
+    badges = f'''<div class="trust-badges"><div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>')}<p><b>ISO 9001:2015</b>Certified Quality Management System.<button type="button" class="badge-link" data-open-certificate>Verify certificate →</button></p></div>
+  <div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>')}<p><b>Independently audited</b>Across our BPO and IT-enabled services.</p></div></div>'''
     body = page_hero("Trust, *built in*.", "Certified quality and enterprise-grade security underpin every Teleminds programme.", btn("Request Our Security Overview", CONTACT), "trust-photo")
-    body += '<section class="bleed"><div class="wrap"><h2>ISO 9001:2015</h2><p>Certified Quality Management System. Independently audited across our BPO and IT-enabled services.</p><button class="btn btn-ghost" data-open-certificate>Verify certificate</button></div></section>'
+    body = body.replace("</div></div></section>", badges + "</div>" + art + "</div></section>", 1)
     body += '<dialog id="certificate" aria-labelledby="certificate-title"><h2 id="certificate-title">ISO 9001:2015 certificate details</h2>' + certificate + '<form method="dialog"><button class="btn btn-primary">Close</button></form></dialog>'
     return layout("/trust/", "Trust Centre | Teleminds", "Certified quality and security for your programme.", body + security + framework)
 

@@ -1033,7 +1033,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 /* Services hero: lifecycle ring */
 .services-hero::before, .reference-page-hero.services-hero::before { background-image: radial-gradient(circle at 78% 45%, rgba(104, 229, 182, .18), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
 .services-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; }
-.services-hero .wrap > .lifecycle { max-width: none; }
+.services-hero .wrap > .lifecycle { max-width: 440px; }
 .lifecycle { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: end; }
 .lc-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .lc-ring circle { fill: none; stroke: #68e5b6; stroke-width: .6; opacity: .75; filter: drop-shadow(0 0 2px rgba(104, 229, 182, .9)); }
@@ -1044,3 +1044,57 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .lc-nodes svg { width: 34%; color: #fff; }
 @media screen and (max-width: 980px) { .services-hero .wrap { grid-template-columns: 1fr; } .lifecycle { justify-self: center; max-width: 360px; } .lc-nodes li { font-size: 13px; } }
 @media screen and (max-width: 600px) { .lifecycle { max-width: 300px; } .lc-nodes li { font-size: 11px; gap: 3px; } }
+
+/* Trust hero: shield art and badges */
+.trust-hero::before, .reference-page-hero.trust-hero::before { background-image: radial-gradient(circle at 76% 45%, rgba(104, 229, 182, .2), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
+.trust-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: center; }
+.trust-hero .wrap > .trust-art { max-width: 460px; }
+.trust-badges { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 20px 24px; margin-top: 36px; }
+.trust-badges > div { display: flex; gap: 14px; align-items: flex-start; }
+.trust-badges > div + div { padding-left: 24px; border-left: 1px solid rgba(104, 229, 182, .35); }
+.trust-badges svg { width: 40px; height: 40px; flex: none; color: #68e5b6; }
+.trust-badges p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, .85); text-align: left; }
+.trust-badges b { display: block; font-size: 18px; color: #fff; margin-bottom: 2px; }
+.trust-art { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; justify-self: end; }
+.ta-orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ta-orbit ellipse { fill: none; stroke: #68e5b6; stroke-width: 2; opacity: .55; filter: drop-shadow(0 0 4px rgba(104, 229, 182, .8)); }
+.ta-shield { position: absolute; left: 50%; top: 50%; width: 52%; transform: translate(-50%, -50%); overflow: visible; filter: drop-shadow(0 0 14px rgba(104, 229, 182, .55)); }
+.ta-shield .s1 { fill: rgba(104, 229, 182, .16); stroke: #8af0c9; stroke-width: .6; }
+.ta-shield .s2 { fill: rgba(104, 229, 182, .1); stroke: #68e5b6; stroke-width: .3; opacity: .8; }
+.ta-shield .s3 { stroke: #8af0c9; stroke-width: 1.4; }
+.ta-tile { position: absolute; width: 30%; aspect-ratio: 1.1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; box-sizing: border-box; text-align: center; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.2; border: 1px solid rgba(104, 229, 182, .45); border-radius: 14px; background: rgba(0, 67, 63, .72); backdrop-filter: blur(4px); }
+.ta-tile svg { width: 34px; height: 34px; color: #fff; }
+.ta-tile.tl { left: -4%; top: 4%; } .ta-tile.tr { right: -6%; top: 10%; } .ta-tile.bl { left: -2%; bottom: 8%; } .ta-tile.br { right: -4%; bottom: 4%; }
+@media screen and (max-width: 980px) { .trust-hero .wrap { grid-template-columns: 1fr; } .trust-art { justify-self: center; max-width: 380px; } .ta-tile { font-size: 13px; } }
+@media screen and (max-width: 600px) { .trust-art { max-width: 330px; } .ta-tile { font-size: 11px; gap: 4px; } .ta-tile svg { width: 24px; height: 24px; } .trust-badges > div + div { padding-left: 0; border-left: 0; } }
+@media screen and (max-width: 980px) { .trust-hero .wrap > .trust-art { max-width: 380px !important; } .services-hero .wrap > .lifecycle { max-width: 360px !important; } }
+@media screen and (max-width: 600px) { .trust-hero .wrap > .trust-art { max-width: 320px !important; } .services-hero .wrap > .lifecycle { max-width: 300px !important; } .trust-badges { grid-template-columns: 1fr; } .ta-tile { width: 32%; } }
+.trust-badges .badge-link { display: block; margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: #68e5b6; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.trust-badges .badge-link:hover { color: #fff; }
+
+/* Enterprise heroes: small animated halftone dot waves */
+.reference-page-hero.enterprise-hero::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; clip-path: none; border-radius: 0; pointer-events: none;
+  background: url("/assets/brand/hero-dot-wave.svg") 0 50% / 1400px 640px repeat;
+  -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%); mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%);
+  animation: dot-flow 60s linear infinite, dot-breathe 7s ease-in-out infinite alternate; }
+@keyframes dot-flow { from { background-position-x: 0; } to { background-position-x: -1400px; } }
+@keyframes dot-breathe { from { opacity: .65; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reference-page-hero.enterprise-hero::after { animation: none; } }
+
+/* About hero: 15+ figure */
+.about-hero::before, .reference-page-hero.about-hero::before { background-image: radial-gradient(circle at 74% 45%, rgba(104, 229, 182, .2), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
+.about-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: center; }
+.about-hero .wrap > .years-art { max-width: 520px; }
+.years-art { width: 100%; justify-self: end; }
+.years-fig { position: relative; display: grid; place-items: center; }
+.yr-num { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: clamp(190px, 21vw, 290px); line-height: .85; letter-spacing: -.04em; color: transparent; background: linear-gradient(rgba(0, 67, 63, .35), rgba(0, 67, 63, .35)), url("/assets/photos/illus-office-floor.jpg") center / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 2px #8af0c9; filter: drop-shadow(0 0 14px rgba(104, 229, 182, .45)); }
+.yr-num sup { font-size: .5em; vertical-align: .9em; margin-left: .04em; }
+.yr-orbit { position: absolute; left: -4%; top: -8%; width: 108%; height: 116%; overflow: visible; pointer-events: none; }
+.yr-orbit ellipse { fill: none; stroke: #8af0c9; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(104, 229, 182, .9)); }
+.years-marks { list-style: none; margin: 28px 0 0; padding: 0; display: flex; justify-content: center; }
+.years-marks li { display: flex; align-items: center; gap: 12px; padding: 0 22px; color: #fff; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.years-marks li + li { border-left: 1px solid rgba(255, 255, 255, .35); }
+.years-marks span { max-width: 6.5em; }
+.years-marks svg { width: 38px; height: 38px; flex: none; color: #fff; }
+@media screen and (max-width: 980px) { .about-hero .wrap { grid-template-columns: 1fr; } .years-art { justify-self: center; } }
+@media screen and (max-width: 600px) { .yr-num { font-size: 160px; } .years-marks li { padding: 0 10px; font-size: 12px; gap: 6px; } .years-marks svg { width: 26px; height: 26px; } }
