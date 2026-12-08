@@ -685,6 +685,7 @@ def legal_page(slug: str, title: str) -> str:
     html_body, toc = md_blocks(src)
     nav = "".join(f'<li><a href="#{hid}">{e(head)}</a></li>' for hid, head in toc)
     body = page_hero(title, f"Last updated: {updated.group(1)}" if updated else "", photo="legal-photo")
+    body = body.replace("reference-page-hero ", "reference-page-hero enterprise-hero legal-hero ", 1)
     body += f'<section class="legal-sec"><div class="wrap legal-layout"><nav class="legal-toc" aria-label="On this page"><h2>On this page</h2><ol>{nav}</ol></nav><article class="legal-doc">{html_body}</article></div></section>'
     return layout("/" + slug + "/", title, f"{title} for the Teleminds Infotech website.", body)
 
