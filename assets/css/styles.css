@@ -984,11 +984,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .bleed > .wrap, .workplace-film > .wrap { position: relative; z-index: 2; }
 .reference-hero .hero-video { z-index: -2; }
 .reference-hero .hero-shade { z-index: -1; }
-.reference-hero::before { transition: opacity .2s ease; }
-.reference-hero.has-film-caption::before { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .reference-hero::before { transition: none; }
-}
 
 .reference-hero > .wrap { isolation: isolate; }
 .reference-hero > .wrap::before {
@@ -1003,12 +998,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
   text-shadow: 0 2px 12px rgb(0 20 18 / .65);
 }
 
-/* Let the film's own captions retain their original foreground contrast. */
-.reference-hero.has-film-caption .hero-shade {
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 78%);
-}
-.reference-hero.has-film-caption > .wrap::before { bottom: 28%; }
 
 /* Careers uses a light closing banner with dark, readable copy. */
 .closing.bleed.closing-light { background: #f1f8ef; color: #00433f; }
@@ -1022,11 +1011,10 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .industries-hero .wrap > nav.ind-tiles { max-width: none; }
 .ind-tiles { display: grid; gap: 14px; justify-items: center; }
 .ind-row { display: flex; gap: 14px; justify-content: center; }
-.ind-tile { width: 140px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; text-align: center; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.2; border: 1px solid rgba(104, 229, 182, .45); border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: border-color .2s, background .2s, transform .2s; }
+.ind-tile { width: 130px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 6px; text-align: center; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.2; border: 1px solid rgba(104, 229, 182, .45); border-radius: 14px; background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: border-color .2s, background .2s, transform .2s; }
 .ind-tile svg { width: 34px; height: 34px; color: #68e5b6; }
 .ind-tile:hover, .ind-tile:focus-visible { border-color: #68e5b6; background: rgba(104, 229, 182, .14); transform: translateY(-2px); }
-.ind-row:last-child .ind-tile { width: 160px; }
-@media screen and (max-width: 1180px) { .ind-tile { width: 112px; font-size: 13px; } .ind-tile svg { width: 28px; height: 28px; } .ind-row:last-child .ind-tile { width: 140px; } }
+@media screen and (max-width: 1180px) { .ind-tile { width: 112px; font-size: 13px; } .ind-tile svg { width: 28px; height: 28px; } }
 @media screen and (max-width: 980px) { .industries-hero .wrap { grid-template-columns: 1fr; } .ind-tiles { justify-items: start; } .ind-row { justify-content: flex-start; flex-wrap: wrap; } }
 @media screen and (max-width: 600px) { .ind-tiles, .ind-row { display: contents; } .industries-hero nav.ind-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ind-tile, .ind-row:last-child .ind-tile { width: 100%; box-sizing: border-box; aspect-ratio: auto; flex-direction: row; justify-content: flex-start; text-align: left; padding: 12px; } .ind-tile svg { width: 24px; height: 24px; flex: none; } }
 
@@ -1179,3 +1167,67 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #68e5b6
 .contact-offices-sec { padding-top: 0; }
 @media screen and (max-width: 980px) { .contact-layout { grid-template-columns: 1fr; } .contact-aside { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 @media screen and (max-width: 600px) { .enquiry-section .form.contact-card { padding: 22px 18px; border-radius: 16px; } .contact-card .two, .contact-card .enquiry-choices { grid-template-columns: 1fr; } }
+
+/* Legal documents */
+.legal-sec { padding: 56px 0 88px; }
+.legal-layout { display: grid; grid-template-columns: 260px minmax(0, 760px); gap: 56px; align-items: start; }
+.legal-toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; padding: 20px 22px; background: #f1f8ef; border: 1px solid #d3ead9; border-radius: 16px; }
+.legal-toc h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #35524c; margin: 0 0 12px; }
+.legal-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.legal-toc a { font-size: 14px; line-height: 1.35; color: #35524c; text-decoration: none; display: block; }
+.legal-toc a:hover { color: #00433f; text-decoration: underline; text-underline-offset: 3px; }
+.legal-doc { font-size: 17px; line-height: 1.7; color: #24413b; }
+.legal-doc > :first-child { margin-top: 0; }
+.legal-doc h2 { font-size: 24px; line-height: 1.25; margin: 44px 0 14px; color: #102c28; scroll-margin-top: 110px; }
+.legal-doc p { margin: 0 0 16px; max-width: none; }
+.legal-doc p.legal-lines, .legal-doc li, .legal-doc td, .legal-doc th { text-align: left; hyphens: none; -webkit-hyphens: none; }
+.legal-doc ul, .legal-doc ol { margin: 0 0 18px; padding-left: 24px; display: grid; gap: 8px; }
+.legal-doc a { color: #00795d; text-underline-offset: 3px; }
+.legal-doc strong { color: #102c28; }
+.legal-table { overflow-x: auto; margin: 0 0 20px; border: 1px solid #d3ead9; border-radius: 12px; }
+.legal-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.legal-table th, .legal-table td { padding: 12px 16px; vertical-align: top; border-bottom: 1px solid #d3ead9; }
+.legal-table thead th { background: #e0f4e9; color: #102c28; font-weight: 700; }
+.legal-table tbody th { font-weight: 600; color: #102c28; width: 30%; }
+.legal-table tbody tr:last-child > * { border-bottom: 0; }
+@media screen and (max-width: 980px) { .legal-layout { grid-template-columns: 1fr; gap: 28px; } .legal-toc { position: static; max-height: none; } }
+@media screen and (max-width: 600px) { .legal-sec { padding: 36px 0 64px; } .legal-doc { font-size: 16px; } .legal-doc h2 { font-size: 21px; } .legal-table tbody th { width: 38%; } }
+.legal-toc a, .legal-toc li { text-align: left; hyphens: none; -webkit-hyphens: none; }
+
+/* Closing band: animated halftone dots across the whole band */
+.closing.bleed { position: relative; overflow: hidden; isolation: isolate; }
+.closing.bleed:not(.closing-light)::before { content: ""; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; transform: none;
+  background: url("/assets/brand/hero-dot-wave.svg") 0 82% / 1400px 640px repeat; -webkit-mask: none; mask: none; opacity: .5;
+  animation: dot-flow 60s linear infinite, closing-breathe 7s ease-in-out infinite alternate; }
+@keyframes closing-breathe { from { opacity: .35; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .closing.bleed:not(.closing-light)::before { animation: none; } }
+/* Light closing band: same full-width dots, tuned for the pale background */
+.closing.bleed.closing-light::before { content: ""; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; transform: none;
+  background: url("/assets/brand/hero-dot-wave.svg") 0 82% / 1400px 640px repeat; -webkit-mask: none; mask: none; opacity: .6;
+  animation: dot-flow 60s linear infinite, closing-light-breathe 7s ease-in-out infinite alternate; }
+@keyframes closing-light-breathe { from { opacity: .45; } to { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .closing.bleed.closing-light::before { animation: none; } }
+
+/* Home hero film: one constant light shade, no dot wave, for the whole film */
+.reference-hero .hero-shade { background: linear-gradient(90deg, rgba(4,24,21,.4), rgba(4,24,21,.24) 45%, rgba(4,24,21,.06)); }
+.reference-hero > .wrap::before { background: radial-gradient(ellipse, rgb(0 30 27 / .38), transparent 72%); }
+.reference-hero .hero-video { filter: brightness(1.12); }
+.reference-hero h1, .reference-hero .lede, .reference-hero .hero-eyebrow { text-shadow: 0 1px 3px rgb(0 20 18 / .7), 0 2px 16px rgb(0 20 18 / .75); }
+/* Small strip of green dots along the bottom, drifting right to left */
+.reference-hero::before { content: ""; display: block; position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 170px; z-index: 0; border-radius: 0; pointer-events: none; transform: none; opacity: .9;
+  background: url("/assets/brand/hero-dot-wave.svg") 0 -245px / 1050px 480px repeat-x;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 55%); mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 55%);
+  animation: dot-flow-home 40s linear infinite; }
+@keyframes dot-flow-home { from { background-position-x: 0; } to { background-position-x: -1050px; } }
+@media screen and (max-width: 860px) { .reference-hero::before { width: auto; height: 170px; right: 0; bottom: 0; opacity: .9; } }
+@media screen and (max-width: 767px) { .reference-hero::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reference-hero::before { animation: none; } }
+
+/* About: responsibility cards */
+#responsibility { padding-block: 72px; }
+.resp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.resp-card { display: flex; gap: 20px; align-items: flex-start; padding: 28px; background: #f1f8ef; border: 1px solid #d3ead9; border-left: 4px solid #00795d; border-radius: 16px; }
+.resp-card .well { flex: none; }
+.resp-card h3 { font-size: 22px; margin: 2px 0 8px; }
+.resp-card p { margin: 0; font-size: 17px; line-height: 1.55; color: #35524c; text-align: left; hyphens: none; -webkit-hyphens: none; max-width: none; }
+@media screen and (max-width: 760px) { .resp-grid { grid-template-columns: 1fr; } .resp-card { padding: 22px; gap: 16px; } #responsibility { padding-block: 48px; } }

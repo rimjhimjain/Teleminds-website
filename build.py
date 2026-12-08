@@ -127,7 +127,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <p>{e(SITE['footerBlurb'])}</p>
       </div>
       <div><h4>{icon("layers", size="inline-icon")}Services</h4><ul>{services_foot}</ul></div>
-      <div><h4>Company</h4><ul>
+      <div><h4>{icon("office", size="inline-icon")}Company</h4><ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/trust/">Trust Centre</a></li>
         <li><a href="/careers/">Careers</a></li>
@@ -135,7 +135,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
       </ul></div>
       <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul>{offices_foot}</ul></div>
     </div>
-    <div class="legal"><p class="legal-line">&copy; {YEAR} {e(SITE['legalName'])} Private Limited. TELEMINDS&reg; is a registered trademark. ISO 9001:2015 certified.</p><nav class="legal-links" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a></nav></div>
+    <div class="legal"><p class="legal-line">&copy; {YEAR} {e(SITE['legalName'])} Private Limited. TELEMINDS&reg; is a registered trademark. ISO 9001:2015 certified.</p><nav class="legal-links" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a></nav></div>
   </div>
 </footer>
 <script src="/assets/js/main.js?v={hashlib.sha256((ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]}" defer></script>
@@ -520,7 +520,7 @@ def about() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
 <section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{office_cards()}</div></div></section>
-<section id="responsibility"><div class="wrap"><h2>Good business. Done responsibly.</h2><div class="two"><article><h3>Our people</h3><p>Fair pay, safe workplaces and career paths built from within.</p></article><article><h3>Our communities</h3><p>Creating skilled employment in Kolkata and New Delhi for over 15 years.</p></article></div></div></section>
+<section id="responsibility"><div class="wrap"><div class="section-head"><h2>{em("Good business. Done *responsibly*.")}</h2></div><div class="resp-grid"><article class="resp-card">{icon("heart", "mint")}<div><h3>Our people</h3><p>Fair pay, safe workplaces and career paths built from within.</p></div></article><article class="resp-card">{icon("pin", "mint")}<div><h3>Our communities</h3><p>Creating skilled employment in Kolkata and New Delhi for over 15 years.</p></div></article></div></div></section>
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
     return layout("/about/", "About Teleminds Infotech | 15+ Years of BPO", "15+ years of outsourcing excellence across three secure delivery centres in Kolkata and New Delhi.", body)
@@ -627,7 +627,7 @@ def industries() -> str:
     def tile(key: str, label: str, href: str) -> str:
         return f'<a class="ind-tile" href="{href}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{glyph[key]}</svg><span>{e(label)}</span></a>'
     tiles = [tile("services", "Services", "/services/")] + [tile(s_["id"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
-    rows = [tiles[0:3], tiles[3:7], tiles[7:8]]
+    rows = [tiles[0:3], tiles[3:7]]  # AI-Assisted Coaching tile left out of the hero
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
     hero = page_hero("Your industry. Your *requirements*.", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
     body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
@@ -636,11 +636,57 @@ def industries() -> str:
     return layout("/industries/", "Industries | Teleminds", "Discuss your industry requirements with Teleminds.", body)
 
 
+LEGAL_LINKS = {"/privacy-policy": "/privacy/", "/terms-of-use": "/terms/", "/disclaimer": "/disclaimer/"}
+
+
+def md_inline(text: str) -> str:
+    t = e(text)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{LEGAL_LINKS.get(m.group(2), m.group(2))}">{m.group(1)}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
+    t = re.sub(r"\b([\w.+-]+@[\w-]+\.[\w.-]*\w)", r'<a href="mailto:\1">\1</a>', t)
+    return t
+
+
+def md_blocks(src: str) -> tuple[str, list[tuple[str, str]]]:
+    """Render the small Markdown subset the legal documents use. Returns (html, [(id, heading)])."""
+    out, toc = [], []
+    for block in re.split(r"\n\s*\n", src.strip()):
+        lines = [x for x in block.split("\n") if x.strip()]
+        if not lines or lines[0].startswith("---") or lines[0].startswith("# "):
+            continue
+        if lines[0].startswith("## "):
+            head = lines[0][3:].strip()
+            hid = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d+\.\s*", "", head).lower()).strip("-")
+            toc.append((hid, head))
+            out.append(f'<h2 id="{hid}">{md_inline(head)}</h2>')
+        elif all(x.startswith("|") for x in lines):
+            rows = [[c.strip() for c in x.strip().strip("|").split("|")] for x in lines]
+            thead = "".join(f'<th scope="col">{md_inline(c)}</th>' for c in rows[0])
+            tbody = "".join("<tr>" + "".join(f"<{'th scope=\"row\"' if i == 0 else 'td'}>{md_inline(c)}</{'th' if i == 0 else 'td'}>" for i, c in enumerate(r)) + "</tr>" for r in rows[2:])
+            out.append(f'<div class="legal-table"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>')
+        elif all(x.startswith("- ") for x in lines):
+            out.append("<ul>" + "".join(f"<li>{md_inline(x[2:])}</li>" for x in lines) + "</ul>")
+        elif all(re.match(r"\d+\.\s", x) for x in lines):
+            out.append("<ol>" + "".join(f"<li>{md_inline(re.sub(r'^\d+\.\s+', '', x))}</li>" for x in lines) + "</ol>")
+        elif len(lines) > 1:
+            out.append('<p class="legal-lines">' + "<br>".join(md_inline(x) for x in lines) + "</p>")
+        else:
+            out.append(f"<p>{md_inline(lines[0])}</p>")
+    return "".join(out), toc
+
+
 def legal_page(slug: str, title: str) -> str:
-    body = page_hero(title, "Coming soon.", photo="legal-photo")
-    if slug == "disclaimer":
-        body += '<section><div class="wrap"><p class="lede">Some workplace images and video are illustrative and do not depict Teleminds employees or premises.</p></div></section>'
-    return layout("/" + slug + "/", title, title + " for Teleminds Infotech.", body, noindex=True)
+    src = (ROOT / "src/legal" / f"{slug}.md").read_text(encoding="utf-8")
+    updated = re.search(r"^Last updated: (.+)$", src, re.M)
+    # Drop the title block (hero shows it) and the closing copyright line (footer shows it).
+    src = re.sub(r"^\*\*Teleminds Infotech Private Limited\*\*\nLast updated: .+$", "", src, count=1, flags=re.M)
+    src = re.sub(r"\n©.*$", "", src.strip())
+    html_body, toc = md_blocks(src)
+    nav = "".join(f'<li><a href="#{hid}">{e(head)}</a></li>' for hid, head in toc)
+    body = page_hero(title, f"Last updated: {updated.group(1)}" if updated else "", photo="legal-photo")
+    body += f'<section class="legal-sec"><div class="wrap legal-layout"><nav class="legal-toc" aria-label="On this page"><h2>On this page</h2><ol>{nav}</ol></nav><article class="legal-doc">{html_body}</article></div></section>'
+    return layout("/" + slug + "/", title, f"{title} for the Teleminds Infotech website.", body)
 
 
 def excerpt(p: dict, n: int = 170) -> str:
@@ -834,7 +880,7 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", DIST / "assets")
 
     pages = {"/": home(), "/services/": services(), "/trust/": trust(), "/about/": about(), "/careers/": careers(), "/contact/": contact(), "/industries/": industries()}
-    for slug, title in [("privacy", "Privacy Policy"), ("terms", "Terms"), ("disclaimer", "Disclaimer")]:
+    for slug, title in [("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("disclaimer", "Disclaimer")]:
         pages["/" + slug + "/"] = legal_page(slug, title)
     # Local-only prototype: PROTOTYPE=1 python3 build.py. Its media folder is gitignored
     # (example footage belongs to acquire.ai), so Vercel never builds or serves it.
