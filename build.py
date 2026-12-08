@@ -103,7 +103,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 {preload}
 <link rel="stylesheet" href="/assets/css/styles.css?v={hashlib.sha256((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]}">
 {jsonld}
-<link rel="stylesheet" href="/assets/css/enterprise.css">
+<link rel="stylesheet" href="/assets/css/enterprise.css?v={hashlib.sha256((ROOT / "assets/css/enterprise.css").read_bytes()).hexdigest()[:8]}">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -113,7 +113,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="{e(SITE['legalName'])} home">{LOGO}</a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact/?enquiry=partner">Partner With Us</a></li></ul>
+    <ul class="nav-links" id="nav-links">{nav}<li><a class="btn btn-primary" href="/contact/?enquiry=alliance">Partner With Us</a></li></ul>
   </nav>
 </header>
 <main id="main">
@@ -139,7 +139,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
   </div>
 </footer>
 <script src="/assets/js/main.js?v={hashlib.sha256((ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]}" defer></script>
-<script src="/assets/js/enterprise.js" defer></script>
+<script src="/assets/js/enterprise.js?v={hashlib.sha256((ROOT / "assets/js/enterprise.js").read_bytes()).hexdigest()[:8]}" defer></script>
 </body>
 </html>
 """
@@ -365,7 +365,7 @@ def home() -> str:
     <p class="hero-eyebrow">ISO 9001:2015 Certified BPO · Kolkata · New Delhi</p>
     <h1>{em("Customer engagement, *engineered* for scale.")}</h1>
     <p class="lede">For more than 15 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
-    <div class="ctas">{btn("Partner With Us", CONTACT, "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>
+    <div class="ctas">{btn("Partner With Us", "/contact/?enquiry=alliance", "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>
   </div>
 </section>
 {trust_bar()}
@@ -394,7 +394,7 @@ def home() -> str:
 </div></section>
 {discretion()}
 <section class="industry-intro"><div class="wrap"><h2>Your industry. Your requirements.</h2><p>Talk to us about your customer expectations and programme goals.</p>{btn("Explore Industries", "/industries/", "btn-ghost")}{btn("Download Capability Statement", "/assets/teleminds-capability-statement.pdf", "btn-ghost")}</div></section>
-{cta("Ready to scale with a partner who has done it for *15+ years*?", btn("Partner With Us", CONTACT), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
+{cta("Ready to scale with a partner who has done it for *15+ years*?", btn("Partner With Us", "/contact/?enquiry=alliance"), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
 """
     org = {
         "@context": "https://schema.org",
@@ -476,7 +476,7 @@ def quality() -> str:
     ("gradcap", "peach", "Coach", "Turn findings into targeted, individual coaching within days, not months."),
     ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
 {stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("15+", "years of delivery")])}
-{cta("See the standard for yourself.", btn("Partner With Us", CONTACT))}"""
+{cta("See the standard for yourself.", btn("Partner With Us", "/contact/?enquiry=alliance"))}"""
     return layout("/trust/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programmes.", body)
 
 
@@ -632,7 +632,7 @@ def industries() -> str:
     hero = page_hero("Your industry. Your *requirements*.", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
     body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
     body += intro("Build the right programme.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
-    body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", CONTACT))
+    body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", "/contact/?enquiry=alliance"))
     return layout("/industries/", "Industries | Teleminds", "Discuss your industry requirements with Teleminds.", body)
 
 

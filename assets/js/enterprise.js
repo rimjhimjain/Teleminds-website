@@ -16,7 +16,12 @@
  const params=new URLSearchParams(location.search);
  const modes=['partner','alliance','trust','general'];
  const setMode=value=>{form.querySelector(`input[name="enquiry"][value="${value}"]`).checked=true;form.querySelectorAll('[data-mode]').forEach(el=>{el.hidden=el.dataset.mode!==value;el.disabled=el.hidden;});};
- setMode(modes.includes(params.get('enquiry'))?params.get('enquiry'):'general');
+ // A link that names the topic (e.g. Partner With Us) opens the form with it already chosen, so the picker is not shown.
+ const preset=modes.includes(params.get('enquiry'))?params.get('enquiry'):'';
+ setMode(preset||'general');
+ if(preset){const topic=form.querySelector('fieldset.topic');if(topic)topic.hidden=true;
+  const intro={partner:['Partner with us','Tell us about your programme and we\'ll be in touch.'],alliance:['Partner with us','Tell us about your business and we\'ll be in touch.'],trust:['Security and quality information','Tell us what you need and we\'ll be in touch.']}[preset];
+  const hero=document.querySelector('.contact-photo');if(intro&&hero){hero.querySelector('h1').textContent=intro[0];hero.querySelector('.lede').textContent=intro[1];}}
  form.querySelectorAll('[name="enquiry"]').forEach(el=>el.addEventListener('change',()=>setMode(el.value)));
  form.querySelectorAll('[name="services"]').forEach(el=>el.checked=el.value===params.get('service'));
  const status=form.querySelector('[role="status"]');
@@ -24,7 +29,7 @@
   const data=Object.fromEntries(new FormData(form));data.services=new FormData(form).getAll('services');data.consent=!!data.consent;
   data.attribution=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','cta'].map(k=>[k,String(params.get(k)||attribution[k]||'').slice(0,200)]));
   const button=form.querySelector('[type="submit"]');button.disabled=true;status.textContent='Sending your enquiry…';
-  try{const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Your enquiry could not be sent. Please try again or call an office.');status.textContent=result.message;form.reset();setMode('general');}
+  try{const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.error||'Your enquiry could not be sent. Please try again or call an office.');status.textContent=result.message;form.reset();setMode(preset||'general');}
   catch(error){status.textContent=error.message;}
   finally{button.disabled=false;window.turnstile?.reset();}
  });
