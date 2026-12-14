@@ -227,6 +227,11 @@ def discretion() -> str:
 </div></div></section>"""
 
 
+def workplace(headline: str, sub: str, photos: list[tuple[str, str]], cls: str = "") -> str:
+    tiles = "".join(f'<figure class="work-tile"><img src="/assets/photos/office-{n}.jpg" alt="{e(a)}" loading="lazy"></figure>' for n, a in photos)
+    return f'''<section class="workplace" id="workplace"><div class="wrap"><div class="section-head"><h2>{em(headline)}</h2><p>{e(sub, quote=False)}</p></div><div class="work-grid {cls}">{tiles}</div></div></section>'''
+
+
 def cta(headline: str, buttons: str, text: str = "", small: str = "", *, light: bool = False) -> str:
     return f"""<section class="closing bleed{' closing-light' if light else ''}"><div class="wrap"><div class="closing-inner">
   <div><h2>{em(headline)}</h2>{f'<p>{e(text, quote=False)}</p>' if text else ''}</div>
@@ -520,6 +525,7 @@ def about() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
 <section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{office_cards()}</div></div></section>
+{workplace("Inside *Teleminds*.", "Our reception and delivery floor, as they look on a working day.", [("logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("floor-1", "Agents on calls at their desks on the delivery floor"), ("floor-2", "Rows of workstations across the delivery floor"), ("floor-3", "A busy delivery floor with agents wearing headsets")], "work-about")}
 <section id="responsibility"><div class="wrap"><div class="section-head"><h2>{em("Good business. Done *responsibly*.")}</h2></div><div class="resp-grid"><article class="resp-card">{icon("heart", "mint")}<div><h3>Our people</h3><p>Fair pay, safe workplaces and career paths built from within.</p></div></article><article class="resp-card">{icon("pin", "mint")}<div><h3>Our communities</h3><p>Creating skilled employment in Kolkata and New Delhi for over 15 years.</p></div></article></div></div></section>
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
@@ -570,6 +576,7 @@ def careers() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
 <section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
+{workplace("Where you'll *work*.", "A look at our reception and the floor you'll join.", [("reception-wide", "Teleminds Infotech reception desk"), ("floor-4", "Colleagues at their desks on the delivery floor"), ("floor-5", "Team members working together on the floor"), ("floor-6", "The delivery floor during a shift")], "work-careers")}
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),

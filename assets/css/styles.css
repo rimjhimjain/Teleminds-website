@@ -1231,3 +1231,22 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #68e5b6
 .resp-card h3 { font-size: 22px; margin: 2px 0 8px; }
 .resp-card p { margin: 0; font-size: 17px; line-height: 1.55; color: #35524c; text-align: left; hyphens: none; -webkit-hyphens: none; max-width: none; }
 @media screen and (max-width: 760px) { .resp-grid { grid-template-columns: 1fr; } .resp-card { padding: 22px; gap: 16px; } #responsibility { padding-block: 48px; } }
+
+/* Workplace photo gallery (About, Careers) */
+.workplace .section-head { margin-bottom: 36px; }
+.work-grid { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.work-tile { margin: 0; grid-column: span 2; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #dfeee8; box-shadow: 0 6px 20px rgba(16, 44, 40, .08); }
+.work-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block; transition: transform .5s ease; }
+.work-tile:hover img { transform: scale(1.04); }
+.work-about .work-tile:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 3 / 2; }
+.work-about .work-tile:nth-child(-n+2) img { object-position: 50% 50%; }
+.work-careers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.work-careers .work-tile { grid-column: auto; aspect-ratio: 3 / 4; }
+.work-careers .work-tile:first-child img { object-position: 50% 50%; }
+@media (max-width: 767px) {
+  .work-grid, .work-careers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .work-tile, .work-about .work-tile:nth-child(-n+2) { grid-column: auto; aspect-ratio: 4 / 3; border-radius: 12px; }
+  .work-about .work-tile:first-child { grid-column: span 2; aspect-ratio: 3 / 2; }
+  .work-careers .work-tile { aspect-ratio: 3 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .work-tile img { transition: none; } }
