@@ -32,9 +32,14 @@ STAGING = SITE["domain"] != "https://www.telemindsinfotech.com" or os.environ.ge
 
 e = html.escape
 
-# Green and Seafoam identity (TeleMinds - Green and Seafoam.pdf): vector wordmark with the registered ™, and the six-dot symbol.
-LOGO = f'<img src="/assets/brand/logo.svg" alt="{e(SITE["legalName"])}" width="243" height="34">'
-LOGO_REVERSED = f'<img src="/assets/brand/logo-reversed.svg" alt="{e(SITE["legalName"])}" width="243" height="34">'
+# Heritage Blue identity: vector wordmark with the registered ™, and the six-dot symbol.
+def ver(path: str) -> str:
+    """Asset URL with a content hash, so browsers fetch the file again when it changes."""
+    return f"/{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]}"
+
+
+LOGO = f'<img src="{ver("assets/brand/logo.svg")}" alt="{e(SITE["legalName"])}" width="243" height="34">'
+LOGO_REVERSED = f'<img src="{ver("assets/brand/logo-reversed.svg")}" alt="{e(SITE["legalName"])}" width="243" height="34">'
 DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
 LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></span>'
 
@@ -95,10 +100,10 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#00433f">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#183a5d">
+<link rel="icon" href="{ver("assets/brand/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{ver("assets/brand/favicon.ico")}" sizes="48x48">
+<link rel="apple-touch-icon" href="{ver("assets/brand/apple-touch-icon.png")}">
 <link rel="preload" href="/assets/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
 <link rel="stylesheet" href="/assets/css/styles.css?v={hashlib.sha256((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]}">
@@ -150,7 +155,7 @@ def office_cards() -> str:
     for i, o in enumerate(SITE["offices"]):
         tint = ["blue", "mint", "peach"][i % 3]
         out.append(f"""<article class="office reveal" style="--i:{i}">
-  <img class="landmark" src="/assets/illustrations/landmark-{i}.svg" alt="" width="320" height="140"><p class="local-time">Local time: <time data-ist>IST (UTC+5:30)</time></p>
+  <img class="landmark" src="{ver(f"assets/illustrations/landmark-{i}.svg")}" alt="" width="320" height="140"><p class="local-time">Local time: <time data-ist>IST (UTC+5:30)</time></p>
   <h3>{e(o['name'])}</h3>
   <address>{'<br>'.join(e(l) for l in o['lines'])}</address>
   <div class="row">
@@ -384,7 +389,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure class="illus"><img src="/assets/photos/illus-office-floor.jpg?v=40b1034b" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
+  <figure class="illus"><img src="{ver("assets/photos/illus-office-floor.jpg")}" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -731,11 +736,15 @@ def blog_post(p: dict) -> str:
 
 def brand() -> str:
     sw = [
-        ("#00433f", "Deep green", "Carries the identity: page bands, primary buttons, dark fields."),
-        ("#68e5b6", "Seafoam", "The accent: Minds and the sound field on dark, buttons on dark."),
-        ("#f1f8ef", "Mint white", "Soft panels and section backgrounds."),
-        ("#102c28", "Ink", "Text, the Tele half of the wordmark and the symbol."),
-        ("#00795d", "Wordmark green", "Minds on light fields, links and accents on white."),
+        ("#183a5d", "Heritage navy", "Page bands, primary buttons, dark fields."),
+        ("#122536", "Ink", "Text, the Tele half of the wordmark and the symbol."),
+        ("#2e6ba2", "Wordmark blue (text)", "Minds on light fields, links and accents on white."),
+        ("#008dda", "Heritage blue", "From the original logo. Highlights and icons."),
+        ("#00b8f0", "Cyan", "Decorative only."),
+        ("#50c6f3", "Bright sky", "Sound field dots and accents on navy."),
+        ("#6acef5", "Soft sky", "Decorative fills."),
+        ("#a9d9f5", "Wordmark blue", "Minds on dark fields, buttons on dark."),
+        ("#f1fafe", "Ice white", "Soft panels and section backgrounds."),
     ]
     swatches = "".join(
         f'<div class="swatch reveal" style="--i:{i % 4}"><div style="background:{h}"></div><p><strong>{n}</strong>{h}<br><span class="muted">{d}</span></p></div>'
@@ -746,18 +755,18 @@ def brand() -> str:
     grid = "".join(f'<span class="well t-{tints[i % 4]}" title="{n}"><img src="/assets/3d/{n}.png" alt="{n}" width="256" height="256" loading="lazy"></span>' for i, n in enumerate(icons))
     body = f"""
 <section class="page-hero"><div class="wrap">
-  <div class="reveal"><h1>Brand guide</h1><p>The Green and Seafoam identity on the website. Internal reference, not linked from the site.</p></div>
+  <div class="reveal"><h1>Brand guide</h1><p>The Heritage Blue identity on the website. Internal reference, not linked from the site.</p></div>
 </div></section>
 <section style="padding-top:16px"><div class="wrap">
-  <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark green. The ™ is part of the registered mark and always stays at the top right of the word. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
+  <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark blue. The ™ is part of the registered mark and always stays at the top right of the word. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
   <div class="logo-tiles">
     <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="243" height="34"></div>
-    <div style="background:#00433f"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on deep green" width="243" height="34"></div>
-    <div style="background:#f1f8ef"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
+    <div style="background:#183a5d"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on heritage navy" width="243" height="34"></div>
+    <div style="background:#f1fafe"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
   </div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Colour</h2><p>Seafoam is the accent. Deep green carries the identity.</p></div>
+  <div class="section-head"><h2>Colour</h2><p>Sky is the accent. Heritage navy carries the identity.</p></div>
   <div class="swatches">{swatches}</div>
 </div></section>
 <section><div class="wrap">
@@ -768,7 +777,7 @@ def brand() -> str:
   <div class="section-head"><h2>Sound field</h2><p>A voice, made visible. A band of dots that swells like a waveform, taken from the brand kit and used on deep green bands and hero corners.</p></div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a soft mint well.</p></div>
+  <div class="section-head"><h2>3D icons</h2><p>Microsoft Fluent 3D emoji (MIT licence), always placed on a soft blue well.</p></div>
   <div class="icons-grid">{grid}</div>
 </div></section>"""
     return layout("/brand/", "Brand guide", "Teleminds brand guide.", body, noindex=True)
