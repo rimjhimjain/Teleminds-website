@@ -708,7 +708,7 @@ section:has(> .wrap > .why) { background: #eef4fa; padding-top: 24px !important;
 .reference-page-hero::before { content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%; background: #8ee6ff; left: -210px; top: -250px; }
 .reference-page-hero::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; height: 100%; width: 24%; background: #2563eb; clip-path: polygon(74% 0,100% 0,100% 100%,0 100%); }
 .reference-page-hero > .wrap { display: grid; grid-template-columns: minmax(0,42rem) auto; gap: 32px; align-items: center; min-height: 400px; padding-block: 64px; }
-.reference-page-hero h1 { font: 700 clamp(38px,4.4vw,56px)/1.12 "Inter",sans-serif; letter-spacing: -.02em; }
+.reference-page-hero h1, .reference-page-hero > .wrap h2 { font: 700 clamp(38px,4.4vw,56px)/1.12 "Inter",sans-serif; letter-spacing: -.02em; }
 .reference-page-hero .lede, .reference-page-hero .cr-lede { color: #e4eefa; margin-top: 18px; font-size: 18px; max-width: 52ch; text-align: left; }
 .cr-btn-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
 .cr-btn-gold, .cr-closing .cr-btn { background: #8ee6ff; color: #071a2b; }
@@ -773,7 +773,7 @@ section:has(> .wrap > .why) { background: #eef4fa; padding-top: 24px !important;
 
 /* ---- Corporate content pages (Nov 2026 copy pack) ---- */
 h1 em, h2 em { font-style: normal; color: var(--brand); }
-.reference-hero h1 em, .reference-page-hero h1 em { color: #8ee6ff; }
+.reference-hero h1 em, .reference-page-hero h1 em, .reference-page-hero > .wrap h2 em { color: #8ee6ff; }
 .bleed h2 em { color: #8ee6ff; }
 .utility { background: var(--navy); font-size: 14px; }
 .utility .wrap { display: flex; justify-content: flex-end; }
@@ -921,14 +921,14 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 
 /* Sound field replaces every decorative circle and gold corner */
 .bleed::before { right: -40px; top: 0; width: min(62vw, 900px); height: 100%; aspect-ratio: auto; border-radius: 0; opacity: .9;
-  background: none; }
+  background: url("/assets/brand/wave-band-seafoam.svg?v=a2d6dcb8") right center / contain no-repeat; }
 .bleed::after { display: none; }
-.reference-hero::before, .reference-page-hero::before { left: auto; right: 0; top: auto; bottom: 0; width: min(70vw, 980px); height: 70%; border-radius: 0; background: none; opacity: .85; }
+.reference-hero::before, .reference-page-hero::before { left: auto; right: 0; top: auto; bottom: 0; width: min(70vw, 980px); height: 70%; border-radius: 0; background: url("/assets/brand/wave-band-seafoam.svg?v=a2d6dcb8") right bottom / contain no-repeat; opacity: .85; }
 .reference-hero::after, .reference-page-hero::after { display: none; }
 .hero::after { display: none; }
-.hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(56vw, 820px); height: 70%; top: auto; bottom: 0; border-radius: 0; opacity: .5; background: none; }
+.hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(56vw, 820px); height: 70%; top: auto; bottom: 0; border-radius: 0; opacity: .5; background: url("/assets/brand/wave-band-green.svg?v=3bd1c541") right bottom / contain no-repeat; }
 .film-quote::before { display: none; }
-.workplace-film::before { border: 0; border-radius: 0; width: min(60vw, 820px); height: 260px; right: -40px; top: -60px; opacity: .6; background: none; }
+.workplace-film::before { border: 0; border-radius: 0; width: min(60vw, 820px); height: 260px; right: -40px; top: -60px; opacity: .6; background: url("/assets/brand/wave-band-seafoam.svg?v=a2d6dcb8") right top / contain no-repeat; }
 .quote { background: var(--ice); }
 .quote::before { width: 120px; left: 28px; top: 50%; aspect-ratio: 372 / 328; border-radius: 0; background: url("/assets/brand/mark.svg?v=779fb0aa") center / contain no-repeat; transform: translateY(-50%); }
 .quote::after { display: none; }
@@ -937,15 +937,15 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .track .line::after { background: linear-gradient(90deg, #8ee6ff, var(--heritage)); }
 /* Text on navy fields */
 .bleed p, .bleed .section-head p, .closing.bleed .closing-inner p, .bleed .muted { color: rgb(255 255 255 / .82); }
-.bleed h1 em, .bleed h2 em, .bleed h3 em, .reference-hero h1 em, .reference-page-hero h1 em { color: #8ee6ff; font-style: normal; }
+.bleed h1 em, .bleed h2 em, .bleed h3 em, .reference-hero h1 em, .reference-page-hero h1 em, .reference-page-hero > .wrap h2 em { color: #8ee6ff; font-style: normal; }
 /* Green and Seafoam: keep the kit's sound-field waves clear of copy */
 .reference-hero::before, .reference-page-hero::before { width: min(46vw, 700px); height: 46%; right: clamp(16px, 3vw, 48px); bottom: 4%; opacity: .75;
-  background: none; }
+  background: url("/assets/brand/wave-band-seafoam.svg?v=a2d6dcb8") right bottom / contain no-repeat; }
 .bleed::before { right: clamp(16px, 3vw, 48px); top: 16px; width: min(38vw, 560px); height: calc(100% - 32px); opacity: .7;
-  background: none; }
+  background: url("/assets/brand/wave-rise-seafoam.svg?v=79088178") right center / contain no-repeat; }
 .hero:not(.reference-hero)::before, .page-hero:not(.reference-page-hero)::before { width: min(40vw, 600px); height: 60%; right: clamp(16px, 3vw, 48px); bottom: 16px; opacity: .35;
-  background: none; }
-.workplace-film::before { right: 16px; top: 16px; max-height: calc(100% - 32px); background: none; }
+  background: url("/assets/brand/wave-band-green.svg?v=3bd1c541") right bottom / contain no-repeat; }
+.workplace-film::before { right: 16px; top: 16px; max-height: calc(100% - 32px); background-image: url("/assets/brand/wave-band-seafoam.svg?v=a2d6dcb8"); }
 @media screen and (max-width: 860px) {
   .reference-hero::before, .reference-page-hero::before { width: 90vw; height: 22%; opacity: .5; }
   .bleed::before { width: 60vw; opacity: .35; }
@@ -1062,7 +1062,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 
 /* Enterprise heroes: small animated halftone dot waves */
 .reference-page-hero.enterprise-hero::after { content: ""; display: block !important; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; clip-path: none; border-radius: 0; pointer-events: none;
-  background: none;
+  background: url("/assets/brand/hero-dot-wave.svg?v=7579d3e9") 0 50% / 1400px 640px repeat;
   -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%); mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%);
   animation: dot-flow 60s linear infinite, dot-breathe 7s ease-in-out infinite alternate; }
 @keyframes dot-flow { from { background-position-x: 0; } to { background-position-x: -1400px; } }
@@ -1197,13 +1197,13 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 /* Closing band: animated halftone dots across the whole band */
 .closing.bleed { position: relative; overflow: hidden; isolation: isolate; }
 .closing.bleed:not(.closing-light)::before { content: ""; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; transform: none;
-  background: none; -webkit-mask: none; mask: none; opacity: .5;
+  background: url("/assets/brand/hero-dot-wave.svg?v=7579d3e9") 0 82% / 1400px 640px repeat; -webkit-mask: none; mask: none; opacity: .5;
   animation: dot-flow 60s linear infinite, closing-breathe 7s ease-in-out infinite alternate; }
 @keyframes closing-breathe { from { opacity: .35; } to { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .closing.bleed:not(.closing-light)::before { animation: none; } }
 /* Light closing band: same full-width dots, tuned for the pale background */
 .closing.bleed.closing-light::before { content: ""; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; pointer-events: none; transform: none;
-  background: none; -webkit-mask: none; mask: none; opacity: .6;
+  background: url("/assets/brand/hero-dot-wave.svg?v=7579d3e9") 0 82% / 1400px 640px repeat; -webkit-mask: none; mask: none; opacity: .6;
   animation: dot-flow 60s linear infinite, closing-light-breathe 7s ease-in-out infinite alternate; }
 @keyframes closing-light-breathe { from { opacity: .45; } to { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .closing.bleed.closing-light::before { animation: none; } }
@@ -1215,7 +1215,7 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .reference-hero h1, .reference-hero .lede, .reference-hero .hero-eyebrow { text-shadow: 0 1px 3px rgb(0 12 20 / .7), 0 2px 16px rgb(0 12 20 / .75); }
 /* Small strip of green dots along the bottom, drifting right to left */
 .reference-hero::before { content: ""; display: block; position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 170px; z-index: 0; border-radius: 0; pointer-events: none; transform: none; opacity: .9;
-  background: none;
+  background: url("/assets/brand/hero-dot-wave.svg?v=7579d3e9") 0 -245px / 1050px 480px repeat-x;
   -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 55%); mask-image: linear-gradient(to right, rgba(0,0,0,.3), #000 55%);
   animation: dot-flow-home 40s linear infinite; }
 @keyframes dot-flow-home { from { background-position-x: 0; } to { background-position-x: -1050px; } }
@@ -1254,34 +1254,3 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 /* Brand kit logo: stacked lockup with the rising dots, so it is sized by width */
 .brand img, .site-footer .brand img { width: 140px; height: auto; filter: none !important; }
 @media screen and (max-width: 860px) { .brand img, .site-footer .brand img { width: 122px; } }
-
-/* One long halftone wave runs through every page. It always sits on the line where a navy band
-   meets a light one: white dots above the line, the logo's blue ramp below it. Every piece uses
-   the same tile, size and drift, so the pieces read as a single connected wave. */
-:root { --wave-w: 1440px; --wave-h: 160px; }
-@media screen and (max-width: 860px) { :root { --wave-w: 900px; --wave-h: 100px; } }
-@keyframes wave-drift { from { background-position-x: 0; } to { background-position-x: calc(-1 * var(--wave-w)); } }
-.reference-hero::before { display: none !important; }
-.reference-hero::after, .reference-page-hero::after, .reference-page-hero.enterprise-hero::after, .closing.bleed:not(.closing-light)::before {
-  content: ""; display: block !important; position: absolute; inset: auto 0 0 0; width: auto; height: calc(var(--wave-h) / 2); z-index: -1;
-  clip-path: none; border: 0; border-radius: 0; transform: none; pointer-events: none; opacity: 1;
-  background: url("/assets/brand/wave-white.svg?v=beee4c00") 0 0 / var(--wave-w) var(--wave-h) repeat-x; -webkit-mask: none; mask: none;
-  animation: wave-drift 120s linear infinite; }
-.reference-hero::after { z-index: 0; }
-:is(.reference-hero, .reference-page-hero) + *, .closing.bleed:not(.closing-light) + *,
-main:has(> .closing.bleed:not(.closing-light):last-child) + .site-footer { position: relative; isolation: isolate; }
-:is(.reference-hero, .reference-page-hero) + *::before, .closing.bleed:not(.closing-light) + *::before,
-main:has(> .closing.bleed:not(.closing-light):last-child) + .site-footer::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--wave-h) / 2); z-index: -1; pointer-events: none;
-  background: url("/assets/brand/wave-blue.svg?v=d2dc1b08") 0 calc(var(--wave-h) / -2) / var(--wave-w) var(--wave-h) repeat-x;
-  animation: wave-drift 120s linear infinite; }
-.closing.bleed.closing-light::before { content: ""; display: block; position: absolute; inset: auto 0 0 0; width: auto; height: var(--wave-h); z-index: -1; pointer-events: none; transform: none; opacity: .8;
-  background: url("/assets/brand/wave-blue.svg?v=d2dc1b08") 0 0 / var(--wave-w) var(--wave-h) repeat-x; -webkit-mask: none; mask: none;
-  animation: wave-drift 120s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .reference-hero::after, .reference-page-hero::after, .closing.bleed::before,
-  :is(.reference-hero, .reference-page-hero) + *::before, .closing.bleed + *::before, .site-footer::before { animation: none !important; }
-}
-/* Room for the wave above the first line of content */
-:is(.reference-hero, .reference-page-hero) + .trust { padding-top: 96px; }
-main:has(> .closing.bleed:not(.closing-light):last-child) + .site-footer { padding-top: 108px; }

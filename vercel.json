@@ -13,12 +13,17 @@
     },
     {
       "source": "/quality",
-      "destination": "/trust/",
+      "destination": "/about/#trust",
       "statusCode": 301
     },
     {
       "source": "/technology-security",
-      "destination": "/trust/",
+      "destination": "/about/#trust",
+      "statusCode": 301
+    },
+    {
+      "source": "/trust",
+      "destination": "/about/#trust",
       "statusCode": 301
     },
     {

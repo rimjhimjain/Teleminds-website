@@ -63,23 +63,18 @@ def tel(phone: str) -> str:
     return "tel:" + re.sub(r"\s*ext\.?\s*", ",", phone, flags=re.I).replace(" ", "")
 
 
-NAV = [("Services", "/services/"), ("Industries", "/industries/"), ("Why Teleminds", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact/")]
+NAV = [("Services", "/services/"), ("Industries", "/industries/"), ("About", "/about/"), ("Careers", "/careers/"), ("Contact", "/contact/")]
 
 
 def layout(path: str, title: str, description: str, body: str, *, noindex: bool = False, jsonld: str = "", preload: str = "") -> str:
-    visual = {"/services/": "services", "/about/": "about", "/trust/": "trust", "/industries/": "industries", "/contact/": "contact"}.get(path)
+    visual = {"/services/": "services", "/about/": "about", "/industries/": "industries", "/contact/": "contact"}.get(path)
     if visual:
         body = body.replace('reference-page-hero ', 'reference-page-hero enterprise-hero ' + visual + '-hero ', 1)
     url = SITE["domain"] + path
     nav_items = []
     for label, href in NAV:
-        if label == "Why Teleminds":
-            children = [("About", "/about/"), ("Trust Centre", "/trust/"), ("Responsibility", "/about/#responsibility"), ("Locations", "/about/#locations")]
-            submenu = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in children)
-            nav_items.append('<li><details class="why-menu"><summary>Why Teleminds<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul>' + submenu + '</ul></details></li>')
-        else:
-            current = ' aria-current="page"' if path == href else ''
-            nav_items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
+        current = ' aria-current="page"' if path == href else ''
+        nav_items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     nav = "".join(nav_items)
     full_title = title if "Teleminds" in title or " | " in title else f"{title} | {SITE['legalName']}"
     offices_foot = "".join(
@@ -113,7 +108,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <body>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="utility"><div class="wrap"><a href="/trust/">ISO 9001:2015 Certified</a></div></div>
+<div class="utility"><div class="wrap"><a href="/about/#trust">ISO 9001:2015 Certified</a></div></div>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="/" aria-label="{e(SITE['legalName'])} home">{LOGO}</a>
@@ -134,7 +129,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
       <div><h4>{icon("layers", size="inline-icon")}Services</h4><ul>{services_foot}</ul></div>
       <div><h4>{icon("office", size="inline-icon")}Company</h4><ul>
         <li><a href="/about/">About</a></li>
-        <li><a href="/trust/">Trust Centre</a></li>
+        <li><a href="/about/#trust">Trust and Security</a></li>
         <li><a href="/careers/">Careers</a></li>
         <li><a href="/contact/?enquiry=alliance">Partner programme</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
       </ul></div>
@@ -367,8 +362,8 @@ def home() -> str:
 </a></li>""" for s_ in SERVICES)
     body = f"""
 <section class="hero reference-hero">
-  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-floor-film-poster.jpg?v=d3216b63" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-floor-film.mp4?v=250fa869" type="video/mp4">
+  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
+    <source src="/assets/video/teleminds-office-film.mp4?v=7c78f5a2" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
@@ -399,7 +394,7 @@ def home() -> str:
 <section class="split"><div class="wrap split-grid flip">
   <div><h2>{em("Your data, *locked down*.")}</h2>
     <p>Segmented networks, encrypted connections, controlled floors and multi-site failover. Our infrastructure is designed by a group ICT team that also builds enterprise telephony and AI platforms.</p>
-    <p class="after-link"><a href="/trust/">See Our Security <span class="arrow" aria-hidden="true">→</span></a></p></div>
+    <p class="after-link"><a href="/about/#trust">See Our Security <span class="arrow" aria-hidden="true">→</span></a></p></div>
   <figure><img src="/assets/careers/office-open.jpg" alt="Open-plan office floor with rows of desks" loading="lazy"></figure>
 </div></section>
 {discretion()}
@@ -529,12 +524,11 @@ def about() -> str:
   <article><h2>Vision</h2><p>To be the most trusted technology-enabled outsourcing partner for Australian and global businesses — recognised as much for the careers we build as for the results we deliver.</p></article>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
-<section id="locations"><div class="wrap"><div class="section-head"><h2>{em("Three centres. Two cities. *One* team.")}</h2></div><div class="offices">{office_cards()}</div></div></section>
 {workplace("Inside *Teleminds*.", "Our reception and delivery floor, as they look on a working day.", [("logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("floor-1", "Agents on calls at their desks on the delivery floor"), ("floor-2", "Rows of workstations across the delivery floor"), ("floor-3", "A busy delivery floor with agents wearing headsets")], "work-about")}
-<section id="responsibility"><div class="wrap"><div class="section-head"><h2>{em("Good business. Done *responsibly*.")}</h2></div><div class="resp-grid"><article class="resp-card">{icon("heart", "mint")}<div><h3>Our people</h3><p>Fair pay, safe workplaces and career paths built from within.</p></div></article><article class="resp-card">{icon("pin", "mint")}<div><h3>Our communities</h3><p>Creating skilled employment in Kolkata and New Delhi for over 15 years.</p></div></article></div></div></section>
+{trust_sections()}
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
-    return layout("/about/", "About Teleminds Infotech | 15+ Years of BPO", "15+ years of outsourcing excellence across three secure delivery centres in Kolkata and New Delhi.", body)
+    return layout("/about/", "About Teleminds Infotech | 15+ Years of BPO", "15+ years of outsourcing excellence, ISO 9001:2015 certified quality and enterprise-grade security.", body)
 
 
 def careers() -> str:
@@ -599,7 +593,8 @@ def contact() -> str:
     return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel))
 
 
-def trust() -> str:
+def trust_sections() -> str:
+    """Trust Centre content, shown as a section of the About page."""
     security = technology_security().split('<main id="main">', 1)[1].split('</main>', 1)[0]
     security = security[security.index('<section class="statement">'):]
     quality_body = quality().split('<main id="main">', 1)[1].split('</main>', 1)[0]
@@ -622,7 +617,11 @@ def trust() -> str:
     body = body.replace("</div></div></section>", badges + "</div>" + art + "</div></section>", 1)
     body += '<section class="tm-statement" id="trademark"><div class="wrap"><p>TELEMINDS&reg; is a registered trademark of Teleminds Infotech Private Limited, registered with the Office of the Controller General of Patents, Designs and Trade Marks (CGPDTM), Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India. Unauthorised use of the TELEMINDS name or marks is prohibited.</p></div></section>'
     body += '<dialog id="certificate" aria-labelledby="certificate-title"><h2 id="certificate-title">ISO 9001:2015 certificate details</h2>' + certificate + '<form method="dialog"><button class="btn btn-primary">Close</button></form></dialog>'
-    return layout("/trust/", "Trust Centre | Teleminds", "Certified quality and security for your programme.", body + security + framework)
+    body = body.replace('<section class="reference-page-hero ', '<section id="trust" class="reference-page-hero enterprise-hero trust-hero ', 1)
+    body = body.replace("<h1>", "<h2>", 1).replace("</h1>", "</h2>", 1)
+    # The About page ends with its own closing band, so the two Trust ones are dropped.
+    rest = re.sub(r'<section class="closing bleed">.*?</section>', "", security + framework, flags=re.S)
+    return body + rest
 
 
 def industries() -> str:
@@ -896,7 +895,7 @@ def main() -> None:
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "assets", DIST / "assets")
 
-    pages = {"/": home(), "/services/": services(), "/trust/": trust(), "/about/": about(), "/careers/": careers(), "/contact/": contact(), "/industries/": industries()}
+    pages = {"/": home(), "/services/": services(), "/about/": about(), "/careers/": careers(), "/contact/": contact(), "/industries/": industries()}
     for slug, title in [("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("disclaimer", "Disclaimer")]:
         pages["/" + slug + "/"] = legal_page(slug, title)
     # Local-only prototype: PROTOTYPE=1 python3 build.py. Its media folder is gitignored
