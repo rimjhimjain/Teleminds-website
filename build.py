@@ -228,7 +228,7 @@ def discretion() -> str:
 
 
 def workplace(headline: str, sub: str, photos: list[tuple[str, str]], cls: str = "") -> str:
-    tiles = "".join(f'<figure class="work-tile"><img src="/assets/photos/office-{n}.jpg" alt="{e(a)}" loading="lazy"></figure>' for n, a in photos)
+    tiles = "".join(f'<figure class="work-tile"><img src="{ver(f"assets/photos/{n}.jpg")}" alt="{e(a)}" loading="lazy"></figure>' for n, a in photos)
     return f'''<section class="workplace" id="workplace"><div class="wrap"><div class="section-head"><h2>{em(headline)}</h2><p>{e(sub, quote=False)}</p></div><div class="work-grid {cls}">{tiles}</div></div></section>'''
 
 
@@ -363,7 +363,7 @@ def home() -> str:
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-film.mp4?v=7c78f5a2" type="video/mp4">
+    <source src="/assets/video/teleminds-office-film.mp4?v=bfecbf46" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
@@ -384,7 +384,7 @@ def home() -> str:
   <div><h2>{em("Offshore delivery. *Australian* standards.")}</h2>
     <p>We have partnered with Australian businesses for years, so our teams work your hours, understand your customers and follow your compliance rules — from Do Not Call obligations to privacy principles. You get the cost advantage of India with the service quality your customers expect at home.</p>
     {dots_list(["Shifts aligned to AEST/AEDT", "Accent, culture and product training", "Compliance-led scripting and QA", "Australian-hours escalation"])}</div>
-  <figure class="illus"><img src="{ver("assets/photos/illus-office-floor.jpg")}" alt="A team at work in an open-plan office" width="1448" height="1086" loading="lazy"></figure>
+  <figure class="illus"><img src="{ver("assets/photos/illus-floor-neutral.jpg")}" alt="Illustrative image of a team at work in an open-plan office" width="1056" height="792" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
     ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
@@ -524,7 +524,7 @@ def about() -> str:
   <article><h2>Vision</h2><p>To be the most trusted technology-enabled outsourcing partner for Australian and global businesses — recognised as much for the careers we build as for the results we deliver.</p></article>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
-{workplace("Inside *Teleminds*.", "Our reception and delivery floor, as they look on a working day.", [("logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("floor-1", "Agents on calls at their desks on the delivery floor"), ("floor-2", "Rows of workstations across the delivery floor"), ("floor-3", "A busy delivery floor with agents wearing headsets")], "work-about")}
+{workplace("Inside *Teleminds*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("office-reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("illus-team-session", "Illustrative image of a team training session")], "work-about")}
 {trust_sections()}
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
@@ -575,7 +575,7 @@ def careers() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
 <section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
-{workplace("Where you'll *work*.", "A look at our reception and the floor you'll join.", [("reception-wide", "Teleminds Infotech reception desk"), ("floor-4", "Colleagues at their desks on the delivery floor"), ("floor-5", "Team members working together on the floor"), ("floor-6", "The delivery floor during a shift")], "work-careers")}
+{workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception-wide", "Teleminds Infotech reception desk"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
