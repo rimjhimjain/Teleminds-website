@@ -38,8 +38,8 @@ def ver(path: str) -> str:
     return f"/{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]}"
 
 
-LOGO = f'<img src="{ver("assets/brand/logo.svg")}" alt="{e(SITE["legalName"])}" width="243" height="34">'
-LOGO_REVERSED = f'<img src="{ver("assets/brand/logo-reversed.svg")}" alt="{e(SITE["legalName"])}" width="243" height="34">'
+LOGO = f'<img src="{ver("assets/brand/logo.svg")}" alt="{e(SITE["legalName"])}" width="140" height="68">'
+LOGO_REVERSED = f'<img src="{ver("assets/brand/logo-reversed.svg")}" alt="{e(SITE["legalName"])}" width="140" height="68">'
 DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
 LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></span>'
 
@@ -85,7 +85,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
     offices_foot = "".join(
         f'<li>{e(o["name"])}' + (f'<br><a href="{tel(o["phone"])}">{icon("phone", size="inline-icon")}{e(o["phone"])}</a>' if o.get("phone") else "") + "</li>" for o in SITE["offices"]
     )
-    services_foot = "".join(f'<li><a href="/services/#{s_["id"]}">{e(s_["card"])}</a></li>' for s_ in SERVICES)
+    services_foot = "".join(f'<li><a href="/services/#{s_["id"]}">{e(s_["card"])}</a></li>' for s_ in SERVICES if s_["id"] != "ai-coaching")
     return f"""<!doctype html>
 <html lang="en-AU">
 <head>
@@ -100,11 +100,11 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#183a5d">
+<meta name="theme-color" content="#0d2a42">
 <link rel="icon" href="{ver("assets/brand/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="{ver("assets/brand/favicon.ico")}" sizes="48x48">
 <link rel="apple-touch-icon" href="{ver("assets/brand/apple-touch-icon.png")}">
-<link rel="preload" href="/assets/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 {preload}
 <link rel="stylesheet" href="/assets/css/styles.css?v={hashlib.sha256((ROOT / "assets/css/styles.css").read_bytes()).hexdigest()[:8]}">
 {jsonld}
@@ -367,8 +367,8 @@ def home() -> str:
 </a></li>""" for s_ in SERVICES)
     body = f"""
 <section class="hero reference-hero">
-  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-culture-poster.jpg?v=fa9ad0a4" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-culture.mp4?v=d4a6a1fc" type="video/mp4">
+  <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-floor-film-poster.jpg?v=d3216b63" aria-hidden="true" data-ambient-video>
+    <source src="/assets/video/teleminds-floor-film.mp4?v=250fa869" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
@@ -736,15 +736,15 @@ def blog_post(p: dict) -> str:
 
 def brand() -> str:
     sw = [
-        ("#183a5d", "Heritage navy", "Page bands, primary buttons, dark fields."),
-        ("#122536", "Ink", "Text, the Tele half of the wordmark and the symbol."),
-        ("#2e6ba2", "Wordmark blue (text)", "Minds on light fields, links and accents on white."),
-        ("#008dda", "Heritage blue", "From the original logo. Highlights and icons."),
-        ("#00b8f0", "Cyan", "Decorative only."),
-        ("#50c6f3", "Bright sky", "Sound field dots and accents on navy."),
-        ("#6acef5", "Soft sky", "Decorative fills."),
-        ("#a9d9f5", "Wordmark blue", "Minds on dark fields, buttons on dark."),
-        ("#f1fafe", "Ice white", "Soft panels and section backgrounds."),
+        ("#0d2a42", "Heritage navy", "Page bands, primary buttons, dark fields."),
+        ("#071a2b", "Ink", "Text, the Tele half of the wordmark and the symbol."),
+        ("#2563eb", "Wordmark blue (text)", "Minds on light fields, links and accents on white."),
+        ("#1491f0", "Heritage blue", "From the original logo. Highlights and icons."),
+        ("#4fd2fa", "Cyan", "Decorative only."),
+        ("#4fd2fa", "Bright sky", "Sound field dots and accents on navy."),
+        ("#5fd3f7", "Soft sky", "Decorative fills."),
+        ("#8ee6ff", "Wordmark blue", "Minds on dark fields, buttons on dark."),
+        ("#eef4fa", "Ice white", "Soft panels and section backgrounds."),
     ]
     swatches = "".join(
         f'<div class="swatch reveal" style="--i:{i % 4}"><div style="background:{h}"></div><p><strong>{n}</strong>{h}<br><span class="muted">{d}</span></p></div>'
@@ -760,9 +760,9 @@ def brand() -> str:
 <section style="padding-top:16px"><div class="wrap">
   <div class="section-head"><h2>Signature</h2><p>Tele and the dots share one ink; Minds takes the wordmark blue. The ™ is part of the registered mark and always stays at the top right of the word. Two angled strokes form the M, and six dots frame an open centre: Tele connects the call, Minds listens to the person.</p></div>
   <div class="logo-tiles">
-    <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="243" height="34"></div>
-    <div style="background:#183a5d"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on heritage navy" width="243" height="34"></div>
-    <div style="background:#f1fafe"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="69"></div>
+    <div style="background:#fff"><img src="/assets/brand/logo.svg" alt="TeleMinds logo on white" width="140" height="68"></div>
+    <div style="background:#0d2a42"><img src="/assets/brand/logo-reversed.svg" alt="TeleMinds logo on heritage navy" width="140" height="68"></div>
+    <div style="background:#eef4fa"><img src="/assets/brand/mark.svg" alt="TeleMinds symbol" width="96" height="85"></div>
   </div>
 </div></section>
 <section><div class="wrap">
@@ -770,7 +770,7 @@ def brand() -> str:
   <div class="swatches">{swatches}</div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>Type and voice</h2><p>Instrument Sans for everything, self-hosted. Less script, more listening: acknowledge, clarify, close.</p></div>
+  <div class="section-head"><h2>Type and voice</h2><p>Inter for everything, self-hosted. Less script, more listening: acknowledge, clarify, close.</p></div>
   <div class="card"><p style="font-size:60px;font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink);text-align:left">People first. Even on the busiest line.</p></div>
 </div></section>
 <section class="bleed"><div class="wrap">
