@@ -315,30 +315,29 @@ PILLARS = [
     ("shield", "blue", "Network security and segmentation", "Every programme on its own network. Nothing crosses the line.", [
         "Dedicated, segmented networks per client programme and department",
         "High-availability next-generation firewall clusters at every site",
+        "High-availability routing and firewalls — no single point of failure at the network edge",
         "Default-deny policies; only approved applications and destinations reachable",
-        "Encrypted site-to-site tunnels linking our India centres and Australian operations",
         "Continuous traffic monitoring and intrusion alerting"]),
     ("envelope", "mint", "Encryption everywhere", "Encrypted in transit. Encrypted at rest.", [
         "TLS-encrypted access to every client system and platform",
         "Secure SIP and encrypted media options for voice traffic",
         "Encrypted VPN for all remote and administrative access",
+        "Encrypted site-to-site tunnels linking our India centres and Australian operations",
         "Encrypted storage for call recordings, backups and data at rest"]),
     ("pin", "peach", "Cross-border data control", "Your data stays where you say it stays.", [
         "Client data remains on client-approved platforms and hosting regions, including Australian-hosted environments",
         "Agents work inside client systems — customer records are not copied to local machines",
+        "USB, removable media and unauthorised printing disabled on production endpoints",
         "Data flows mapped and documented for each programme to support Australian Privacy Principles obligations",
         "Data processing terms and NDAs aligned to each client's regulatory requirements"]),
     ("clipboard", "butter", "Secure information handling", "Clean desks. Locked endpoints. Logged access.", [
         "Role-based, least-privilege access, reviewed regularly and revoked on exit",
         "Privileged access management for all administrative activity, with session recording",
-        "USB, removable media and unauthorised printing disabled on production endpoints",
         "Mobile phones and personal devices restricted on production floors",
         "Clean-desk and clear-screen policies, enforced and audited",
-        "Biometric or card-controlled entry and CCTV coverage across production areas",
         "Background checks, confidentiality agreements and security awareness training for every employee"]),
     ("office", "blue", "Resilience and failover", "Built so a bad day stays invisible to your customers.", [
         "Redundant enterprise-grade internet links from multiple carriers at every centre, with automatic failover",
-        "High-availability routing and firewalls — no single point of failure at the network edge",
         "Cloud-based contact-centre platform, so agents and campaigns move between sites without re-engineering",
         "Three centres across two cities for geographic redundancy and business continuity",
         "Uninterruptible power and generator back-up",
@@ -346,6 +345,7 @@ PILLARS = [
     ("growth", "mint", "Monitoring, logging and audit", "If it happens on our network, we know about it.", [
         "Centralised logging of system, access and network events",
         "24/7 infrastructure monitoring with automated alerting",
+        "Biometric or card-controlled entry and CCTV coverage across production areas",
         "Full call recording and secure, searchable retrieval for QA and compliance",
         "Regular internal audits under our ISO 9001:2015 management system"]),
 ]

@@ -1286,3 +1286,9 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 @media screen and (max-width: 980px) { .industry-intro .wrap { grid-template-columns: 1fr 1fr; } .reqs-copy { grid-column: 1 / -1; padding: 0; } }
 @media screen and (max-width: 600px) { .industry-intro { padding: 56px 0; } .industry-intro .wrap { grid-template-columns: 1fr; gap: 20px; } .reqs-pic { height: 190px; } }
 @media (prefers-reduced-motion: reduce) { .reqs-tile, .reqs-pic img { transition: none; } .reqs-tile:hover, .reqs-tile:hover .reqs-pic img { transform: none; } }
+
+/* About: six protection boxes, all one height, taglines on one line */
+@media screen and (min-width: 768px) { .pillar-grid { grid-auto-rows: 1fr; } }
+@media screen and (min-width: 861px) {
+  .pillar .promise { font-size: clamp(13px, 1.12vw, 16px); letter-spacing: -.01em; white-space: nowrap; }
+}
