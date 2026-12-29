@@ -77,9 +77,13 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         nav_items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     nav = "".join(nav_items)
     full_title = title if "Teleminds" in title or " | " in title else f"{title} | {SITE['legalName']}"
-    offices_foot = "".join(
-        f'<li>{e(o["name"])}' + (f'<br><a href="{tel(o["phone"])}">{icon("phone", size="inline-icon")}{e(o["phone"])}</a>' if o.get("phone") else "") + "</li>" for o in SITE["offices"]
-    )
+    def foot_office(o: dict) -> str:
+        """Office name over its number, with any extension set apart so it never wraps alone."""
+        num, _, ext = o.get("phone", "").partition(" Ext ")
+        ext = f' <span class="foot-ext">Ext {e(ext)}</span>' if ext else ""
+        call = f'<a class="foot-tel" href="{tel(o["phone"])}">{e(num)}{ext}</a>' if num else ""
+        return f'<li><span class="foot-office">{e(o["name"])}</span>{call}</li>'
+    offices_foot = "".join(foot_office(o) for o in SITE["offices"])
     services_foot = "".join(f'<li><a href="/services/#{s_["id"]}">{e(s_["card"])}</a></li>' for s_ in SERVICES if s_["id"] != "ai-coaching")
     return f"""<!doctype html>
 <html lang="en-AU">
@@ -133,7 +137,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <li><a href="/careers/">Careers</a></li>
         <li><a href="/contact/?enquiry=alliance">Partner programme</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
       </ul></div>
-      <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul>{offices_foot}</ul></div>
+      <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul class="foot-offices">{offices_foot}</ul></div>
     </div>
     <div class="legal"><p class="legal-line">&copy; {YEAR} {e(SITE['legalName'])} Private Limited. TELEMINDS&reg; is a registered trademark. ISO 9001:2015 certified.</p><nav class="legal-links" aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a></nav></div>
   </div>

@@ -1292,3 +1292,14 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 @media screen and (min-width: 861px) {
   .pillar .promise { font-size: clamp(13px, 1.12vw, 16px); letter-spacing: -.01em; white-space: nowrap; }
 }
+
+/* Footer contact: office name over its number, hairline between offices */
+.foot .foot-offices { gap: 0; }
+.foot-offices li { padding: 11px 0; border-top: 1px solid var(--line); }
+.foot-offices li:first-child { padding-top: 0; border-top: 0; }
+.foot-offices li:last-child { padding-bottom: 0; }
+.foot-office { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.foot .foot-tel { display: inline-block; margin-top: 2px; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.foot .foot-tel:hover { color: var(--brand); }
+.foot-ext { margin-left: 4px; font-size: 14px; font-weight: 450; color: var(--muted); }
+@media screen and (min-width: 601px) and (max-width: 1040px) { .foot-ext { display: block; margin-left: 0; } }
