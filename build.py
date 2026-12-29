@@ -588,7 +588,7 @@ def careers() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
 <section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
-{workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception-wide", "Teleminds Infotech reception desk"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
+{workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception", "Teleminds Infotech reception desk and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
