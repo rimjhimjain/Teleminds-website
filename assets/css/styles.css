@@ -1259,3 +1259,9 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .enquiry-section .form fieldset { margin-bottom: 4px; }
 .enquiry-section .form .field { margin-bottom: 16px; }
 .enquiry-section .form textarea { min-height: 96px; height: 96px; }
+
+/* One hero height for Services, Industries, About and Careers, so moving between pages doesn't jump */
+@media screen and (min-width: 981px) {
+  .reference-page-hero:not(.contact-hero):not(.legal-hero):not(.trust-hero) > .wrap { height: 560px; min-height: 0; padding-block: 48px; align-content: center; }
+  .services-hero .wrap > .lifecycle, .lifecycle { max-width: 400px; }
+}
