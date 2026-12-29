@@ -126,7 +126,7 @@ section { padding: 104px 0; position: relative; }
 .rot { display: inline-grid; vertical-align: bottom; position: relative; }
 .rot > span { grid-area: 1 / 1; white-space: nowrap; justify-self: start; position: relative; }
 @media (prefers-reduced-motion: no-preference) {
-  .rot > span { opacity: 0; transform: translateY(.45em) rotateX(-70deg); transform-origin: 50% 100%; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+  .rot > span { opacity: 0; transform: translateY(.45em) rotateX(-70deg); transform-origin: 50% 100%; transition: opacity .3s var(--ease), transform .35s var(--ease); }
   .rot > span.on { opacity: 1; transform: none; }
   .rot > span.off { opacity: 0; transform: translateY(-.45em) rotateX(70deg); }
 }

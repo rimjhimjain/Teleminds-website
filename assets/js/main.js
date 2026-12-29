@@ -73,10 +73,10 @@
     setInterval(() => {
       const cur = words[i];
       cur.classList.remove("on"); cur.classList.add("off");
-      setTimeout(() => cur.classList.remove("off"), 600);
+      setTimeout(() => cur.classList.remove("off"), 350);
       i = (i + 1) % words.length;
       words[i].classList.add("on");
-    }, 2600);
+    }, 1500);
   }
 
   // Hero: greeting bubble types a new hello every few seconds

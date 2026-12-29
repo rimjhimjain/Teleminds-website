@@ -437,10 +437,10 @@ def services() -> str:
     ring = f'''<div class="lifecycle"><svg class="lc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>
   <span class="lc-core" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM0.5 19v-.5A4 4 0 0 1 4.5 14.6a8 8 0 0 0-1.3 4.4zM23.5 19v-.5a4 4 0 0 0-4-3.9 8 8 0 0 1 1.3 4.4z"/></svg></span>
   <ol class="lc-nodes" aria-label="Customer lifecycle stages">{nodes}</ol></div>'''
-    hero = page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
+    hero = page_hero("Every stage of the customer lifecycle *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
     hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
     words = ["Covered.", "Handled.", "Managed.", "Owned."]
-    hero = hero.replace("<em>Covered.</em>", '<em class="rot" aria-label="Covered.">' + "".join(f'<span aria-hidden="true">{w}</span>' for w in words) + "</em>", 1)
+    hero = hero.replace(" <em>Covered.</em>", '<br><em class="rot" aria-label="Covered.">' + "".join(f'<span aria-hidden="true">{w}</span>' for w in words) + "</em>", 1)
     body = f"""{hero}
 {trust_bar()}
 <section class="sblocks"><div class="wrap">{blocks}</div></section>
