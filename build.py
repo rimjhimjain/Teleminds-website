@@ -173,6 +173,12 @@ def em(text: str) -> str:
     return "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
 
 
+def rotate(hero: str, words: list[str]) -> str:
+    """Put the headline's emphasised first word on its own line and cycle it through words (main.js)."""
+    spans = "".join(f'<span aria-hidden="true">{e(w)}</span>' for w in words)
+    return hero.replace(f" <em>{e(words[0])}</em>", f'<br><em class="rot" aria-label="{e(words[0])}">{spans}</em>', 1)
+
+
 def btn(label: str, href: str, cls: str = "btn-primary") -> str:
     if "Security Overview" in label:
         href = "/contact/?enquiry=trust"
@@ -444,7 +450,7 @@ def services() -> str:
     hero = page_hero("Every stage of the customer lifecycle *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
     hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
     words = ["Covered.", "Handled.", "Managed.", "Owned."]
-    hero = hero.replace(" <em>Covered.</em>", '<br><em class="rot" aria-label="Covered.">' + "".join(f'<span aria-hidden="true">{w}</span>' for w in words) + "</em>", 1)
+    hero = rotate(hero, words)
     body = f"""{hero}
 {trust_bar()}
 <section class="sblocks"><div class="wrap">{blocks}</div></section>
@@ -646,7 +652,8 @@ def industries() -> str:
     tiles = [tile("services", "Services", "/services/")] + [tile(s_["id"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
     rows = [tiles[0:3], tiles[3:7]]  # AI-Assisted Coaching tile left out of the hero
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
-    hero = page_hero("Your industry. Your *requirements*.", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
+    hero = page_hero("Your industry. Your *requirements.*", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
+    hero = rotate(hero, ["requirements.", "customers.", "goals.", "programme."])
     body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
     body += intro("Build the right programme.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
     body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", "/contact/?enquiry=alliance"))
