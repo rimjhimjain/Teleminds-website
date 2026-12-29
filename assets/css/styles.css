@@ -1075,7 +1075,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .about-hero .wrap > .years-art { max-width: 520px; }
 .years-art { width: 100%; justify-self: end; }
 .years-fig { position: relative; display: grid; place-items: center; }
-.yr-num { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: clamp(190px, 21vw, 290px); line-height: .85; letter-spacing: -.04em; color: transparent; background: linear-gradient(rgba(13, 42, 66, .35), rgba(13, 42, 66, .35)), url("/assets/photos/illus-office-floor.jpg?v=5a05c899") center / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 2px #5fd3f7; filter: drop-shadow(0 0 14px rgba(142, 230, 255, .45)); }
+.yr-num { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: clamp(190px, 21vw, 290px); line-height: .85; letter-spacing: -.04em; color: transparent; background: linear-gradient(rgba(13, 42, 66, .35), rgba(13, 42, 66, .35)), url("/assets/careers/office-blue.jpg?v=6729d91c") center / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 2px #5fd3f7; filter: drop-shadow(0 0 14px rgba(142, 230, 255, .45)); }
 .yr-num sup { font-size: .5em; vertical-align: .9em; margin-left: .04em; }
 .yr-orbit { position: absolute; left: -4%; top: -8%; width: 108%; height: 116%; overflow: visible; pointer-events: none; }
 .yr-orbit ellipse { fill: none; stroke: #5fd3f7; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(142, 230, 255, .9)); }
