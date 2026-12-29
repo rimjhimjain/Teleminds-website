@@ -37,10 +37,9 @@ def contact_body(services, offices, sitekey, site_offices=(), tel=None):
  cards=''.join(f'<label class="enquiry-choice"><input type="radio" name="enquiry" value="{key}" {"checked" if key=="general" else ""}>{ic(glyph[key])}<span>{label}</span></label>' for key,label in modes)
  chips=''.join(f'<label class="service-chip"><input type="checkbox" name="services" value="{e(s["id"])}"><span>{e(s["card"])}</span></label>' for s in services)
  widget=f'<div class="cf-turnstile" data-sitekey="{e(sitekey)}" data-action="enquiry"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' if sitekey else '<p class="form-notice">Online enquiries are being set up. Please call one of our offices.</p>'
- calls=''.join(f'<li><b>{e(o["name"])}</b><a href="{tel(o["phone"])}">{ic(PATHS["phone"])}{e(o["phone"])}</a></li>' for o in site_offices if tel and o.get('phone'))
  aside=(
   '<aside class="contact-aside">'
-  f'<div class="aside-card aside-call"><h2>Call an office</h2><ul>{calls}</ul><p class="local-time">Local time: <time data-ist>IST (UTC+5:30)</time></p></div>'
+  '<div class="aside-card"><h2>Call or visit an office</h2><p>Phone numbers, addresses and directions for Kolkata and New Delhi.</p><a class="aside-link" href="#offices">Our offices &rarr;</a></div>'
   '<div class="aside-card"><h2>Looking for a job?</h2><p>Visit our careers page to see open roles.</p><a class="aside-link" href="/careers/">Careers &rarr;</a></div>'
   '<div class="aside-card"><h2>Capability statement</h2><p>Our services, certification and delivery centres on two pages.</p><a class="aside-link" href="/assets/teleminds-capability-statement.pdf">Download PDF &rarr;</a></div>'
   '</aside>')
@@ -51,9 +50,9 @@ def contact_body(services, offices, sitekey, site_offices=(), tel=None):
 <fieldset data-mode="partner" hidden disabled><legend>Your programme</legend><p class="field-label">Services of interest (optional)</p><div class="service-chips">{chips}</div><div class="two">{select('teamSize','Team size',['1–10','11–50','51–200','200+'])}{select('start','Preferred start',['ASAP','1–3 months','3+ months'])}</div></fieldset>
 <fieldset data-mode="alliance" hidden disabled><legend>Your partnership</legend><div class="two">{select('partnership','Partnership type',['Referral','Reseller','Technology'])}{field('website','Website (optional)','url',False,'url')}</div></fieldset>
 <fieldset data-mode="trust" hidden disabled><legend>Your information request</legend><div class="two">{select('need','What do you need?',['Security overview','ISO 9001 certificate','Due-diligence questionnaire'])}{select('nda','NDA required',['Yes','No'])}</div></fieldset>
-<label class="field"><span>Message</span><textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+<label class="field"><span>Message</span><textarea name="message" rows="3" required maxlength="5000"></textarea></label>
 <div class="honeypot" aria-hidden="true"><label>Leave empty<input name="fax" tabindex="-1" autocomplete="off"></label></div>
 <label class="consent"><input type="checkbox" name="consent" required><span>I agree to Teleminds Infotech contacting me about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
 {widget}<div class="form-actions"><button type="submit" class="btn btn-primary" {"disabled" if not sitekey else ""}>Send Enquiry</button><p class="enquiry-status" role="status" aria-live="polite"></p></div></form>
 {aside}</div></section>
-<section class="contact-offices-sec"><div class="wrap"><div class="section-head"><h2>Our offices</h2></div><div class="offices">{offices}</div></div></section>'''
+<section class="contact-offices-sec" id="offices"><div class="wrap"><div class="section-head"><h2>Our offices</h2></div><div class="offices">{offices}</div></div></section>'''

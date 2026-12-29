@@ -217,7 +217,7 @@ def trust_bar() -> str:
         ("5 yrs", "Average client partnership"),
         ("97%", "Quality score across programmes"),
         ("2 wks", "From signed brief to live team"),
-    ], "ISO 9001:2015 certified Quality Management System.")
+    ])
 
 
 def discretion() -> str:
@@ -439,6 +439,8 @@ def services() -> str:
   <ol class="lc-nodes" aria-label="Customer lifecycle stages">{nodes}</ol></div>'''
     hero = page_hero("Every stage of the customer lifecycle. *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
     hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
+    words = ["Covered.", "Handled.", "Managed.", "Owned."]
+    hero = hero.replace("<em>Covered.</em>", '<em class="rot" aria-label="Covered.">' + "".join(f'<span aria-hidden="true">{w}</span>' for w in words) + "</em>", 1)
     body = f"""{hero}
 {trust_bar()}
 <section class="sblocks"><div class="wrap">{blocks}</div></section>

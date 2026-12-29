@@ -1254,3 +1254,8 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 /* Brand kit logo: stacked lockup with the rising dots, so it is sized by width */
 .brand img, .site-footer .brand img { width: 140px; height: auto; filter: none !important; }
 @media screen and (max-width: 860px) { .brand img, .site-footer .brand img { width: 122px; } }
+
+/* Contact: tighter form so the card sits closer to the sidebar's height */
+.enquiry-section .form fieldset { margin-bottom: 4px; }
+.enquiry-section .form .field { margin-bottom: 16px; }
+.enquiry-section .form textarea { min-height: 96px; height: 96px; }
