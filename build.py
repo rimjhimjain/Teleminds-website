@@ -398,7 +398,11 @@ def home() -> str:
   <figure><img src="/assets/careers/office-open.jpg" alt="Open-plan office floor with rows of desks" loading="lazy"></figure>
 </div></section>
 {discretion()}
-<section class="industry-intro"><div class="wrap"><h2>Your industry. Your requirements.</h2><p>Talk to us about your customer expectations and programme goals.</p>{btn("Explore Industries", "/industries/", "btn-ghost")}{btn("Download Capability Statement", "/assets/teleminds-capability-statement.pdf", "btn-ghost")}</div></section>
+<section class="industry-intro"><div class="wrap">
+  <div class="reqs-copy"><h2>{em("Your industry. *Your requirements.*")}</h2><p>Talk to us about your customer expectations and programme goals.</p></div>
+  <a class="reqs-tile" href="/industries/"><span class="reqs-pic"><img src="{ver("assets/careers/meeting.jpg")}" alt="" loading="lazy"></span><span class="reqs-label">Explore Industries <span class="reqs-go" aria-hidden="true">→</span></span></a>
+  <a class="reqs-tile reqs-doc" href="/assets/teleminds-capability-statement.pdf"><span class="reqs-pic"><img src="{ver("assets/img/capability-cover.jpg")}" alt="" loading="lazy"></span><span class="reqs-label">Download Capability Statement <span class="reqs-go" aria-hidden="true">↓</span></span></a>
+</div></section>
 {cta("Ready to scale with a partner who has done it for *15+ years*?", btn("Partner With Us", "/contact/?enquiry=alliance"), "Tell us what you need to achieve. We'll design the team, the technology and the reporting around it.", "No obligation. A clear proposal, fast.")}
 """
     org = {
