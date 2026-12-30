@@ -373,7 +373,7 @@ def home() -> str:
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-film.mp4?v=bfecbf46" type="video/mp4">
+    <source src="/assets/video/teleminds-office-film.mp4?v=aa814993" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
