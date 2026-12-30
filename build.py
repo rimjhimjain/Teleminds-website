@@ -381,11 +381,10 @@ def home() -> str:
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
-    <source src="/assets/video/teleminds-office-film.mp4?v=aa814993" type="video/mp4">
+    <source src="/assets/video/teleminds-office-film.mp4?v=d0a81630" type="video/mp4">
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="hero-eyebrow">ISO 9001:2015 Certified BPO · Kolkata · New Delhi</p>
     <h1>{em("Customer engagement, *engineered* for scale.")}</h1>
     <p class="lede">For more than 15 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
     <div class="ctas">{btn("Partner With Us", "/contact/?enquiry=alliance", "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>

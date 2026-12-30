@@ -1340,3 +1340,9 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .work-careers .work-tile img[src*="agents-on-calls"] { object-position: 88% 50%; }
 @media screen and (max-width: 600px) { .contact-hero .lifecycle { display: none; } }
 @media screen and (max-width: 600px) { .trust dl.n3 > div { border-left: 0; } }
+
+/* Home banner grows with the window, so wide monitors see the whole scene instead of a zoomed-in strip */
+@media screen and (min-width: 1100px) {
+  .reference-hero .wrap { min-height: max(min(78vh, 680px), min(42vw, 82vh)); }
+  .reference-hero .hero-video { object-position: 50% 20%; }
+}
