@@ -1326,6 +1326,15 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 @media screen and (max-width: 980px) { .trust dl { gap: 22px 0; } .trust dl > div:nth-child(odd) { border-left: 0; } }
 @media screen and (max-width: 600px) { .trust { padding: 28px 0; } .trust dl { padding: 20px 0; } .trust dl > div { grid-template-columns: 1fr; row-gap: 4px; padding: 0 16px; } .trust dl .well { grid-row: auto; width: 42px; height: 42px; } .trust dd, .trust dt { grid-column: 1; grid-row: auto; } .trust dd { order: 1; } .trust dt { order: 2; } }
 
+/* Tighter gaps between sections */
+@media screen and (min-width: 768px) {
+  section { padding-block: 72px; }
+  .statement, .industry-intro, .closing.bleed { padding-block: 64px; }
+  .discretion, .roles { padding-block: 48px; }
+  .section-head { margin-bottom: 36px; }
+  .reference-page-hero.trust-hero > .wrap { padding-block: 72px 56px; }
+}
+
 /* Gallery: agents on calls, keep the front agent in frame */
 .work-tile img[src*="agents-on-calls"] { object-position: 100% 50%; }
 .work-careers .work-tile img[src*="agents-on-calls"] { object-position: 88% 50%; }
