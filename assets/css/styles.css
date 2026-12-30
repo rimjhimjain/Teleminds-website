@@ -1364,7 +1364,7 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
   position: relative; isolation: isolate; overflow: hidden; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px 56px; padding: 48px; border-radius: 28px; color: var(--fg); background: var(--card); scroll-margin-top: 110px; }
 .spanel.dark { --fg: #fff; --soft: #d5e4f3; --accent: #8ee6ff; --rule: rgb(255 255 255 / .2); --chip: rgb(255 255 255 / .1); }
 .spanel.navy { background: radial-gradient(circle at 88% 8%, #1d4a6b, transparent 52%), var(--navy); }
-.spanel.blue { --accent: #d3f4ff; --soft: #eaf1ff; --chip: rgb(255 255 255 / .14); background: linear-gradient(135deg, #2563eb, #1d4fd0); }
+.spanel.blue { background: linear-gradient(120deg, #1f4a68, #2f6485); }
 .spanel.glow { background: radial-gradient(circle at 8% 100%, #1580c9, transparent 55%), linear-gradient(120deg, #0d2a42, #123f8f); }
 .spanel.sky { background: linear-gradient(135deg, #e4eefa, #d3e5fa); }
 .spanel.white { border: 1px solid var(--line); box-shadow: var(--shadow); }
