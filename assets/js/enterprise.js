@@ -20,7 +20,7 @@
  const preset=modes.includes(params.get('enquiry'))?params.get('enquiry'):'';
  setMode(preset||'general');
  if(preset){const topic=form.querySelector('fieldset.topic');if(topic)topic.hidden=true;
-  const intro={partner:['Partner with us','Tell us about your programme and we\'ll be in touch.'],alliance:['Partner with us','Tell us about your business and we\'ll be in touch.'],trust:['Security and quality information','Tell us what you need and we\'ll be in touch.']}[preset];
+  const intro={partner:['Partner with us','Tell us about your program and we\'ll be in touch.'],alliance:['Partner with us','Tell us about your business and we\'ll be in touch.'],trust:['Security and quality information','Tell us what you need and we\'ll be in touch.']}[preset];
   const hero=document.querySelector('.contact-photo');if(intro&&hero){hero.querySelector('h1').textContent=intro[0];hero.querySelector('.lede').textContent=intro[1];}}
  form.querySelectorAll('[name="enquiry"]').forEach(el=>el.addEventListener('change',()=>setMode(el.value)));
  form.querySelectorAll('[name="services"]').forEach(el=>el.checked=el.value===params.get('service'));

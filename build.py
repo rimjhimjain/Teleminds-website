@@ -135,7 +135,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <li><a href="/about/">About</a></li>
         <li><a href="/about/#trust">Trust and Security</a></li>
         <li><a href="/careers/">Careers</a></li>
-        <li><a href="/contact/?enquiry=alliance">Partner programme</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
+        <li><a href="/contact/?enquiry=alliance">Partner program</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
       </ul></div>
       <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul class="foot-offices">{offices_foot}</ul></div>
     </div>
@@ -225,7 +225,7 @@ def trust_bar() -> str:
     return stat_bar([
         ("15+", "Years of outsourcing excellence"),
         ("5 yrs", "Average client partnership"),
-        ("97%", "Quality score across programmes"),
+        ("97%", "Quality score across programs"),
         ("2 wks", "From signed brief to live team"),
     ])
 
@@ -255,7 +255,7 @@ SERVICES = [
         "card": "Customer Acquisition", "short": "Outbound sales, lead generation and appointment setting built to convert.",
         "title": "Customer Acquisition and Revenue Growth",
         "promise": "Tell us who your buyer is. We'll find them, qualify them and book the meeting.",
-        "body": "Our sales and business development teams run multichannel acquisition programmes that fill your pipeline and close revenue. Every campaign is scripted to your offer, compliance-checked before launch and tracked against conversion and cost-per-acquisition targets.",
+        "body": "Our sales and business development teams run multichannel acquisition programs that fill your pipeline and close revenue. Every campaign is scripted to your offer, compliance-checked before launch and tracked against conversion and cost-per-acquisition targets.",
         "caps": ["Outbound telesales", "B2B and B2C lead generation", "Lead qualification", "Appointment setting", "Upsell and cross-sell", "Win-back and retention", "Surveys and market research", "Event and webinar registration"],
         "measure": ["Conversion rate", "Cost per acquisition", "Appointments held", "Revenue per hour"],
     },
@@ -316,8 +316,8 @@ SERVICES = [
 ]
 
 PILLARS = [
-    ("shield", "blue", "Network security and segmentation", "Every programme on its own network. Nothing crosses the line.", [
-        "Dedicated, segmented networks per client programme and department",
+    ("shield", "blue", "Network security and segmentation", "Every program on its own network. Nothing crosses the line.", [
+        "Dedicated, segmented networks per client program and department",
         "High-availability next-generation firewall clusters at every site",
         "High-availability routing and firewalls — no single point of failure at the network edge",
         "Default-deny policies; only approved applications and destinations reachable",
@@ -332,7 +332,7 @@ PILLARS = [
         "Client data remains on client-approved platforms and hosting regions, including Australian-hosted environments",
         "Agents work inside client systems — customer records are not copied to local machines",
         "USB, removable media and unauthorised printing disabled on production endpoints",
-        "Data flows mapped and documented for each programme to support Australian Privacy Principles obligations",
+        "Data flows mapped and documented for each program to support Australian Privacy Principles obligations",
         "Data processing terms and NDAs aligned to each client's regulatory requirements"]),
     ("clipboard", "butter", "Secure information handling", "Clean desks. Locked endpoints. Logged access.", [
         "Role-based, least-privilege access, reviewed regularly and revoked on exit",
@@ -384,7 +384,7 @@ def home() -> str:
   </div>
 </section>
 {trust_bar()}
-{intro("We don't just fill seats. We run *outcomes*.", "Outsourcing works when your partner shares your targets, not just your timesheets. Every Teleminds programme is built around the numbers you care about — conversion, resolution, accuracy and cost-to-serve — and reported against them, every week.")}
+{intro("We don't just fill seats. We run *outcomes*.", "Outsourcing works when your partner shares your targets, not just your timesheets. Every Teleminds program is built around the numbers you care about — conversion, resolution, accuracy and cost-to-serve — and reported against them, every week.")}
 <section id="services"><div class="wrap">
   <div class="section-head reveal"><h2>{em("Seven capabilities. *One* accountable partner.")}</h2></div>
   <ul class="svc-index seven">{cards}</ul>
@@ -409,7 +409,7 @@ def home() -> str:
 </div></section>
 {discretion()}
 <section class="industry-intro"><div class="wrap">
-  <div class="reqs-copy"><h2>{em("Your industry. *Your requirements.*")}</h2><p>Talk to us about your customer expectations and programme goals.</p></div>
+  <div class="reqs-copy"><h2>{em("Your industry. *Your requirements.*")}</h2><p>Talk to us about your customer expectations and program goals.</p></div>
   <a class="reqs-tile" href="/industries/"><span class="reqs-pic"><img src="{ver("assets/careers/meeting.jpg")}" alt="" loading="lazy"></span><span class="reqs-label">Explore Industries <span class="reqs-go" aria-hidden="true">→</span></span></a>
   <a class="reqs-tile reqs-doc" href="/assets/teleminds-capability-statement.pdf"><span class="reqs-pic"><img src="{ver("assets/img/capability-cover.jpg")}" alt="" loading="lazy"></span><span class="reqs-label">Download Capability Statement <span class="reqs-go" aria-hidden="true">↓</span></span></a>
 </div></section>
@@ -451,7 +451,7 @@ def services() -> str:
     ring = f'''<div class="lifecycle"><svg class="lc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>
   <span class="lc-core" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM0.5 19v-.5A4 4 0 0 1 4.5 14.6a8 8 0 0 0-1.3 4.4zM23.5 19v-.5a4 4 0 0 0-4-3.9 8 8 0 0 1 1.3 4.4z"/></svg></span>
   <ol class="lc-nodes" aria-label="Customer lifecycle stages">{nodes}</ol></div>'''
-    hero = page_hero("Every stage of the customer lifecycle *Covered.*", "From the first conversation to the last transaction, we design, staff and run programmes that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
+    hero = page_hero("Every stage of the customer lifecycle *Covered.*", "From the first conversation to the last transaction, we design, staff and run programs that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
     hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
     words = ["Covered.", "Handled.", "Managed.", "Owned."]
     hero = rotate(hero, words)
@@ -490,7 +490,7 @@ def quality() -> str:
     cert = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
     body = f"""{page_hero("Quality you can *audit*.", "Teleminds Infotech operates an ISO 9001:2015 certified Quality Management System covering every BPO and IT-enabled service we deliver — independently assessed and under ongoing surveillance.")}
 <section class="cert-sec"><div class="wrap"><div class="cert"><dl>{cert}</dl></div></div></section>
-{intro("97% isn't luck. It's a *system*.", "Our 97% quality score is the product of a framework, not a heroic effort. Every programme runs on documented processes, calibrated scoring and continuous improvement — and is independently audited against an international standard.")}
+{intro("97% isn't luck. It's a *system*.", "Our 97% quality score is the product of a framework, not a heroic effort. Every program runs on documented processes, calibrated scoring and continuous improvement — and is independently audited against an international standard.")}
 {steps("Our quality framework", [
     ("clipboard", "blue", "Define", "Agree KPIs, quality criteria and compliance rules with you before launch."),
     ("target", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
@@ -498,7 +498,7 @@ def quality() -> str:
     ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
 {stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("15+", "years of delivery")])}
 {cta("See the standard for yourself.", btn("Partner With Us", "/contact/?enquiry=alliance"))}"""
-    return layout("/trust/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programmes.", body)
+    return layout("/trust/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programs.", body)
 
 
 def about() -> str:
@@ -532,7 +532,7 @@ def about() -> str:
 <section class="split" id="journey"><div class="wrap split-grid">
   <div>
     <p>Teleminds was built on a simple idea: customers notice when the people serving them are well-led, well-trained and well looked after. Fifteen years on, that idea still shapes everything we do.</p>
-    <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their programme keeps running whatever the day brings.</p>
+    <p>Today we operate three secure delivery centres — two in Kolkata's Salt Lake Sector V technology corridor and one in New Delhi. Together they give our clients deep talent pools, geographic redundancy and the confidence that their program keeps running whatever the day brings.</p>
   </div>
   <figure class="natural illus"><img src="/assets/photos/illus-rooftop.jpg" alt="Illustrative image of a team on a rooftop with the Indian flag" width="1637" height="961" loading="lazy"></figure>
 </div></section>
@@ -597,7 +597,7 @@ def careers() -> str:
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
     ("growth", "peach", "Grow", "Step into QA, training, team leadership or specialist roles."),
-    ("team", "butter", "Lead", "Manage teams, programmes and client relationships.")], "grow")}
+    ("team", "butter", "Lead", "Manage teams, programs and client relationships.")], "grow")}
 <section class="roles"><div class="wrap">{dots_list(roles, "pills")}</div></section>
 {steps("Hiring that's *fair*, fast and human.", [("clipboard", "mint", "Apply", "Online, through our jobs portal or a referral."), ("chat", "mint", "Assess", "A short communication and aptitude assessment."), ("team", "mint", "Meet", "An interview with the team you'll join."), ("gradcap", "mint", "Welcome", "Offer, onboarding and structured training.")], "how-we-hire")}
 {listing}
@@ -630,7 +630,7 @@ def trust_sections() -> str:
         + "".join(f'<span class="ta-tile {pos}">{svg(d)}{lbl}</span>' for lbl, d, pos in marks) + "</div>"
     badges = f'''<div class="trust-badges"><div>{svg('<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>')}<p><b>ISO 9001:2015</b>Certified Quality Management System. Independently audited across all our BPO and IT-enabled services.<button type="button" class="badge-link" data-open-certificate>Verify certificate →</button></p></div>
   <div>{svg('<circle cx="12" cy="12" r="10"/><path d="M9 16.5V7.5h3.8a2.6 2.6 0 0 1 0 5.2H9M12.6 12.7l2.6 3.8"/>')}<p><b>Teleminds&reg;</b>A registered trademark protected under Indian law.<a class="badge-link" href="#trademark">Learn more →</a></p></div></div>'''
-    body = page_hero("Trust, *built in*.", "Certified quality, a protected brand and enterprise-grade security — the foundations every Teleminds programme runs on.", btn("Request Our Security Overview", CONTACT), "trust-photo")
+    body = page_hero("Trust, *built in*.", "Certified quality, a protected brand and enterprise-grade security — the foundations every Teleminds program runs on.", btn("Request Our Security Overview", CONTACT), "trust-photo")
     body = body.replace("</div></div></section>", badges + "</div>" + art + "</div></section>", 1)
     body += '<section class="tm-statement" id="trademark"><div class="wrap"><p>TELEMINDS&reg; is a registered trademark of Teleminds Infotech Private Limited, registered with the Office of the Controller General of Patents, Designs and Trade Marks (CGPDTM), Department for Promotion of Industry and Internal Trade, Ministry of Commerce and Industry, Government of India. Unauthorised use of the TELEMINDS name or marks is prohibited.</p></div></section>'
     body += '<dialog id="certificate" aria-labelledby="certificate-title"><h2 id="certificate-title">ISO 9001:2015 certificate details</h2>' + certificate + '<form method="dialog"><button class="btn btn-primary">Close</button></form></dialog>'
@@ -657,10 +657,10 @@ def industries() -> str:
     tiles = [tile("services", "Services", "/services/")] + [tile(s_["id"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
     rows = [tiles[0:3], tiles[3:7]]  # AI-Assisted Coaching tile left out of the hero
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
-    hero = page_hero("Your industry. Your *requirements.*", "Tell us about your customer expectations, operating requirements and programme goals.", btn("Discuss Your Programme", CONTACT), "industries-photo")
-    hero = rotate(hero, ["requirements.", "customers.", "goals.", "programme."])
+    hero = page_hero("Your industry. Your *requirements.*", "Tell us about your customer expectations, operating requirements and program goals.", btn("Discuss Your Program", CONTACT), "industries-photo")
+    hero = rotate(hero, ["requirements.", "customers.", "goals.", "program."])
     body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
-    body += intro("Build the right programme.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
+    body += intro("Build the right program.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
     body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", "/contact/?enquiry=alliance"))
     return layout("/industries/", "Industries | Teleminds", "Discuss your industry requirements with Teleminds.", body)
 

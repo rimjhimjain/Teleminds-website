@@ -39,7 +39,7 @@ The personal data we collect depends on how you interact with us.
 | Enquirer or business contact | Name, job title, company, work email, phone number, country and the content of your enquiry |
 | Client or supplier representative | Contact details, role, correspondence, meeting records, and the details needed to manage contracts and invoices |
 | Job applicant | Name, contact details, CV, education and employment history, skills, assessment results, interview notes, references and, where lawful and necessary, background verification results |
-| Individuals in client programmes | The personal data a client provides or instructs us to collect, such as names, contact details, account or service information, call recordings and interaction notes (see section 7) |
+| Individuals in client programs | The personal data a client provides or instructs us to collect, such as names, contact details, account or service information, call recordings and interaction notes (see section 7) |
 
 We do not intentionally collect sensitive personal data through the Website. If we need sensitive personal data for a specific purpose, such as background verification during recruitment, we will tell you why and obtain your consent where the law requires it.
 
@@ -103,7 +103,7 @@ Teleminds is based in India, and personal data we hold is primarily stored and p
 
 We use reasonable security practices and procedures, appropriate to the nature of the data, to protect it against unauthorised access, use, disclosure, alteration and loss. These include:
 
-- segmented networks and firewalls, with separate environments for each client programme;
+- segmented networks and firewalls, with separate environments for each client program;
 - encryption of data in transit, and of stored data where appropriate;
 - role-based, least-privilege access, with privileged access management for administrative activity;
 - controlled physical access, CCTV coverage and clean-desk policies on production floors;
@@ -124,7 +124,7 @@ We keep personal data only for as long as it is needed for the purpose we collec
 - website enquiries: up to 3 years after our last contact with you, unless a business relationship follows;
 - unsuccessful job applications: up to 12 months, unless you ask us to keep your details for future roles;
 - client and supplier records: for the term of the relationship, plus the period required under applicable tax, company and contract law; and
-- client programme data, including call recordings: as set out in the relevant client agreement, after which it is returned or securely destroyed.
+- client program data, including call recordings: as set out in the relevant client agreement, after which it is returned or securely destroyed.
 
 When personal data is no longer required, we securely delete it or anonymise it. Where the DPDP Rules require it, we will notify you before erasing your data.
 

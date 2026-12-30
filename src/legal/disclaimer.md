@@ -21,7 +21,7 @@ Nothing on the Website is an offer, quotation or commitment to provide services.
 
 ## 4. Figures, statistics and results
 
-Figures shown on the Website include years in operation, quality scores, average client tenure, ramp-up times, team sizes and similar metrics. They are based on our internal records and reflect averages or typical outcomes at the time of publication. They are not a guarantee or promise of results for any particular client or programme, because outcomes depend on many factors, including scope, volumes, data quality and client processes.
+Figures shown on the Website include years in operation, quality scores, average client tenure, ramp-up times, team sizes and similar metrics. They are based on our internal records and reflect averages or typical outcomes at the time of publication. They are not a guarantee or promise of results for any particular client or program, because outcomes depend on many factors, including scope, volumes, data quality and client processes.
 
 ## 5. Images and illustrations
 
