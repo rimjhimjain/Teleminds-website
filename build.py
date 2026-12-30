@@ -558,7 +558,7 @@ def about() -> str:
         ("Global Presence", '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'),
         ("Quality Driven", '<circle cx="12" cy="9" r="6"/><path d="m12 6 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 8zM8.5 14 7 22l5-3 5 3-1.5-8"/>'),
     ]
-    art = f'''<div class="years-art"><div class="years-fig" aria-hidden="true"><svg class="yr-orbit" viewBox="0 0 400 200"><ellipse cx="200" cy="100" rx="192" ry="64" transform="rotate(-12 200 100)"/></svg><span class="yr-num">15<sup>+</sup></span></div>
+    art = f'''<div class="years-art"><div class="years-fig" aria-hidden="true"><svg class="yr-orbit" viewBox="0 0 400 200"><ellipse cx="200" cy="100" rx="192" ry="64" transform="rotate(-12 200 100)"/></svg><span class="yr-num"><span class="yr-1">1</span><span class="yr-5">5</span><sup>+</sup></span></div>
   <ul class="years-marks">{"".join(f"<li>{ic(d)}<span>{n}</span></li>" for n, d in marks)}</ul></div>'''
     hero = page_hero("15+ years. *One standard.*", "Since our first campaign more than 15 years ago, Teleminds Infotech has grown from a single Kolkata floor into a multi-site outsourcing partner trusted by Australian and international brands.", btn("Our Journey", "#journey"))
     hero = rotate(hero, ["One standard.", "One team.", "One partner.", "One promise."])
