@@ -1110,8 +1110,12 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .why-menu .chev { width: 14px; height: 14px; transition: transform .2s; }
 .why-menu[open] .chev { transform: rotate(180deg); }
 
-/* Careers hero: no dot wave over the photo */
+/* Careers hero: the same drifting wave as the other banners, over the photo */
 .reference-page-hero.careers-photo::before { display: none; }
+.reference-page-hero.careers-photo::after { content: ""; display: block; position: absolute; inset: 0; width: auto; z-index: -1; clip-path: none; border-radius: 0; pointer-events: none;
+  background: url("/assets/brand/hero-dot-wave.svg?v=7579d3e9") 0 50% / 1400px 640px repeat;
+  animation: dot-flow 60s linear infinite, dot-breathe 7s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .reference-page-hero.careers-photo::after { animation: none; } }
 
 /* Contact page */
 .reference-page-hero.contact-hero > .wrap { min-height: 0; padding-block: 72px 56px; }
@@ -1347,10 +1351,12 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
   .reference-hero .hero-video { object-position: 50% 20%; }
 }
 
-/* Services banner: one wave along the bottom instead of two */
-.reference-page-hero.services-hero::after { top: auto; height: 300px; background-position-y: -340px;
+/* Page banners: one wave along the bottom instead of two */
+.reference-page-hero.enterprise-hero:not(.legal-hero)::after, .reference-page-hero.careers-photo::after { top: auto; height: 300px; background-position-y: -340px;
   -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%), linear-gradient(transparent, #000 28%); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, rgba(0,0,0,.12) 30%, #000 65%), linear-gradient(transparent, #000 28%); mask-composite: intersect; }
 
 /* Home headline: the rotating phrase stays on one line, so it scales with narrow phones */
 @media screen and (max-width: 480px) { .reference-hero h1 { font-size: min(38px, 9vw); } }
+/* The contact banner is short on phones, so its wave is too */
+@media screen and (max-width: 600px) { .reference-page-hero.contact-hero:not(.legal-hero)::after { height: 130px; background-position-y: -400px; } }
