@@ -1311,7 +1311,23 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .enquiry-section { padding-top: 56px; background: none; }
 @media screen and (max-width: 980px) { .reference-page-hero.contact-hero > .wrap { grid-template-columns: 1fr; } .reference-page-hero.contact-hero > .wrap > .lifecycle { max-width: 300px; } }
 
+/* Stats: one white panel, icon beside each figure; it overlaps the banner above it */
+.trust { padding: 40px 0; }
+.trust dl { gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 26px 0; }
+.trust dl > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; border-left: 1px solid var(--line); padding: 4px 24px; }
+.trust dl > div:first-child { border-left: 0; }
+.trust dl .well { grid-row: 1 / 3; width: 52px; height: 52px; border: 0; background: var(--tint-blue); color: var(--brand); }
+.trust dd { grid-column: 2; grid-row: 1; font-size: clamp(28px, 2.7vw, 38px); color: var(--navy); }
+.trust dt { grid-column: 2; grid-row: 2; font-size: 14px; line-height: 1.35; }
+@media screen and (min-width: 981px) {
+  .reference-hero + .trust, .reference-page-hero + .trust { background: none; padding: 0 0 8px; margin-top: -48px; position: relative; z-index: 3; }
+  .reference-hero + .trust dl, .reference-page-hero + .trust dl { box-shadow: var(--shadow-lg); }
+}
+@media screen and (max-width: 980px) { .trust dl { gap: 22px 0; } .trust dl > div:nth-child(odd) { border-left: 0; } }
+@media screen and (max-width: 600px) { .trust { padding: 28px 0; } .trust dl { padding: 20px 0; } .trust dl > div { grid-template-columns: 1fr; row-gap: 4px; padding: 0 16px; } .trust dl .well { grid-row: auto; width: 42px; height: 42px; } .trust dd, .trust dt { grid-column: 1; grid-row: auto; } .trust dd { order: 1; } .trust dt { order: 2; } }
+
 /* Gallery: agents on calls, keep the front agent in frame */
 .work-tile img[src*="agents-on-calls"] { object-position: 100% 50%; }
 .work-careers .work-tile img[src*="agents-on-calls"] { object-position: 88% 50%; }
 @media screen and (max-width: 600px) { .contact-hero .lifecycle { display: none; } }
+@media screen and (max-width: 600px) { .trust dl.n3 > div { border-left: 0; } }

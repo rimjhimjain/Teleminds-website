@@ -223,18 +223,18 @@ def steps(headline: str, items: list[tuple[str, str, str, str]], anchor: str = "
 </div></section>"""
 
 
-def stat_bar(items: list[tuple[str, str]], caption: str = "") -> str:
-    cells = "".join(f'<div><dt>{e(l)}</dt><dd>{e(f)}</dd></div>' for f, l in items)
+def stat_bar(items: list[tuple], caption: str = "") -> str:
+    cells = "".join(f'<div>{icon(ic[0]) if ic else ""}<dt>{e(l)}</dt><dd>{e(f)}</dd></div>' for f, l, *ic in items)
     cap = f'<p class="trust-cap">{e(caption)}</p>' if caption else ""
     return f'<div class="trust"><div class="wrap"><dl class="n{len(items)}">{cells}</dl>{cap}</div></div>'
 
 
 def trust_bar() -> str:
     return stat_bar([
-        ("15+", "Years of outsourcing excellence"),
-        ("5 yrs", "Average client partnership"),
-        ("97%", "Quality score across programs"),
-        ("2 wks", "From signed brief to live team"),
+        ("15+", "Years of outsourcing excellence", "trophy"),
+        ("5 yrs", "Average client partnership", "handshake"),
+        ("97%", "Quality score across programs", "chart"),
+        ("2 wks", "From signed brief to live team", "rocket"),
     ])
 
 
@@ -512,7 +512,7 @@ def quality() -> str:
     ("chart", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
     ("gradcap", "peach", "Coach", "Turn findings into targeted, individual coaching within days, not months."),
     ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
-{stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("15+", "years of delivery")])}
+{stat_bar([("97%", "quality score", "chart"), ("5-year", "average client partnership", "handshake"), ("15+", "years of delivery", "trophy")])}
 {cta("See the standard for yourself.", btn("Partner With Us", "/contact/?enquiry=alliance"))}"""
     return layout("/trust/", "ISO 9001:2015 Certified BPO | Teleminds Infotech", "An independently certified Quality Management System behind a 97% quality score across programs.", body)
 
