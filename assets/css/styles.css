@@ -703,7 +703,7 @@ section:has(> .wrap > .why) { background: #eef4fa; padding-top: 24px !important;
 /* ZIP reference styles limited to Careers and the What we do hero. */
 .reference-page-hero { position: relative; overflow: hidden; padding: 0; background: #071a2b; color: #fff; isolation: isolate; }
 .reference-page-hero.services-photo { background-image: linear-gradient(90deg,#060b26e6 0%,#060b26b3 48%,#060b264d 100%),url('/assets/careers/meeting.jpg?v=090eded9'); }
-.reference-page-hero.careers-photo { background-image: linear-gradient(90deg,#060b26e6 0%,#060b26b3 48%,#060b264d 100%),url('/assets/careers/office-open.jpg?v=a5a7f10b'); }
+.reference-page-hero.careers-photo { background-image: linear-gradient(90deg,#0a2033eb 0%,#0d2a42bf 48%,#1f4f7373 100%),url('/assets/careers/office-open.jpg?v=a5a7f10b'); }
 .reference-page-hero.services-photo, .reference-page-hero.careers-photo { background-size: cover; background-position: center 30%; }
 .reference-page-hero::before { content: ""; position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%; background: #8ee6ff; left: -210px; top: -250px; }
 .reference-page-hero::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; height: 100%; width: 24%; background: #2563eb; clip-path: polygon(74% 0,100% 0,100% 100%,0 100%); }
@@ -998,7 +998,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .closing.bleed.closing-light .closing-inner p { color: #0d2a42; }
 
 /* Industries hero: service tiles */
-.industries-hero::before, .reference-page-hero.industries-hero::before { background-image: radial-gradient(circle at 78% 45%, rgba(142, 230, 255, .18), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
 .industries-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .industries-hero .wrap > nav.ind-tiles { max-width: none; }
 .ind-tiles { display: grid; gap: 14px; justify-items: center; }
@@ -1011,7 +1010,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 @media screen and (max-width: 600px) { .ind-tiles, .ind-row { display: contents; } .industries-hero nav.ind-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ind-tile, .ind-row:last-child .ind-tile { width: 100%; box-sizing: border-box; aspect-ratio: auto; flex-direction: row; justify-content: flex-start; text-align: left; padding: 12px; } .ind-tile svg { width: 24px; height: 24px; flex: none; } }
 
 /* Services hero: lifecycle ring */
-.services-hero::before, .reference-page-hero.services-hero::before { background-image: radial-gradient(circle at 78% 45%, rgba(142, 230, 255, .18), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
 .services-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; }
 .services-hero .wrap > .lifecycle { max-width: 440px; }
 .lifecycle { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; justify-self: end; }
@@ -1026,7 +1024,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 @media screen and (max-width: 600px) { .lifecycle { max-width: 300px; } .lc-nodes li { font-size: 11px; gap: 3px; } }
 
 /* Trust hero: shield art and badges */
-.trust-hero::before, .reference-page-hero.trust-hero::before { background-image: radial-gradient(circle at 76% 45%, rgba(142, 230, 255, .2), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
 .trust-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 48px; align-items: center; }
 .trust-hero .wrap > .trust-art { max-width: 460px; }
 .trust-badges { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 20px 24px; margin-top: 36px; }
@@ -1062,7 +1059,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) { .reference-page-hero.enterprise-hero::after { animation: none; } }
 
 /* About hero: 15+ figure */
-.about-hero::before, .reference-page-hero.about-hero::before { background-image: radial-gradient(circle at 74% 45%, rgba(142, 230, 255, .2), transparent 55%) !important; background-size: auto !important; width: 100% !important; opacity: 1 !important; }
 .about-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: center; }
 .about-hero .wrap > .years-art { max-width: 520px; }
 .years-art { width: 100%; justify-self: end; }
@@ -1421,3 +1417,7 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
   .spanel.tiles .svc-caps li { min-height: 48px; }
   .svc-photo { height: 190px; }
 }
+
+/* One banner shade for every page: dark on the left, lighter to the right */
+.reference-page-hero.enterprise-hero { background: linear-gradient(100deg, #0a2033 0%, #0d2a42 38%, #1f4f73 100%) !important; }
+.reference-page-hero.enterprise-hero::before { display: none; }
