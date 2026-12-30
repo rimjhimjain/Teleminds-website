@@ -593,7 +593,8 @@ def careers() -> str:
     if roles_url != naukri:
         closing += btn("Teleminds on Naukri", naukri, "btn-ghost")
     hero_btns = btn("View Open Roles", roles_url, "cr-btn-gold") + btn("How Careers Grow Here", "#grow", "hero-contact")
-    body = f"""{page_hero("Build a global career. Right *here*.", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo")}
+    hero = rotate(page_hero("Build a global career. *Right here.*", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo"), ["Right here.", "Right now.", "Right with us.", "Right away."])
+    body = f"""{hero}
 <section class="split"><div class="wrap split-grid">
   <div><h2>{em("Happy teams give *better* service.")}</h2><p>We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.</p></div>
   <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"></figure>
@@ -655,8 +656,8 @@ def industries() -> str:
     tiles = [tile("layers", "Services", "/services/")] + [tile(s_["icon"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
     rows = [tiles[0:3], tiles[3:7]]  # AI-Assisted Coaching tile left out of the hero
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
-    hero = page_hero("Your industry. Your *requirements.*", "Tell us about your customer expectations, operating requirements and program goals.", btn("Discuss Your Program", CONTACT), "industries-photo")
-    hero = rotate(hero, ["requirements.", "customers.", "goals.", "program."])
+    hero = page_hero("Your industry. *Your requirements.*", "Tell us about your customer expectations, operating requirements and program goals.", btn("Discuss Your Program", CONTACT), "industries-photo")
+    hero = rotate(hero, ["Your requirements.", "Your customers.", "Your goals.", "Your program."])
     body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
     body += intro("Build the right program.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
     body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", "/contact/?enquiry=alliance"))
