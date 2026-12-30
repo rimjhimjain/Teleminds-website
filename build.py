@@ -456,10 +456,29 @@ def lifecycle(stages: list[tuple[str, str]], label: str, core: str = CORE_TEAM) 
 
 
 def services() -> str:
-    blocks = "".join(f"""<article class="sblock" id="{s_['id']}">
-  <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p>{btn('Discuss This Service', CONTACT + '&service=' + s_['id'])}</div>
-  <div class="sblock-side"><h3>Capabilities</h3>{dots_list(s_['caps'])}<h3>We measure</h3>{dots_list(s_['measure'], "pills")}</div>
-</article>""" for s_ in SERVICES)
+    # Each service gets its own panel: colour theme, layout and, for two of them, a photo.
+    looks = {
+        "customer-acquisition": ("navy tiles", None),
+        "customer-experience": ("sky flip", ("agents-on-calls", "Illustrative image of contact-centre agents wearing headsets on live calls", 1600, 1067)),
+        "back-office": ("white rows", None),
+        "recruitment": ("blue", ("coworkers", "Illustrative image of two colleagues working together at a laptop", 1400, 933)),
+        "dedicated-teams": ("cyan half", None),
+        "technology": ("navy half", None),
+        "ai-coaching": ("glow tiles flip", None),
+    }
+
+    def panel(s_: dict) -> str:
+        look, photo = looks[s_["id"]]
+        dark = " dark" if look.split()[0] in ("navy", "blue", "glow") else ""
+        img = f'<img class="svc-photo" src="/{ver(f"assets/photos/{photo[0]}.jpg").lstrip("/")}" alt="{e(photo[1])}" width="{photo[2]}" height="{photo[3]}" loading="lazy">' if photo else ""
+        return f"""<article class="spanel {look}{dark}" id="{s_['id']}"><span class="svc-mark" aria-hidden="true">{glyph(s_['icon'])}</span>
+  <div class="svc-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p class="svc-body">{e(s_['body'], quote=False)}</p>{btn('Discuss This Service', CONTACT + '&service=' + s_['id'])}</div>
+  <div class="svc-side">{img}<h3>Capabilities</h3>{dots_list(s_['caps'], "svc-caps")}</div>
+  <div class="svc-foot"><h3>We measure</h3>{dots_list(s_['measure'], "svc-kpis")}</div>
+</article>"""
+
+    blocks = "".join(panel(s_) for s_ in SERVICES)
+    jump = "".join(f'<li><a href="#{s_["id"]}">{glyph(s_["icon"])}<span>{e(s_["card"])}</span></a></li>' for s_ in SERVICES)
     stages = [
         ("Acquire", '<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>'),
         ("Engage", '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.6 3.6 0 0 1 4.6-.4l.5.3a3 3 0 0 0 2.1.4L21 6M21 3v10M3 3v10M3 6l1.9.4a3 3 0 0 0 2-.3L8 5.5M3 13l6 6a1.4 1.4 0 0 0 2-2"/>'),
@@ -474,7 +493,7 @@ def services() -> str:
     hero = rotate(hero, words)
     body = f"""{hero}
 {trust_bar()}
-<section class="sblocks"><div class="wrap">{blocks}</div></section>
+<section class="svcs"><div class="wrap"><nav aria-label="Services on this page"><ul class="svc-jump">{jump}</ul></nav><div class="svc-grid">{blocks}</div></div></section>
 {cta("Not sure where to start? *Start small.*", btn("Request a Proposal", CONTACT), "Many clients begin with a focused pilot and scale once the numbers are proven. We'll recommend the right model for your goals.")}"""
     return layout("/services/", "BPO Services | Sales, Support and Back Office", "Lead generation, telesales, appointment setting, omnichannel support, back office, recruitment and AI coaching — live in as little as 2 weeks.", body)
 
