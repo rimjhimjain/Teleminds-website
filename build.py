@@ -378,6 +378,7 @@ def home() -> str:
     cards = "".join(f"""<li><a class="svc-row" href="/services/#{s_['id']}">
   <div class="svc-head">{icon(s_['icon'], s_['tint'])}<h3>{e(s_['card'])}</h3></div><p>{e(s_['short'], quote=False)}</p>
 </a></li>""" for s_ in SERVICES)
+    headline = rotate(f'<h1>{em("Customer engagement, *engineered for scale.*")}</h1>', ["engineered for scale.", "designed for scale.", "built for scale.", "ready for scale."])
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
@@ -385,7 +386,7 @@ def home() -> str:
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>{em("Customer engagement, *engineered* for scale.")}</h1>
+    {headline}
     <p class="lede">For more than 15 years, Teleminds Infotech has run customer acquisition, customer service and back-office operations for Australian and international brands — with curated teams, secure infrastructure and AI-assisted performance.</p>
     <div class="ctas">{btn("Partner With Us", "/contact/?enquiry=alliance", "hero-primary")}{btn("Explore Our Services", "/services/", "hero-contact")}</div>
   </div>
