@@ -623,6 +623,7 @@ def careers() -> str:
     hero_btns = btn("View Open Roles", roles_url, "cr-btn-gold") + btn("How Careers Grow Here", "#grow", "hero-contact")
     hero = rotate(page_hero("Build a global career. *Right here.*", "Work with leading Australian and international brands from day one, in a workplace that rewards performance and looks after its people.", hero_btns, "careers-photo"), ["Right here.", "Right now.", "Right with us.", "Right away."])
     body = f"""{hero}
+{trust_bar()}
 <section class="split"><div class="wrap split-grid">
   <div><h2>{em("Happy teams give *better* service.")}</h2><p>We believe good communication between management and employees is the key. That's why we hire for attitude, train for excellence and promote from within.</p></div>
   <figure class="illus"><img src="/assets/photos/illus-office-team.jpg" alt="Illustrative image of a team together in an office" width="1448" height="1086" loading="lazy"></figure>
@@ -646,7 +647,7 @@ def contact() -> str:
     from enterprise_content import contact_body
     paths = lambda n: re.search(r"<svg[^>]*>(.*)</svg>", glyph(n), re.S)[1]
     ring = lifecycle([("Services", paths("layers")), ("Partners", paths("handshake")), ("Security", paths("shield")), ("General", paths("chat"))], "Topics we can help with", glyph("headset"))
-    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel, ring))
+    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel, ring).replace("</section>", "</section>\n" + trust_bar(), 1))
 
 
 def trust_sections() -> str:
@@ -688,7 +689,7 @@ def industries() -> str:
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
     hero = page_hero("Your industry. *Your requirements.*", "Tell us about your customer expectations, operating requirements and program goals.", btn("Discuss Your Program", CONTACT), "industries-photo")
     hero = rotate(hero, ["Your requirements.", "Your customers.", "Your goals.", "Your program."])
-    body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1)
+    body = hero.replace("</div></div></section>", "</div>" + grid + "</div></section>", 1) + "\n" + trust_bar()
     body += intro("Build the right program.", "Explore our customer acquisition, customer support and back-office services, or speak with our team about the support your business needs.")
     body += cta("Start with your requirements.", btn("Explore Our Services", "/services/") + btn("Partner With Us", "/contact/?enquiry=alliance"))
     return layout("/industries/", "Industries | Teleminds", "Discuss your industry requirements with Teleminds.", body)
