@@ -185,10 +185,10 @@ def em(text: str) -> str:
     return "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
 
 
-def rotate(hero: str, words: list[str]) -> str:
-    """Put the headline's emphasised first word on its own line and cycle it through words (main.js)."""
+def rotate(hero: str, words: list[str], lead: str = "<br>") -> str:
+    """Cycle the headline's emphasised first word through words (main.js). It starts a new line unless lead says otherwise."""
     spans = "".join(f'<span aria-hidden="true">{e(w)}</span>' for w in words)
-    return hero.replace(f" <em>{e(words[0])}</em>", f'<br><em class="rot" aria-label="{e(words[0])}">{spans}</em>', 1)
+    return hero.replace(f" <em>{e(words[0])}</em>", f'{lead}<em class="rot" aria-label="{e(words[0])}">{spans}</em>', 1)
 
 
 def btn(label: str, href: str, cls: str = "btn-primary") -> str:
@@ -378,7 +378,8 @@ def home() -> str:
     cards = "".join(f"""<li><a class="svc-row" href="/services/#{s_['id']}">
   <div class="svc-head">{icon(s_['icon'], s_['tint'])}<h3>{e(s_['card'])}</h3></div><p>{e(s_['short'], quote=False)}</p>
 </a></li>""" for s_ in SERVICES)
-    headline = rotate(f'<h1>{em("Customer engagement, *engineered for scale.*")}</h1>', ["engineered for scale.", "built for success.", "designed for growth.", "ready for what's next."])
+    # The changing word ends its line, so shorter words leave no gap before "for scale."
+    headline = rotate(f'<h1>{em("Customer engagement, *engineered* for scale.")}</h1>', ["engineered", "designed", "built", "ready"], " ").replace("</em> for", "</em><br>for")
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
