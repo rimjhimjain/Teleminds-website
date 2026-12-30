@@ -1260,9 +1260,9 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .enquiry-section .form .field { margin-bottom: 16px; }
 .enquiry-section .form textarea { min-height: 96px; height: 96px; }
 
-/* One hero height for Services, Industries, About and Careers, so moving between pages doesn't jump */
+/* One hero height for Services, Industries, About, Careers and Contact, so moving between pages doesn't jump */
 @media screen and (min-width: 981px) {
-  .reference-page-hero:not(.contact-hero):not(.legal-hero):not(.trust-hero) > .wrap { height: 560px; min-height: 0; padding-block: 48px; align-content: center; }
+  .reference-page-hero:not(.legal-hero):not(.trust-hero) > .wrap { height: 560px; min-height: 0; padding-block: 48px; align-content: center; }
   .services-hero .wrap > .lifecycle, .lifecycle { max-width: 400px; }
 }
 
@@ -1304,6 +1304,14 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .foot-ext { margin-left: 4px; font-size: 14px; font-weight: 450; color: var(--muted); }
 @media screen and (min-width: 601px) and (max-width: 1040px) { .foot-ext { display: block; margin-left: 0; } }
 
+/* Contact banner: same shape as Services, with the topic ring beside the headline */
+.reference-page-hero.contact-hero > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; }
+.reference-page-hero.contact-hero > .wrap > .lifecycle { max-width: 400px; }
+.contact-hero .lc-core svg { width: 46%; color: #8ee6ff; }
+.enquiry-section { padding-top: 56px; background: none; }
+@media screen and (max-width: 980px) { .reference-page-hero.contact-hero > .wrap { grid-template-columns: 1fr; } .reference-page-hero.contact-hero > .wrap > .lifecycle { max-width: 300px; } }
+
 /* Gallery: agents on calls, keep the front agent in frame */
 .work-tile img[src*="agents-on-calls"] { object-position: 100% 50%; }
 .work-careers .work-tile img[src*="agents-on-calls"] { object-position: 88% 50%; }
+@media screen and (max-width: 600px) { .contact-hero .lifecycle { display: none; } }

@@ -44,7 +44,7 @@ def line_icon(name, size=''):
  path=PATHS[name]  # unknown names fail the build instead of showing a wrong icon
  return f'<span class="well line-well {e(size)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></span>'
 
-def contact_body(services, offices, sitekey, site_offices=(), tel=None):
+def contact_body(services, offices, sitekey, site_offices=(), tel=None, ring=''):
  ic=lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
  glyph={
   'partner':'<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.6 3.6 0 0 1 4.6-.4l.5.3a3 3 0 0 0 2.1.4L21 6M21 3v10M3 3v10M3 6l1.9.4a3 3 0 0 0 2-.3L8 5.5M3 13l6 6a1.4 1.4 0 0 0 2-2"/>',
@@ -66,7 +66,7 @@ def contact_body(services, offices, sitekey, site_offices=(), tel=None):
   '<div class="aside-card"><h2>Looking for a job?</h2><p>Visit our careers page to see open roles.</p><a class="aside-link" href="/careers/">Careers &rarr;</a></div>'
   '<div class="aside-card"><h2>Capability statement</h2><p>Our services, certification and delivery centres on two pages.</p><a class="aside-link" href="/assets/teleminds-capability-statement.pdf">Download PDF &rarr;</a></div>'
   '</aside>')
- return f'''<section class="reference-page-hero contact-photo"><div class="wrap"><div><h1>How can we help?</h1><p class="lede">Choose a topic and we'll route you to the right team.</p></div></div></section>
+ return f'''<section class="reference-page-hero contact-photo"><div class="wrap"><div><h1>How can we help?</h1><p class="lede">Choose a topic and we'll route you to the right team.</p></div>{ring}</div></section>
 <section class="enquiry-section"><div class="wrap contact-layout"><form id="enterprise-enquiry" class="form contact-card" data-configured="{str(bool(sitekey)).lower()}">
 <fieldset class="topic"><legend>What is your enquiry about?</legend><div class="enquiry-choices">{cards}</div></fieldset>
 <fieldset><legend>Your details</legend><div class="two">{field('name','Full name',auto='name')}{field('email','Work email','email',auto='email')}{field('company','Company',auto='organization')}{field('country','Country',auto='country-name')}{field('phone','Phone (optional)','tel',False,'tel')}</div></fieldset>

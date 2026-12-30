@@ -440,6 +440,20 @@ def home() -> str:
     return layout("/", "Teleminds Infotech | ISO 9001 BPO Partner, India", "15+ years delivering sales, customer support and back-office outsourcing for Australian and global brands from Kolkata and New Delhi.", body, jsonld=ld)
 
 
+CORE_TEAM = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM0.5 19v-.5A4 4 0 0 1 4.5 14.6a8 8 0 0 0-1.3 4.4zM23.5 19v-.5a4 4 0 0 0-4-3.9 8 8 0 0 1 1.3 4.4z"/></svg>'
+
+
+def lifecycle(stages: list[tuple[str, str]], label: str, core: str = CORE_TEAM) -> str:
+    """Glowing ring of labelled icons around a centre icon."""
+    step = 360 / len(stages)
+    nodes = "".join(
+        f'<li style="--x:{50 + 38 * math.sin(math.radians(i * step)):.2f}%;--y:{50 - 38 * math.cos(math.radians(i * step)):.2f}%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>{n}</li>'
+        for i, (n, d) in enumerate(stages))
+    return f'''<div class="lifecycle"><svg class="lc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>
+  <span class="lc-core" aria-hidden="true">{core}</span>
+  <ol class="lc-nodes" aria-label="{e(label)}">{nodes}</ol></div>'''
+
+
 def services() -> str:
     blocks = "".join(f"""<article class="sblock" id="{s_['id']}">
   <div class="sblock-main">{icon(s_['icon'], s_['tint'])}<h2>{e(s_['title'])}</h2><p class="promise">{e(s_['promise'], quote=False)}</p><p>{e(s_['body'], quote=False)}</p>{btn('Discuss This Service', CONTACT + '&service=' + s_['id'])}</div>
@@ -452,13 +466,7 @@ def services() -> str:
         ("Retain", '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/>'),
         ("Grow", '<path d="M4 20v-5M9 20v-8M14 20v-6M19 20V9M3 11l6-5 4 3 8-6M16 3h5v5"/>'),
     ]
-    import math
-    nodes = "".join(
-        f'<li style="--x:{50 + 38 * math.sin(math.radians(i * 72)):.2f}%;--y:{50 - 38 * math.cos(math.radians(i * 72)):.2f}%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>{n}</li>'
-        for i, (n, d) in enumerate(stages))
-    ring = f'''<div class="lifecycle"><svg class="lc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/></svg>
-  <span class="lc-core" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM0.5 19v-.5A4 4 0 0 1 4.5 14.6a8 8 0 0 0-1.3 4.4zM23.5 19v-.5a4 4 0 0 0-4-3.9 8 8 0 0 1 1.3 4.4z"/></svg></span>
-  <ol class="lc-nodes" aria-label="Customer lifecycle stages">{nodes}</ol></div>'''
+    ring = lifecycle(stages, "Customer lifecycle stages")
     hero = page_hero("Every stage of the customer lifecycle *Covered.*", "From the first conversation to the last transaction, we design, staff and run programs that grow revenue, protect your brand and lower cost-to-serve.", btn("Explore Customer Lifecycle", "#customer-acquisition"))
     hero = hero.replace("</div></div></section>", "</div>" + ring + "</div></section>", 1)
     words = ["Covered.", "Handled.", "Managed.", "Owned."]
@@ -616,7 +624,9 @@ def careers() -> str:
 
 def contact() -> str:
     from enterprise_content import contact_body
-    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel))
+    paths = lambda n: re.search(r"<svg[^>]*>(.*)</svg>", glyph(n), re.S)[1]
+    ring = lifecycle([("Services", paths("layers")), ("Partners", paths("handshake")), ("Security", paths("shield")), ("General", paths("chat"))], "Topics we can help with", glyph("headset"))
+    return layout("/contact/", "Contact Teleminds", "Choose a topic and contact the right Teleminds team.", contact_body(SERVICES, office_cards(), os.environ.get("TURNSTILE_SITE_KEY", ""), SITE["offices"], tel, ring))
 
 
 def trust_sections() -> str:
