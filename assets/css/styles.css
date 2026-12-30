@@ -1303,3 +1303,7 @@ a.badge-link { display: block; margin-top: 6px; font-weight: 600; color: #8ee6ff
 .foot .foot-tel:hover { color: var(--brand); }
 .foot-ext { margin-left: 4px; font-size: 14px; font-weight: 450; color: var(--muted); }
 @media screen and (min-width: 601px) and (max-width: 1040px) { .foot-ext { display: block; margin-left: 0; } }
+
+/* Gallery: agents on calls, keep the front agent in frame */
+.work-tile img[src*="agents-on-calls"] { object-position: 100% 50%; }
+.work-careers .work-tile img[src*="agents-on-calls"] { object-position: 88% 50%; }

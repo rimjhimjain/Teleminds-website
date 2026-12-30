@@ -543,7 +543,7 @@ def about() -> str:
   <article><h2>Vision</h2><p>To be the most trusted technology-enabled outsourcing partner for Australian and global businesses — recognised as much for the careers we build as for the results we deliver.</p></article>
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>What we stand for.</h2></div><div class="pcards five">{vals}</div></div></section>
-{workplace("Inside *Teleminds*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("office-reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("illus-team-session", "Illustrative image of a team training session")], "work-about")}
+{workplace("Inside *Teleminds*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-logo-wall", "Teleminds Infotech sign on the reception lounge wall"), ("office-reception", "Reception desk with the Teleminds Infotech logo and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agents-on-calls", "Illustrative image of contact-centre agents wearing headsets on live calls at a row of desks"), ("illus-team-session", "Illustrative image of a team training session")], "work-about")}
 {trust_sections()}
 {discretion()}
 {cta("Let's build something that lasts.", btn("Talk to Our Team", CONTACT))}"""
@@ -594,7 +594,7 @@ def careers() -> str:
 </div></section>
 <section><div class="wrap"><div class="section-head"><h2>Why people choose Teleminds.</h2></div><div class="pcards">{cards}</div></div></section>
 <section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
-{workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception", "Teleminds Infotech reception desk and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agent", "Illustrative image of an agent on a call wearing a headset"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
+{workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception", "Teleminds Infotech reception desk and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agents-on-calls", "Illustrative image of contact-centre agents wearing headsets on live calls at a row of desks"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
 {steps("How careers grow here", [
     ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
     ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
