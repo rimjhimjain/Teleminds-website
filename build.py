@@ -378,7 +378,7 @@ def home() -> str:
     cards = "".join(f"""<li><a class="svc-row" href="/services/#{s_['id']}">
   <div class="svc-head">{icon(s_['icon'], s_['tint'])}<h3>{e(s_['card'])}</h3></div><p>{e(s_['short'], quote=False)}</p>
 </a></li>""" for s_ in SERVICES)
-    headline = rotate(f'<h1>{em("Customer engagement, *engineered for scale.*")}</h1>', ["engineered for scale.", "designed for scale.", "built for scale.", "ready for scale."])
+    headline = rotate(f'<h1>{em("Customer engagement, *engineered for scale.*")}</h1>', ["engineered for scale.", "built for success.", "designed for growth.", "ready for what's next."])
     body = f"""
 <section class="hero reference-hero">
   <video id="hero-film" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/teleminds-office-film-poster.jpg?v=dd1a279a" aria-hidden="true" data-ambient-video>
