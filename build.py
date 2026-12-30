@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import html
+import math
 import hashlib
 import json
 import os
@@ -47,6 +48,11 @@ LIVE_DOTS = '<span class="dots live" aria-hidden="true"><i></i><i></i><i></i></s
 def icon(name: str, tint: str = "blue", size: str = "", alt: str = "") -> str:
     from enterprise_content import line_icon
     return line_icon(name, size)
+
+
+def glyph(name: str) -> str:
+    """The bare line drawing, without the round well."""
+    return re.search(r"<svg.*</svg>", icon(name), re.S)[0]
 
 
 def img3d(name: str) -> str:
@@ -307,7 +313,7 @@ SERVICES = [
         "measure": ["Delivery on scope, time and uptime"],
     },
     {
-        "id": "ai-coaching", "icon": "bulb", "tint": "butter",
+        "id": "ai-coaching", "icon": "sparkles", "tint": "butter",
         "card": "AI-Assisted Coaching", "short": "Every call analysed. Every agent improving.",
         "title": "AI-Assisted Coaching and Training",
         "promise": "Every call analysed. Every agent improving.",
@@ -318,37 +324,37 @@ SERVICES = [
 ]
 
 PILLARS = [
-    ("shield", "blue", "Network security and segmentation", "Every program on its own network. Nothing crosses the line.", [
+    ("network", "blue", "Network security and segmentation", "Every program on its own network. Nothing crosses the line.", [
         "Dedicated, segmented networks per client program and department",
         "High-availability next-generation firewall clusters at every site",
         "High-availability routing and firewalls — no single point of failure at the network edge",
         "Default-deny policies; only approved applications and destinations reachable",
         "Continuous traffic monitoring and intrusion alerting"]),
-    ("envelope", "mint", "Encryption everywhere", "Encrypted in transit. Encrypted at rest.", [
+    ("lock", "mint", "Encryption everywhere", "Encrypted in transit. Encrypted at rest.", [
         "TLS-encrypted access to every client system and platform",
         "Secure SIP and encrypted media options for voice traffic",
         "Encrypted VPN for all remote and administrative access",
         "Encrypted site-to-site tunnels linking our India centres and Australian operations",
         "Encrypted storage for call recordings, backups and data at rest"]),
-    ("pin", "peach", "Cross-border data control", "Your data stays where you say it stays.", [
+    ("globe", "peach", "Cross-border data control", "Your data stays where you say it stays.", [
         "Client data remains on client-approved platforms and hosting regions, including Australian-hosted environments",
         "Agents work inside client systems — customer records are not copied to local machines",
         "USB, removable media and unauthorised printing disabled on production endpoints",
         "Data flows mapped and documented for each program to support Australian Privacy Principles obligations",
         "Data processing terms and NDAs aligned to each client's regulatory requirements"]),
-    ("clipboard", "butter", "Secure information handling", "Clean desks. Locked endpoints. Logged access.", [
+    ("filelock", "butter", "Secure information handling", "Clean desks. Locked endpoints. Logged access.", [
         "Role-based, least-privilege access, reviewed regularly and revoked on exit",
         "Privileged access management for all administrative activity, with session recording",
         "Mobile phones and personal devices restricted on production floors",
         "Clean-desk and clear-screen policies, enforced and audited",
         "Background checks, confidentiality agreements and security awareness training for every employee"]),
-    ("office", "blue", "Resilience and failover", "Built so a bad day stays invisible to your customers.", [
+    ("refresh", "blue", "Resilience and failover", "Built so a bad day stays invisible to your customers.", [
         "Redundant enterprise-grade internet links from multiple carriers at every centre, with automatic failover",
         "Cloud-based contact-centre platform, so agents and campaigns move between sites without re-engineering",
         "Three centres across two cities for geographic redundancy and business continuity",
         "Uninterruptible power and generator back-up",
         "Documented and tested business continuity and disaster recovery plans"]),
-    ("growth", "mint", "Monitoring, logging and audit", "If it happens on our network, we know about it.", [
+    ("pulse", "mint", "Monitoring, logging and audit", "If it happens on our network, we know about it.", [
         "Centralised logging of system, access and network events",
         "24/7 infrastructure monitoring with automated alerting",
         "Biometric or card-controlled entry and CCTV coverage across production areas",
@@ -399,8 +405,8 @@ def home() -> str:
   <figure class="illus"><img src="{ver("assets/photos/illus-floor-neutral.jpg")}" alt="Illustrative image of a team at work in an open-plan office" width="1056" height="792" loading="lazy"></figure>
 </div></section>
 {steps("From first call to a team on the floor in *two weeks*.", [
-    ("clipboard", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
-    ("gradcap", "mint", "Build", "We recruit, curate and train a dedicated team on your products, systems and voice."),
+    ("search", "blue", "Discover", "We map your goals, customer journeys, KPIs and compliance obligations."),
+    ("team", "mint", "Build", "We recruit, curate and train a dedicated team on your products, systems and voice."),
     ("rocket", "peach", "Launch", "Go live in as little as two weeks, with hypercare, QA calibration and daily reporting."),
     ("growth", "butter", "Optimise", "AI-assisted coaching, analytics and quarterly business reviews lift performance every month.")])}
 <section class="split"><div class="wrap split-grid flip">
@@ -495,7 +501,7 @@ def quality() -> str:
 {intro("97% isn't luck. It's a *system*.", "Our 97% quality score is the product of a framework, not a heroic effort. Every program runs on documented processes, calibrated scoring and continuous improvement — and is independently audited against an international standard.")}
 {steps("Our quality framework", [
     ("clipboard", "blue", "Define", "Agree KPIs, quality criteria and compliance rules with you before launch."),
-    ("target", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
+    ("chart", "mint", "Measure", "Score interactions with calibrated QA analysts and AI-assisted analytics."),
     ("gradcap", "peach", "Coach", "Turn findings into targeted, individual coaching within days, not months."),
     ("growth", "butter", "Improve", "Review trends with you monthly and quarterly; fix root causes, not symptoms.")])}
 {stat_bar([("97%", "quality score"), ("5-year", "average client partnership"), ("15+", "years of delivery")])}
@@ -506,9 +512,9 @@ def quality() -> str:
 def about() -> str:
     values = [
         ("heart", "peach", "Support", "We stand behind our clients and our people — especially when it matters most."),
-        ("team", "blue", "Cooperation", "One team with our clients: transparent, collaborative and accountable."),
+        ("handshake", "blue", "Cooperation", "One team with our clients: transparent, collaborative and accountable."),
         ("seedling", "mint", "Empowerment", "We give our people the skills, tools and trust to make the right call."),
-        ("shield", "blue", "Integrity", "Open, honest communication from the floor to the boardroom."),
+        ("scale", "blue", "Integrity", "Open, honest communication from the floor to the boardroom."),
         ("trophy", "butter", "Excellence", "Every interaction measured, coached and improved."),
     ]
     vals = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in values)
@@ -571,12 +577,12 @@ def careers() -> str:
         roles_url = SITE.get("jobsUrl") or "#openings"
     benefits = [
         ("money", "mint", "Rewarding pay", "Industry-benchmarked salaries plus performance and attendance incentives."),
-        ("calendar", "blue", "Flexible shifts", "Shift options that fit your life."),
+        ("clock", "blue", "Flexible shifts", "Shift options that fit your life."),
         ("growth", "peach", "Clear growth paths", "From associate to team leader, QA, trainer, operations and management."),
         ("bulb", "butter", "Learn with AI", "AI-assisted coaching and structured training help you master new skills faster."),
         ("office", "blue", "Modern workplace", "Comfortable, well-equipped offices in Kolkata's Sector V IT hub and New Delhi."),
         ("heart", "peach", "A culture that cares", "Friendly teams, open-door leadership and policies that respect health, family and wellbeing."),
-        ("rocket", "mint", "Global exposure", "Work with international clients."),
+        ("globe", "mint", "Global exposure", "Work with international clients."),
     ]
     cards = "".join(f'<article class="pcard">{icon(n, t)}<h3>{h}</h3><p>{p}</p></article>' for n, t, h, p in benefits)
     roles = ["Customer Support Executive", "Sales Executive", "Lead Generation Specialist", "Appointment Setter", "Back Office Associate", "Quality Analyst", "Trainer", "Team Leader", "IT and Network Engineer", "Developer"]
@@ -596,12 +602,12 @@ def careers() -> str:
 <section class="life"><div class="wrap life-wrap"><div class="section-head life-head"><h2>Life at Teleminds.</h2></div><div class="life-grid">{life}</div></div></section>
 {workplace("Where you'll *work*.", "Our reception, with illustrative images of a contact-centre floor.", [("office-reception", "Teleminds Infotech reception desk and trophy shelves"), ("illus-floor-neutral", "Illustrative image of an open-plan contact-centre floor"), ("agents-on-calls", "Illustrative image of contact-centre agents wearing headsets on live calls at a row of desks"), ("coworkers", "Illustrative image of two colleagues working together")], "work-careers")}
 {steps("How careers grow here", [
-    ("clipboard", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
-    ("trophy", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
+    ("userplus", "blue", "Join", "Structured induction and product training with a dedicated trainer."),
+    ("target", "mint", "Perform", "Weekly coaching, clear targets and incentives you can track."),
     ("growth", "peach", "Grow", "Step into QA, training, team leadership or specialist roles."),
-    ("team", "butter", "Lead", "Manage teams, programs and client relationships.")], "grow")}
+    ("flag", "butter", "Lead", "Manage teams, programs and client relationships.")], "grow")}
 <section class="roles"><div class="wrap">{dots_list(roles, "pills")}</div></section>
-{steps("Hiring that's *fair*, fast and human.", [("clipboard", "mint", "Apply", "Online, through our jobs portal or a referral."), ("chat", "mint", "Assess", "A short communication and aptitude assessment."), ("team", "mint", "Meet", "An interview with the team you'll join."), ("gradcap", "mint", "Welcome", "Offer, onboarding and structured training.")], "how-we-hire")}
+{steps("Hiring that's *fair*, fast and human.", [("send", "mint", "Apply", "Online, through our jobs portal or a referral."), ("clipboard", "mint", "Assess", "A short communication and aptitude assessment."), ("team", "mint", "Meet", "An interview with the team you'll join."), ("heart", "mint", "Welcome", "Offer, onboarding and structured training.")], "how-we-hire")}
 {listing}
 {cta("Your next chapter starts here.", closing, light=True)}"""
     return layout("/careers/", "Careers at Teleminds | BPO Jobs Kolkata and Delhi", "Competitive pay, incentives, flexible shifts and clear career paths with international clients.", body)
@@ -644,19 +650,9 @@ def trust_sections() -> str:
 
 
 def industries() -> str:
-    glyph = {
-        "services": '<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-3"/>',
-        "customer-acquisition": '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M2 19v-1a3 3 0 0 1 3-3M22 19v-1a3 3 0 0 0-3-3"/>',
-        "customer-experience": '<path d="M4 20V14M9 20V10M14 20v-7M19 20V7M3 11l5-5 4 3 7-6M15 3h4v4"/>',
-        "back-office": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 12h4v3h-4z"/>',
-        "recruitment": '<circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="8" r="2"/><circle cx="18.5" cy="8" r="2"/><path d="M7 20v-2a5 5 0 0 1 10 0v2M2 19v-1a3.5 3.5 0 0 1 3.5-3.5M22 19v-1a3.5 3.5 0 0 0-3.5-3.5"/>',
-        "dedicated-teams": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/>',
-        "technology": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-        "ai-coaching": '<circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="15" r="2"/><circle cx="18" cy="15" r="2"/><path d="M12 8v3M12 11l-5 2M12 11l5 2M3 21a3 3 0 0 1 6 0M15 21a3 3 0 0 1 6 0"/>',
-    }
     def tile(key: str, label: str, href: str) -> str:
-        return f'<a class="ind-tile" href="{href}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{glyph[key]}</svg><span>{e(label)}</span></a>'
-    tiles = [tile("services", "Services", "/services/")] + [tile(s_["id"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
+        return f'<a class="ind-tile" href="{href}">{glyph(key)}<span>{e(label)}</span></a>'
+    tiles = [tile("layers", "Services", "/services/")] + [tile(s_["icon"], s_["card"], f"/services/#{s_['id']}") for s_ in SERVICES]
     rows = [tiles[0:3], tiles[3:7]]  # AI-Assisted Coaching tile left out of the hero
     grid = '<nav class="ind-tiles" aria-label="Our services">' + "".join(f'<div class="ind-row">{"".join(r)}</div>' for r in rows) + "</nav>"
     hero = page_hero("Your industry. Your *requirements.*", "Tell us about your customer expectations, operating requirements and program goals.", btn("Discuss Your Program", CONTACT), "industries-photo")
