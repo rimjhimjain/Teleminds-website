@@ -67,6 +67,8 @@ NAV = [("Services", "/services/"), ("Industries", "/industries/"), ("About", "/a
 
 
 def layout(path: str, title: str, description: str, body: str, *, noindex: bool = False, jsonld: str = "", preload: str = "") -> str:
+    pdf = "/assets/teleminds-capability-statement.pdf"
+    body = body.replace(pdf + '"', ver(pdf[1:]) + '"')
     visual = {"/services/": "services", "/about/": "about", "/industries/": "industries", "/contact/": "contact"}.get(path)
     if visual:
         body = body.replace('reference-page-hero ', 'reference-page-hero enterprise-hero ' + visual + '-hero ', 1)
@@ -135,7 +137,7 @@ def layout(path: str, title: str, description: str, body: str, *, noindex: bool 
         <li><a href="/about/">About</a></li>
         <li><a href="/about/#trust">Trust and Security</a></li>
         <li><a href="/careers/">Careers</a></li>
-        <li><a href="/contact/?enquiry=alliance">Partner program</a></li><li><a href="/assets/teleminds-capability-statement.pdf">Download Capability Statement</a></li>
+        <li><a href="/contact/?enquiry=alliance">Partner program</a></li><li><a href="{ver("assets/teleminds-capability-statement.pdf")}">Download Capability Statement</a></li>
       </ul></div>
       <div><h4>{icon("pin", size="inline-icon")}Contact</h4><ul class="foot-offices">{offices_foot}</ul></div>
     </div>
