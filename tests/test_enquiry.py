@@ -1,11 +1,11 @@
 import unittest
 from unittest.mock import patch
-from api.enquiry import process
+from api.enquiry import process, send_mail
 
 class EnquiryTests(unittest.TestCase):
  def setUp(self):
   self.data={'enquiry':'partner','name':'Test Person','email':'person@example.test','company':'Test','country':'Australia','message':'Test only','consent':True,'cf-turnstile-response':'test-token'}
-  self.env={k:'test' for k in ['TURNSTILE_SECRET_KEY','RESEND_API_KEY','ENQUIRY_FROM','ENQUIRY_TO_PARTNER']}
+  self.env={k:'test' for k in ['TURNSTILE_SECRET_KEY','SMTP_HOST','SMTP_USER','SMTP_PASSWORD','ENQUIRY_FROM','ENQUIRY_TO_PARTNER']}
   self.env['ENQUIRY_ALLOWED_ORIGINS']='https://www2.telemindsinfotech.com'
  def call(self):return process(self.data,'192.0.2.1','https://www2.telemindsinfotech.com')
  def test_missing_configuration_fails_closed(self):
@@ -26,22 +26,32 @@ class EnquiryTests(unittest.TestCase):
   post.side_effect=[{'success':True,'action':'enquiry','hostname':'evil.test'}]
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(self.call()[0],400)
   self.assertEqual(post.call_count,1)
+ @patch('api.enquiry.send_mail')
  @patch('api.enquiry.post')
- def test_success_uses_server_owned_recipient(self,post):
+ def test_success_uses_server_owned_recipient(self,post,send):
   self.data['recipient']='evil@example.test'
-  post.side_effect=[{'success':True,'action':'enquiry','hostname':'www2.telemindsinfotech.com'},{'id':'test-id'}]
+  post.return_value={'success':True,'action':'enquiry','hostname':'www2.telemindsinfotech.com'}
   with patch.dict('os.environ',self.env,clear=True):
    code,body=self.call();self.assertEqual(code,200);self.assertIn('Test',body['message'])
-  self.assertEqual(post.call_args.args[1]['to'],['test']);self.assertNotIn('evil',post.call_args.args[1]['text'])
+  self.assertEqual(send.call_args.args[:2],('test','person@example.test'));self.assertNotIn('evil',send.call_args.args[3])
+ @patch('api.enquiry.send_mail')
  @patch('api.enquiry.post')
- def test_every_type_goes_to_the_info_inbox_by_default(self,post):
+ def test_every_type_goes_to_the_info_inbox_by_default(self,post,send):
   env={k:v for k,v in self.env.items() if not k.startswith('ENQUIRY_')}
   for mode in ('partner','alliance','trust','general'):
    for site in ('www','www2'):
     self.data['enquiry']=mode
-    post.side_effect=[{'success':True,'action':'enquiry','hostname':site+'.telemindsinfotech.com'},{'id':'test-id'}]
+    post.return_value={'success':True,'action':'enquiry','hostname':site+'.telemindsinfotech.com'}
     with patch.dict('os.environ',env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://'+site+'.telemindsinfotech.com')[0],200)
-    self.assertEqual(post.call_args.args[1]['to'],['info@telemindsinfotech.com'])
+    self.assertEqual(send.call_args.args[0],'info@telemindsinfotech.com')
+ def test_mail_is_encrypted_before_login_on_both_ports(self):
+  for port,name in (('587','SMTP'),('465','SMTP_SSL')):
+   with patch.dict('os.environ',{'SMTP_HOST':'mail.test','SMTP_PORT':port,'SMTP_USER':'web@example.test','SMTP_PASSWORD':'pw'},clear=True),patch('api.enquiry.smtplib.'+name) as smtp:
+    send_mail('to@example.test','from@example.test','Hi','Body – ok')
+   server=smtp.return_value.__enter__.return_value;calls=[c[0] for c in server.method_calls]
+   self.assertEqual(calls,['starttls','login','send_message'] if port=='587' else ['login','send_message'])
+   message=server.send_message.call_args.args[0]
+   self.assertEqual((message['To'],message['Reply-To'],message['From']),('to@example.test','from@example.test','Teleminds website <web@example.test>'))
  @patch('api.enquiry.post')
  def test_wrong_origin_rejected(self,post):
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://evil.test')[0],403)

@@ -2,6 +2,9 @@
 import json
 import os
 import re
+import smtplib
+import ssl
+from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
@@ -10,14 +13,24 @@ TEAMS = {'partner':'partnerships', 'alliance':'business partnerships', 'trust':'
 
 # Every enquiry type goes to one inbox. Set ENQUIRY_TO_<TYPE> in Vercel to send one type elsewhere.
 INBOX = 'info@telemindsinfotech.com'
-SENDER = 'Teleminds website <website@telemindsinfotech.com>'
 ORIGINS = 'https://www.telemindsinfotech.com,https://www2.telemindsinfotech.com'
 
-def post(url, payload, token=None):
-    headers={'Content-Type':'application/json'}
-    if token: headers['Authorization']='Bearer '+token
-    with urlopen(Request(url, data=json.dumps(payload).encode(), headers=headers), timeout=12) as response:
+def post(url, payload):
+    with urlopen(Request(url, data=json.dumps(payload).encode(), headers={'Content-Type':'application/json'}), timeout=12) as response:
         return json.load(response)
+
+def send_mail(to, reply_to, subject, text):
+    """Send through the company mail server: port 465 uses TLS from the start, any other port upgrades with STARTTLS."""
+    user=os.environ['SMTP_USER'];host=os.environ['SMTP_HOST'];port=int(os.environ.get('SMTP_PORT') or 587)
+    message=EmailMessage()
+    message['From']=os.environ.get('ENQUIRY_FROM') or f'Teleminds website <{user}>'
+    message['To']=to;message['Reply-To']=reply_to;message['Subject']=subject
+    message.set_content(text)
+    context=ssl.create_default_context()
+    with (smtplib.SMTP_SSL(host,port,timeout=15,context=context) if port==465 else smtplib.SMTP(host,port,timeout=15)) as server:
+        if port!=465:server.starttls(context=context)
+        server.login(user,os.environ['SMTP_PASSWORD'])
+        server.send_message(message)
 
 def process(data, ip, origin):
     if not isinstance(data,dict): return 400, {'error':'Invalid enquiry.'}
@@ -40,7 +53,7 @@ def process(data, ip, origin):
         return 400, {'error':'Choose valid services.'}
     token=data.get('cf-turnstile-response','')
     if not isinstance(token,str) or not 1<=len(token)<=2048: return 400, {'error':'Please complete the security check.'}
-    required=['TURNSTILE_SECRET_KEY','RESEND_API_KEY']
+    required=['TURNSTILE_SECRET_KEY','SMTP_HOST','SMTP_USER','SMTP_PASSWORD']
     if any(not os.environ.get(k) for k in required): return 503, {'error':'Online enquiries are unavailable. Please call one of our offices.'}
     allowed=(os.environ.get('ENQUIRY_ALLOWED_ORIGINS') or ORIGINS).split(',')
     if origin not in allowed or not ip: return 403, {'error':'This request is not allowed.'}
@@ -52,8 +65,7 @@ def process(data, ip, origin):
     clean={k:data[k] for k in keys if k in data}
     attribution=data.get('attribution',{})
     if isinstance(attribution,dict):clean['attribution']={k:str(attribution.get(k,''))[:200] for k in ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','cta']}
-    sent=post('https://api.resend.com/emails',{'from':os.environ.get('ENQUIRY_FROM') or SENDER,'to':[os.environ.get('ENQUIRY_TO_'+mode.upper()) or INBOX],'reply_to':data['email'],'subject':'Website enquiry: '+mode,'text':json.dumps(clean,ensure_ascii=False,indent=2)},os.environ['RESEND_API_KEY'])
-    if not sent.get('id'):raise RuntimeError('Delivery failed')
+    send_mail(os.environ.get('ENQUIRY_TO_'+mode.upper()) or INBOX,data['email'],'Website enquiry: '+mode,json.dumps(clean,ensure_ascii=False,indent=2))
     return 200, {'message':f"Thank you, {data['name'].split()[0]}. Your enquiry has reached our {TEAMS[mode]} team."}
 
 class handler(BaseHTTPRequestHandler):
