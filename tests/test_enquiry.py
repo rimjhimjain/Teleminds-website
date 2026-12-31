@@ -70,6 +70,13 @@ class EnquiryTests(unittest.TestCase):
   self.assertIn('Services: Back Office Operations, AI-Assisted Coaching',text);self.assertIn('Line one\nLine two',text)
   for part in (text,html):self.assertNotIn('Phone',part);self.assertNotIn('utm_',part);self.assertIn('Partner With Us',part)
   self.assertNotIn('<script>',html);self.assertNotIn('<b>Co',html);self.assertIn('Line one<br>Line two',html)
+ def test_logo_travels_inside_the_email(self):
+  html=compose('general',{'name':'Ann','email':'a@example.test','company':'Co','country':'India','message':'Hi'})[2]
+  with patch.dict('os.environ',{'SMTP_HOST':'mail.test','SMTP_USER':'web@example.test','SMTP_PASS':'pw'},clear=True),patch('api.enquiry.smtplib.SMTP') as smtp:
+   send_mail('to@example.test','a@example.test','Hi','Text',html)
+  message=smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+  self.assertEqual([p.get_content_type() for p in message.walk()],['multipart/alternative','text/plain','multipart/related','text/html','image/png'])
+  image=list(message.walk())[-1];self.assertEqual(image['Content-ID'],'<logo>');self.assertIn('cid:logo',html);self.assertTrue(image.get_content().startswith(b'\x89PNG'))
  @patch('api.enquiry.post')
  def test_wrong_origin_rejected(self,post):
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://evil.test')[0],403)
