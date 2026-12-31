@@ -7,32 +7,47 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/contact-us",
+      "source": "/contact-us{/}?",
       "destination": "/contact/",
       "statusCode": 301
     },
     {
-      "source": "/quality",
+      "source": "/quality{/}?",
       "destination": "/about/#trust",
       "statusCode": 301
     },
     {
-      "source": "/technology-security",
+      "source": "/technology-security{/}?",
       "destination": "/about/#trust",
       "statusCode": 301
     },
     {
-      "source": "/trust",
+      "source": "/trust{/}?",
       "destination": "/about/#trust",
       "statusCode": 301
     },
     {
-      "source": "/blog",
+      "source": "/php-operation{/}?",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog{/}?",
       "destination": "/",
       "statusCode": 301
     },
     {
-      "source": "/blog/:path*",
+      "source": "/blog/(.*)",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/(.*)",
       "destination": "/",
       "statusCode": 301
     }
