@@ -1,3 +1,5 @@
+import hashlib
+import ssl
 import unittest
 from unittest.mock import patch
 from api.enquiry import process, send_mail
@@ -5,7 +7,7 @@ from api.enquiry import process, send_mail
 class EnquiryTests(unittest.TestCase):
  def setUp(self):
   self.data={'enquiry':'partner','name':'Test Person','email':'person@example.test','company':'Test','country':'Australia','message':'Test only','consent':True,'cf-turnstile-response':'test-token'}
-  self.env={k:'test' for k in ['TURNSTILE_SECRET_KEY','SMTP_HOST','SMTP_USER','SMTP_PASSWORD','ENQUIRY_FROM','ENQUIRY_TO_PARTNER']}
+  self.env={k:'test' for k in ['TURNSTILE_SECRET_KEY','SMTP_HOST','SMTP_USER','SMTP_PASS','ENQUIRY_FROM','ENQUIRY_TO_PARTNER']}
   self.env['ENQUIRY_ALLOWED_ORIGINS']='https://www2.telemindsinfotech.com'
  def call(self):return process(self.data,'192.0.2.1','https://www2.telemindsinfotech.com')
  def test_missing_configuration_fails_closed(self):
@@ -46,12 +48,22 @@ class EnquiryTests(unittest.TestCase):
     self.assertEqual(send.call_args.args[0],'info@telemindsinfotech.com')
  def test_mail_is_encrypted_before_login_on_both_ports(self):
   for port,name in (('587','SMTP'),('465','SMTP_SSL')):
-   with patch.dict('os.environ',{'SMTP_HOST':'mail.test','SMTP_PORT':port,'SMTP_USER':'web@example.test','SMTP_PASSWORD':'pw'},clear=True),patch('api.enquiry.smtplib.'+name) as smtp:
+   with patch.dict('os.environ',{'SMTP_HOST':'mail.test','SMTP_PORT':port,'SMTP_USER':'web@example.test','SMTP_PASS':'pw'},clear=True),patch('api.enquiry.smtplib.'+name) as smtp:
     send_mail('to@example.test','from@example.test','Hi','Body – ok')
    server=smtp.return_value.__enter__.return_value;calls=[c[0] for c in server.method_calls]
    self.assertEqual(calls,['starttls','login','send_message'] if port=='587' else ['login','send_message'])
    message=server.send_message.call_args.args[0]
    self.assertEqual((message['To'],message['Reply-To'],message['From']),('to@example.test','from@example.test','Teleminds website <web@example.test>'))
+ def test_password_only_goes_to_the_expected_certificate(self):
+  for cert,sent in ((b'expected',True),(b'someone else',False)):
+   env={'SMTP_HOST':'mail.test','SMTP_USER':'web@example.test','SMTP_PASS':'pw','SMTP_FROM_NAME':'Enquiries','SMTP_CERT_SHA256':hashlib.sha256(b'expected').hexdigest()}
+   with patch.dict('os.environ',env,clear=True),patch('api.enquiry.smtplib.SMTP') as smtp:
+    server=smtp.return_value.__enter__.return_value;server.sock.getpeercert.return_value=cert
+    if sent:
+     send_mail('to@example.test','from@example.test','Hi','Body');self.assertEqual(server.send_message.call_args.args[0]['From'],'Enquiries <web@example.test>')
+    else:
+     with self.assertRaises(ssl.SSLError):send_mail('to@example.test','from@example.test','Hi','Body')
+   self.assertEqual(server.login.called,sent)
  @patch('api.enquiry.post')
  def test_wrong_origin_rejected(self,post):
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://evil.test')[0],403)
