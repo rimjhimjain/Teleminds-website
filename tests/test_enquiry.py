@@ -39,6 +39,15 @@ class EnquiryTests(unittest.TestCase):
    code,body=self.call();self.assertEqual(code,200);self.assertIn('Test',body['message'])
   self.assertEqual(post.call_args.args[1]['to'],['test']);self.assertNotIn('evil',post.call_args.args[1]['text'])
  @patch('api.enquiry.post')
+ def test_every_type_goes_to_the_info_inbox_by_default(self,post):
+  env={k:v for k,v in self.env.items() if not k.startswith('ENQUIRY_')}
+  for mode in ('partner','alliance','trust','general'):
+   for site in ('www','www2'):
+    self.data['enquiry']=mode
+    post.side_effect=[{'result':1},{'success':True,'action':'enquiry','hostname':site+'.telemindsinfotech.com'},{'id':'test-id'}]
+    with patch.dict('os.environ',env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://'+site+'.telemindsinfotech.com')[0],200)
+    self.assertEqual(post.call_args.args[1]['to'],['info@telemindsinfotech.com'])
+ @patch('api.enquiry.post')
  def test_wrong_origin_rejected(self,post):
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://evil.test')[0],403)
   post.assert_not_called()

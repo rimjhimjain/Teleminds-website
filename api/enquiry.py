@@ -10,6 +10,11 @@ from urllib.parse import urlparse
 
 TEAMS = {'partner':'partnerships', 'alliance':'business partnerships', 'trust':'security and quality', 'general':'enquiries'}
 
+# Every enquiry type goes to one inbox. Set ENQUIRY_TO_<TYPE> in Vercel to send one type elsewhere.
+INBOX = 'info@telemindsinfotech.com'
+SENDER = 'Teleminds website <website@telemindsinfotech.com>'
+ORIGINS = 'https://www.telemindsinfotech.com,https://www2.telemindsinfotech.com'
+
 def post(url, payload, token=None):
     headers={'Content-Type':'application/json'}
     if token: headers['Authorization']='Bearer '+token
@@ -37,9 +42,9 @@ def process(data, ip, origin):
         return 400, {'error':'Choose valid services.'}
     token=data.get('cf-turnstile-response','')
     if not isinstance(token,str) or not 1<=len(token)<=2048: return 400, {'error':'Please complete the security check.'}
-    required=['TURNSTILE_SECRET_KEY','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN','RATE_LIMIT_SALT','RESEND_API_KEY','ENQUIRY_FROM','ENQUIRY_TO_'+mode.upper(),'ENQUIRY_ALLOWED_ORIGINS']
+    required=['TURNSTILE_SECRET_KEY','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN','RATE_LIMIT_SALT','RESEND_API_KEY']
     if any(not os.environ.get(k) for k in required): return 503, {'error':'Online enquiries are unavailable. Please call one of our offices.'}
-    allowed=os.environ['ENQUIRY_ALLOWED_ORIGINS'].split(',')
+    allowed=(os.environ.get('ENQUIRY_ALLOWED_ORIGINS') or ORIGINS).split(',')
     if origin not in allowed or not ip: return 403, {'error':'This request is not allowed.'}
     bucket=hmac.new(os.environ['RATE_LIMIT_SALT'].encode(),ip.encode(),hashlib.sha256).hexdigest()
     rate=post(os.environ['UPSTASH_REDIS_REST_URL'],['EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],600) end; return n",1,'enquiry:'+bucket],os.environ['UPSTASH_REDIS_REST_TOKEN'])
@@ -53,7 +58,7 @@ def process(data, ip, origin):
     clean={k:data[k] for k in keys if k in data}
     attribution=data.get('attribution',{})
     if isinstance(attribution,dict):clean['attribution']={k:str(attribution.get(k,''))[:200] for k in ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','cta']}
-    sent=post('https://api.resend.com/emails',{'from':os.environ['ENQUIRY_FROM'],'to':[os.environ['ENQUIRY_TO_'+mode.upper()]],'reply_to':data['email'],'subject':'Website enquiry: '+mode,'text':json.dumps(clean,ensure_ascii=False,indent=2)},os.environ['RESEND_API_KEY'])
+    sent=post('https://api.resend.com/emails',{'from':os.environ.get('ENQUIRY_FROM') or SENDER,'to':[os.environ.get('ENQUIRY_TO_'+mode.upper()) or INBOX],'reply_to':data['email'],'subject':'Website enquiry: '+mode,'text':json.dumps(clean,ensure_ascii=False,indent=2)},os.environ['RESEND_API_KEY'])
     if not sent.get('id'):raise RuntimeError('Delivery failed')
     return 200, {'message':f"Thank you, {data['name'].split()[0]}. Your enquiry has reached our {TEAMS[mode]} team."}
 
