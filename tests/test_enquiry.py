@@ -2,7 +2,7 @@ import hashlib
 import ssl
 import unittest
 from unittest.mock import patch
-from api.enquiry import process, send_mail
+from api.enquiry import compose, process, send_mail
 
 class EnquiryTests(unittest.TestCase):
  def setUp(self):
@@ -64,6 +64,12 @@ class EnquiryTests(unittest.TestCase):
     else:
      with self.assertRaises(ssl.SSLError):send_mail('to@example.test','from@example.test','Hi','Body')
    self.assertEqual(server.login.called,sent)
+ def test_email_is_readable_and_safe(self):
+  subject,text,html=compose('partner',{'name':'Ann\nBcc: x@evil.test','email':'ann@example.test','phone':'','company':'<b>Co</b>','country':'India','message':'Line one\nLine two <script>','services':['back-office','ai-coaching'],'attribution':{'cta':'Partner With Us','utm_source':''}})
+  self.assertNotIn('\n',subject);self.assertIn('Work with Teleminds',subject)
+  self.assertIn('Services: Back Office Operations, AI-Assisted Coaching',text);self.assertIn('Line one\nLine two',text)
+  for part in (text,html):self.assertNotIn('Phone',part);self.assertNotIn('utm_',part);self.assertIn('Partner With Us',part)
+  self.assertNotIn('<script>',html);self.assertNotIn('<b>Co',html);self.assertIn('Line one<br>Line two',html)
  @patch('api.enquiry.post')
  def test_wrong_origin_rejected(self,post):
   with patch.dict('os.environ',self.env,clear=True):self.assertEqual(process(self.data,'192.0.2.1','https://evil.test')[0],403)
