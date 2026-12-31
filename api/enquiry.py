@@ -1,6 +1,4 @@
-"""Vercel enquiry endpoint: Turnstile, shared rate limit, server-owned routing."""
-import hashlib
-import hmac
+"""Vercel enquiry endpoint: Turnstile, server-owned routing."""
 import json
 import os
 import re
@@ -42,14 +40,10 @@ def process(data, ip, origin):
         return 400, {'error':'Choose valid services.'}
     token=data.get('cf-turnstile-response','')
     if not isinstance(token,str) or not 1<=len(token)<=2048: return 400, {'error':'Please complete the security check.'}
-    required=['TURNSTILE_SECRET_KEY','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN','RATE_LIMIT_SALT','RESEND_API_KEY']
+    required=['TURNSTILE_SECRET_KEY','RESEND_API_KEY']
     if any(not os.environ.get(k) for k in required): return 503, {'error':'Online enquiries are unavailable. Please call one of our offices.'}
     allowed=(os.environ.get('ENQUIRY_ALLOWED_ORIGINS') or ORIGINS).split(',')
     if origin not in allowed or not ip: return 403, {'error':'This request is not allowed.'}
-    bucket=hmac.new(os.environ['RATE_LIMIT_SALT'].encode(),ip.encode(),hashlib.sha256).hexdigest()
-    rate=post(os.environ['UPSTASH_REDIS_REST_URL'],['EVAL',"local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],600) end; return n",1,'enquiry:'+bucket],os.environ['UPSTASH_REDIS_REST_TOKEN'])
-    if not isinstance(rate.get('result'),int): raise RuntimeError('Rate limiter unavailable')
-    if rate['result']>5: return 429, {'error':'Too many attempts. Please try again in ten minutes.'}
     verification=post('https://challenges.cloudflare.com/turnstile/v0/siteverify',{'secret':os.environ['TURNSTILE_SECRET_KEY'],'response':token,'remoteip':ip})
     if not verification.get('success') or verification.get('action')!='enquiry' or verification.get('hostname')!=urlparse(origin).hostname:
         return 400, {'error':'The security check expired. Please try again.'}
